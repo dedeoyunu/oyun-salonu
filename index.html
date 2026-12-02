@@ -4,413 +4,1279 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Oyun Salonu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
 :root{
-  --bg1:#070a14; --bg2:#111a2e;
-  --card:#131a2b; --card2:#1b2438;
-  --border:#26304a;
-  --text:#e9edf9; --muted:#8b95b3;
-  --accent:#7c5cff; --accent2:#a78bfa;
-  --danger:#ff4d6d; --ok:#2ee6a8; --warn:#ffc046;
-  --input:#0d1322;
-  --shadow:0 10px 34px rgba(0,0,0,.45);
+  --bg-0:#090A0F;
+  --bg-1:#0C0E15;
+  --bg-2:#12141D;
+  --bg-3:#1A1D29;
+  --bg-4:#232737;
+  --surface:#0F1118;
+  --surface-2:#161923;
+  --surface-3:#1E2230;
+
+  --text:#EDF0F7;
+  --text-soft:#B8BFD0;
+  --muted:#6E7689;
+  --muted-2:#4A5064;
+
+  --line:rgba(255,255,255,0.07);
+  --line-2:rgba(255,255,255,0.12);
+
+  --crimson:#FF1E3C;
+  --crimson-glow:rgba(255,30,60,0.55);
+  --gold:#FFB800;
+  --gold-glow:rgba(255,184,0,0.5);
+  --electric:#2E8BFF;
+  --electric-glow:rgba(46,139,255,0.5);
+  --mint:#2EE6A8;
+  --mint-glow:rgba(46,230,168,0.5);
+  --violet:#8B5CF6;
+
+  --shadow-sm:0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md:0 8px 28px rgba(0,0,0,0.55);
+  --shadow-lg:0 20px 60px rgba(0,0,0,0.7);
+
+  --radius-sm:10px;
+  --radius-md:14px;
+  --radius-lg:20px;
+  --radius-xl:26px;
+
+  --font:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 }
-body.day{
-  --bg1:#eef3fc; --bg2:#d6e2f6;
-  --card:#ffffff; --card2:#f2f6fd;
-  --border:#d5deee;
-  --text:#152039; --muted:#5f6b88;
-  --input:#f3f7fd;
-  --shadow:0 10px 34px rgba(40,60,110,.14);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;padding:0}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;padding:0;overflow:hidden}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  background:var(--bg1);
-  background-image:linear-gradient(180deg,var(--bg1),var(--bg2));
-  background-attachment:fixed;
+  font-family:var(--font);
+  background:var(--bg-0);
   color:var(--text);
-  transition:background-color .5s ease,color .4s ease;
-  overflow:hidden;
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  position:relative;
 }
-.screen{display:none;height:100dvh;width:100%;overflow:hidden}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(255,30,60,0.10),transparent 45%),
+    radial-gradient(ellipse at 100% 100%,rgba(46,139,255,0.10),transparent 45%),
+    radial-gradient(ellipse at 100% 0%,rgba(139,92,246,0.08),transparent 40%),
+    radial-gradient(ellipse at 0% 100%,rgba(255,184,0,0.06),transparent 45%),
+    var(--bg-0);
+  z-index:-1;
+  pointer-events:none;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit}
+.screen{display:none;height:100dvh;width:100%;overflow:hidden;position:relative}
 .screen.active{display:flex;flex-direction:column}
 .hidden{display:none!important}
 .grow{flex:1 1 auto}
-button{font-family:inherit;cursor:pointer}
 
+/* ============================================================
+   BUTTONS & INPUTS
+   ============================================================ */
 .btn{
-  display:block;width:100%;padding:15px;border-radius:14px;
-  border:1px solid var(--border);background:var(--card2);color:var(--text);
-  font-size:16px;font-weight:700;transition:.15s;letter-spacing:.2px;
+  display:block;width:100%;padding:16px 18px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--line-2);
+  background:linear-gradient(180deg,var(--surface-3),var(--surface-2));
+  color:var(--text);font-size:15px;font-weight:800;letter-spacing:.3px;
+  transition:all .2s cubic-bezier(.4,0,.2,1);
+  position:relative;overflow:hidden;
 }
-.btn:active{transform:scale(.98)}
+.btn::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,0.06),transparent 40%);
+  pointer-events:none;
+}
+.btn:active{transform:scale(.985)}
 .btn.primary{
-  background:linear-gradient(135deg,var(--accent),#5b3df0);
-  border:none;color:#fff;box-shadow:0 8px 24px rgba(124,92,255,.38);
+  background:linear-gradient(135deg,var(--crimson),#C81032 70%,#8B0A22);
+  border-color:rgba(255,30,60,0.4);
+  color:#fff;
+  box-shadow:0 10px 30px var(--crimson-glow),inset 0 1px 0 rgba(255,255,255,0.25);
 }
-.btn.primary:disabled{opacity:.35;box-shadow:none;cursor:not-allowed;transform:none}
-.btn.ghost{background:transparent;color:var(--muted);border-color:transparent}
-.btn.small{padding:11px;font-size:14px;width:auto;display:inline-block}
+.btn.primary:disabled{
+  opacity:.35;box-shadow:none;cursor:not-allowed;transform:none;
+  filter:grayscale(.5);
+}
+.btn.ghost{background:transparent;color:var(--muted);border-color:transparent;box-shadow:none}
+.btn.ghost:active{background:rgba(255,255,255,0.04)}
+.btn.small{padding:12px 18px;font-size:13px;width:auto;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+
 .inp{
-  width:100%;padding:15px;border-radius:14px;border:1px solid var(--border);
-  background:var(--input);color:var(--text);font-size:16px;outline:none;
-  transition:border-color .15s;
+  width:100%;padding:16px 18px;border-radius:var(--radius-md);
+  border:1px solid var(--line-2);
+  background:var(--bg-1);color:var(--text);font-size:15px;font-weight:600;
+  outline:none;transition:all .2s;
 }
-.inp:focus{border-color:var(--accent)}
-.inp::placeholder{color:var(--muted)}
-.inp:disabled{opacity:.55}
-.lbl{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--muted);margin:2px 0 8px}
-.card{
-  background:var(--card);border:1px solid var(--border);border-radius:18px;
-  padding:16px;box-shadow:var(--shadow);
+.inp:focus{
+  border-color:var(--crimson);
+  box-shadow:0 0 0 3px rgba(255,30,60,0.15),0 0 20px rgba(255,30,60,0.1);
 }
-.err{color:var(--danger);font-size:13.5px;margin:10px 0 0;min-height:18px;font-weight:600;text-align:center}
-.hint{color:var(--muted);font-size:12.5px;text-align:center;margin:0}
+.inp::placeholder{color:var(--muted-2);font-weight:500}
+.inp:disabled{opacity:.5}
 
-/* ===== MENU ===== */
-#screen-menu.active{padding:24px 20px;overflow-y:auto;align-items:center}
+.lbl{
+  font-size:10.5px;font-weight:800;letter-spacing:1.6px;
+  color:var(--muted);margin:0 0 10px;text-transform:uppercase;
+}
+.err{
+  color:var(--crimson);font-size:13px;margin:10px 0 0;min-height:18px;
+  font-weight:700;text-align:center;letter-spacing:.2px;
+}
+.hint{color:var(--muted);font-size:12px;text-align:center;margin:0;font-weight:600}
+
+/* Glass surface */
+.glass{
+  background:rgba(15,17,24,0.7);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--line-2);
+  box-shadow:var(--shadow-md);
+}
+
+/* ============================================================
+   ICON HELPERS
+   ============================================================ */
+.ico{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;line-height:0;
+}
+.ico svg{display:block;width:1em;height:1em}
+.ico-sm{font-size:14px}
+.ico-md{font-size:18px}
+.ico-lg{font-size:22px}
+
+/* ============================================================
+   MENU SCREEN
+   ============================================================ */
+#screen-menu.active{
+  padding:20px 18px;align-items:center;justify-content:center;
+  overflow-y:auto;
+}
+.menu-wrap{
+  width:100%;max-width:560px;
+  display:flex;flex-direction:column;gap:22px;
+  padding:16px 0;
+}
+.menu-header{text-align:center;margin-bottom:4px}
+.menu-eyebrow{
+  font-size:11px;font-weight:800;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;margin:0 0 12px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
 .menu-title{
-  font-size:30px;font-weight:900;text-align:center;margin:14px 0 4px;letter-spacing:-1px;
-  background:linear-gradient(135deg,#ff5c7c,#a78bfa 60%,#5b3df0);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-size:clamp(28px,8vw,40px);font-weight:900;margin:0 0 8px;
+  letter-spacing:-1.2px;line-height:1;
+  background:linear-gradient(135deg,#FF5C7C 0%,#FFB800 50%,#2E8BFF 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 4px 20px rgba(255,184,0,0.25));
 }
-.menu-sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 22px;font-weight:600}
-.game-grid{display:flex;flex-direction:column;gap:14px;width:100%;max-width:520px}
+.menu-sub{
+  text-align:center;color:var(--muted);font-size:13px;
+  margin:0;font-weight:600;letter-spacing:.3px;
+}
+
+.game-grid{
+  display:flex;flex-direction:column;gap:16px;width:100%;
+}
 .game-card{
-  position:relative;background:var(--card);border:1px solid var(--border);
-  border-radius:20px;padding:22px 18px;cursor:pointer;transition:.15s;
-  box-shadow:var(--shadow);
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line-2);
+  border-radius:var(--radius-xl);
+  padding:0;
+  min-height:200px;
+  overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  cursor:pointer;
+  transition:transform .25s cubic-bezier(.4,0,.2,1),box-shadow .25s;
+  isolation:isolate;
 }
-.game-card:active{transform:scale(.98)}
-.game-card.vampir{background:linear-gradient(135deg,#2a1230,#1a0e24)}
-.game-card.uno{background:linear-gradient(135deg,#1a2412,#0e1a0a)}
-.gc-title{font-size:22px;font-weight:900;margin:8px 0 4px}
-.gc-desc{font-size:13px;color:var(--muted);font-weight:600;line-height:1.4}
-.gc-icon{font-size:38px;line-height:1}
+.game-card::before{
+  content:"";position:absolute;inset:0;border-radius:var(--radius-xl);
+  padding:1.5px;
+  background:linear-gradient(135deg,rgba(255,30,60,0.7),rgba(255,184,0,0.4) 50%,rgba(46,139,255,0.5));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;z-index:4;
+}
+.game-card.uno::before{
+  background:linear-gradient(135deg,#FF4757 0%,#FFD93D 33%,#2ED573 66%,#3742FA 100%);
+  opacity:.8;
+}
+.game-card:active{transform:scale(.985)}
+.gc-art{
+  position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  display:block;
+}
+.game-card::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(9,10,15,0.96) 0%,rgba(9,10,15,0.72) 40%,rgba(9,10,15,0.15) 70%,transparent 100%);
+  pointer-events:none;z-index:1;
+}
+.gc-content{
+  position:relative;z-index:2;
+  padding:56px 22px 22px;
+  display:flex;flex-direction:column;gap:6px;
+  min-height:200px;
+  justify-content:flex-end;
+}
 .gc-badge{
-  position:absolute;top:14px;left:14px;
-  background:rgba(46,230,168,.14);border:1px solid rgba(46,230,168,.4);
-  color:#2ee6a8;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:20px;
-  display:flex;align-items:center;gap:6px;
+  position:absolute;top:14px;right:14px;z-index:5;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 12px;
+  background:rgba(9,10,15,0.55);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(46,230,168,0.35);
+  border-radius:20px;
+  color:var(--mint);
+  font-size:11px;font-weight:800;letter-spacing:.4px;
+  box-shadow:
+    0 4px 20px rgba(46,230,168,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+  overflow:hidden;white-space:nowrap;
+  max-width:calc(100% - 28px);
 }
-.gc-badge .dot{width:8px;height:8px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 6px #2ee6a8}
+.gc-badge .live-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--mint);
+  box-shadow:0 0 8px var(--mint),0 0 2px var(--mint);
+  flex:0 0 8px;
+  animation:livePulse 2s ease-in-out infinite;
+}
+@keyframes livePulse{
+  0%,100%{opacity:1;box-shadow:0 0 8px var(--mint),0 0 2px var(--mint)}
+  50%{opacity:.6;box-shadow:0 0 4px var(--mint)}
+}
+.gc-title{
+  font-size:22px;font-weight:900;margin:0;letter-spacing:-.4px;
+  color:#fff;
+  text-shadow:0 2px 12px rgba(0,0,0,0.8);
+}
+.gc-desc{
+  font-size:12.5px;color:var(--text-soft);margin:0;
+  font-weight:600;line-height:1.45;letter-spacing:.1px;
+}
 
-/* ===== LOGIN ===== */
-#screen-login.active{align-items:center;justify-content:center;padding:20px;overflow-y:auto}
-.login-wrap{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}
+/* ============================================================
+   LOGIN SCREEN
+   ============================================================ */
+#screen-login.active{
+  padding:20px;align-items:center;justify-content:center;overflow-y:auto;
+}
+.login-wrap{
+  width:100%;max-width:420px;
+  display:flex;flex-direction:column;gap:16px;
+  padding:16px 0;position:relative;
+}
 .back{
-  position:absolute;top:16px;left:16px;width:40px;height:40px;border-radius:12px;
-  background:var(--card2);border:1px solid var(--border);color:var(--text);
-  font-size:18px;font-weight:800;cursor:pointer;
+  position:absolute;top:10px;left:0;
+  width:42px;height:42px;border-radius:12px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--line-2);
+  color:var(--text);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+  z-index:2;
 }
-#screen-login{position:relative}
+.back:active{transform:scale(.94);background:rgba(255,255,255,0.1)}
 .game-title{
-  font-size:26px;font-weight:900;text-align:center;margin:0 0 4px;letter-spacing:-.5px;
-  color:var(--accent2);
+  font-size:clamp(22px,6vw,28px);font-weight:900;text-align:center;
+  margin:44px 0 6px;letter-spacing:-.6px;color:#fff;
+  text-shadow:0 4px 20px rgba(255,30,60,0.3);
 }
-.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:16px 0;font-weight:700}
-.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
+.login-card{
+  background:rgba(15,17,24,0.75);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--line-2);
+  border-radius:var(--radius-lg);
+  padding:22px 20px;
+  box-shadow:var(--shadow-md);
+  overflow:hidden;
+}
+.divider{
+  display:flex;align-items:center;gap:12px;
+  color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.4px;
+  margin:18px 0;text-transform:uppercase;
+}
+.divider::before,.divider::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(to right,transparent,var(--line-2),transparent);
+}
 
-/* ===== LOBBY ===== */
+/* ============================================================
+   LOBBY SCREEN
+   ============================================================ */
 #screen-lobby.active{align-items:center;overflow-y:auto}
 .lobby-wrap{
-  display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;
-  padding:16px;flex:1 1 auto;min-height:0;
+  display:flex;flex-direction:column;gap:14px;width:100%;max-width:520px;
+  padding:18px 16px;flex:1 1 auto;min-height:0;
 }
 .roomcode-card{
-  background:var(--card);border:1px solid var(--border);border-radius:18px;
-  padding:16px;text-align:center;box-shadow:var(--shadow);
+  background:rgba(15,17,24,0.75);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--line-2);
+  border-radius:var(--radius-lg);
+  padding:20px 18px;
+  text-align:center;
+  box-shadow:var(--shadow-md);
+  overflow:hidden;
 }
 .roomcode{
-  font-size:42px;font-weight:900;letter-spacing:12px;color:var(--accent2);
-  margin:2px 0 12px;text-indent:12px;
+  font-size:44px;font-weight:900;letter-spacing:14px;
+  margin:4px 0 14px;text-indent:14px;
+  background:linear-gradient(135deg,#FF5C7C,#FFB800,#2E8BFF);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 4px 20px rgba(255,184,0,0.3));
 }
-.lobby-players{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:46dvh}
+.lobby-players{
+  display:flex;flex-direction:column;gap:8px;
+  overflow-y:auto;max-height:46dvh;flex:1 1 auto;min-height:0;
+  padding-right:2px;
+}
 .prow{
-  display:flex;align-items:center;gap:10px;
-  background:var(--card2);border:1px solid var(--border);border-radius:14px;
-  padding:10px 12px;
+  display:flex;align-items:center;gap:12px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:12px 14px;
+  overflow:hidden;
+  transition:border-color .2s;
 }
-.prow.me{border-color:var(--accent)}
+.prow.me{
+  border-color:rgba(255,30,60,0.45);
+  background:linear-gradient(135deg,rgba(255,30,60,0.08),var(--surface-2));
+}
 .avatar{
   width:38px;height:38px;border-radius:50%;flex:0 0 38px;
   display:flex;align-items:center;justify-content:center;
   font-weight:900;font-size:15px;color:#fff;
-  background:linear-gradient(135deg,#5b6cff,#8b5cf6);
+  background:linear-gradient(135deg,#5B6CFF,#8B5CF6);
+  box-shadow:0 4px 12px rgba(91,108,255,0.3);
+  overflow:hidden;
 }
-.pinfo{flex:1 1 auto;min-width:0}
-.pname{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.you{color:var(--accent2);font-weight:700;font-size:12px}
-.crown{font-size:13px}
-.dot-ind{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:0 0 9px}
-.dot-ind.off{background:#5a6480}
+.pinfo{flex:1 1 auto;min-width:0;overflow:hidden}
+.pname{
+  font-weight:800;font-size:14.5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:flex;align-items:center;gap:6px;
+}
+.you{color:var(--gold);font-weight:800;font-size:11px;letter-spacing:.5px}
+.crown{display:inline-flex;color:var(--gold);line-height:0}
+.dot-ind{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--mint);flex:0 0 9px;
+  box-shadow:0 0 8px var(--mint);
+}
+.dot-ind.off{background:var(--muted-2);box-shadow:none}
 
-/* ===== COMMON GAME BARS ===== */
+/* ============================================================
+   COMMON GAME TOP BARS
+   ============================================================ */
 .gbar{
-  display:flex;align-items:center;gap:10px;padding:10px 12px 4px;flex:0 0 auto;
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px 6px;flex:0 0 auto;
 }
 .iconbtn{
-  width:36px;height:36px;border-radius:12px;border:1px solid var(--border);
-  background:var(--card2);color:var(--muted);font-size:16px;font-weight:800;
-  flex:0 0 36px;
+  width:38px;height:38px;border-radius:12px;
+  border:1px solid var(--line-2);
+  background:rgba(255,255,255,0.04);
+  color:var(--text-soft);
+  display:flex;align-items:center;justify-content:center;
+  flex:0 0 38px;transition:all .15s;
 }
+.iconbtn:active{transform:scale(.92);background:rgba(255,255,255,0.1)}
 .phase-pill{
-  font-size:13px;font-weight:800;padding:8px 14px;border-radius:20px;
-  background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.4);
-  color:var(--accent2);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;font-weight:800;letter-spacing:.4px;
+  padding:8px 14px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(46,139,255,0.12));
+  border:1px solid rgba(139,92,246,0.4);
+  color:#B8A7FF;
+  white-space:nowrap;overflow:hidden;
+  box-shadow:0 2px 12px rgba(139,92,246,0.15);
 }
-.phase-pill.day{background:rgba(255,192,70,.16);border-color:rgba(255,192,70,.45);color:#c98a00}
+.phase-pill svg{width:14px;height:14px;flex:0 0 14px}
+.phase-pill.day{
+  background:linear-gradient(135deg,rgba(255,184,0,0.2),rgba(255,71,87,0.15));
+  border-color:rgba(255,184,0,0.5);
+  color:#FFD966;
+  box-shadow:0 2px 12px rgba(255,184,0,0.15);
+}
 .timer{
-  font-size:22px;font-weight:900;min-width:46px;text-align:center;
-  font-variant-numeric:tabular-nums;
+  font-size:24px;font-weight:900;min-width:52px;text-align:center;
+  font-variant-numeric:tabular-nums;letter-spacing:-.5px;
+  text-shadow:0 2px 12px rgba(255,255,255,0.15);
 }
-.timer.low{color:var(--danger);animation:pulse .8s infinite}
+.timer.low{color:var(--crimson);animation:pulse .8s infinite;text-shadow:0 0 20px var(--crimson-glow)}
 @keyframes pulse{50%{opacity:.4}}
 .gsub{
-  font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.6px;
-  padding:0 14px 8px;flex:0 0 auto;
+  font-size:10.5px;color:var(--muted);font-weight:800;letter-spacing:1.4px;
+  padding:0 16px 10px;flex:0 0 auto;text-transform:uppercase;
 }
 
-/* ===== VAMPIR ===== */
+/* ============================================================
+   VAMPIR
+   ============================================================ */
 .rolebar{
-  margin:0 12px 8px;padding:11px 14px;border-radius:14px;font-size:14px;
-  background:var(--card);border:1px solid var(--border);flex:0 0 auto;font-weight:600;
+  margin:0 14px 10px;padding:13px 16px;border-radius:var(--radius-md);
+  font-size:13.5px;font-weight:700;
+  background:rgba(15,17,24,0.85);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line-2);
+  flex:0 0 auto;
+  display:flex;align-items:center;gap:8px;
+  overflow:hidden;
 }
-.rolebar b.r-vamp{color:var(--danger)}
-.rolebar b.r-koylu{color:var(--ok)}
+.rolebar b{
+  display:inline-flex;align-items:center;gap:6px;font-weight:900;letter-spacing:.4px;
+}
+.rolebar b svg{width:16px;height:16px}
+.rolebar b.r-vamp{color:var(--crimson);text-shadow:0 0 12px var(--crimson-glow)}
+.rolebar b.r-koylu{color:var(--mint);text-shadow:0 0 12px var(--mint-glow)}
 .dead-tag{
-  float:right;background:rgba(255,77,109,.18);color:var(--danger);
-  padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800;
+  margin-left:auto;
+  background:rgba(255,30,60,0.18);color:var(--crimson);
+  padding:4px 10px;border-radius:8px;
+  font-size:10.5px;font-weight:900;letter-spacing:.6px;
+  border:1px solid rgba(255,30,60,0.35);
+  display:inline-flex;align-items:center;gap:5px;
 }
+.dead-tag svg{width:12px;height:12px}
+
 .announce{
-  margin:0 12px 8px;border-radius:14px;padding:10px 14px;flex:0 0 auto;
-  background:var(--card);border:1px solid var(--border);font-size:13.5px;
+  margin:0 14px 10px;border-radius:var(--radius-md);
+  padding:12px 16px;flex:0 0 auto;
+  background:rgba(15,17,24,0.6);
+  border:1px solid var(--line);
+  font-size:13px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  overflow:hidden;
 }
-.a-hint{color:var(--muted);font-weight:700}
-.a-event{margin-top:4px;font-weight:700}
+.a-hint{
+  color:var(--text-soft);font-weight:700;line-height:1.4;
+  display:flex;align-items:flex-start;gap:8px;
+}
+.a-hint svg{
+  width:16px;height:16px;flex:0 0 16px;margin-top:1px;opacity:.85;
+}
+.a-event{
+  margin-top:8px;font-weight:800;color:var(--gold);
+  padding-top:8px;border-top:1px dashed var(--line);
+  display:flex;align-items:flex-start;gap:8px;
+  line-height:1.4;
+}
+.a-event svg{width:15px;height:15px;flex:0 0 15px;margin-top:2px}
 .a-event:empty{display:none}
+
 .players{
-  display:flex;flex-direction:column;gap:6px;padding:0 12px 8px;
-  overflow-y:auto;max-height:32dvh;flex:0 1 auto;
+  display:flex;flex-direction:column;gap:7px;padding:0 14px 10px;
+  overflow-y:auto;max-height:34dvh;flex:0 1 auto;
+  padding-right:16px;
 }
-.prow.dead{opacity:.5}
+.prow.dead{opacity:.45;filter:grayscale(.6)}
 .vcount{
-  min-width:26px;height:26px;border-radius:9px;background:rgba(255,77,109,.2);
-  color:var(--danger);font-weight:900;font-size:13px;
-  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  min-width:28px;height:28px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(255,30,60,0.25),rgba(255,30,60,0.12));
+  border:1px solid rgba(255,30,60,0.4);
+  color:var(--crimson);font-weight:900;font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+  flex:0 0 auto;
+  box-shadow:0 0 12px rgba(255,30,60,0.25);
 }
 .votebtn{
-  padding:8px 14px;border-radius:11px;border:1px solid var(--border);
-  background:var(--card2);color:var(--text);font-weight:800;font-size:13px;
-  flex:0 0 auto;
+  padding:9px 14px;border-radius:11px;
+  border:1px solid var(--line-2);
+  background:rgba(255,255,255,0.04);
+  color:var(--text);font-weight:800;font-size:12px;letter-spacing:.3px;
+  flex:0 0 auto;transition:all .15s;
 }
-.votebtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.badge{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:7px;letter-spacing:.3px}
-.b-vamp{background:rgba(255,77,109,.18);color:var(--danger)}
-.b-koylu{background:rgba(46,230,168,.16);color:var(--ok)}
+.votebtn.active{
+  background:linear-gradient(135deg,var(--crimson),#C81032);
+  border-color:var(--crimson);
+  color:#fff;
+  box-shadow:0 4px 14px var(--crimson-glow);
+}
+.badge{
+  font-size:10px;font-weight:900;padding:3px 8px;border-radius:6px;
+  letter-spacing:.4px;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.badge svg{width:11px;height:11px}
+.b-vamp{background:rgba(255,30,60,0.18);color:var(--crimson);border:1px solid rgba(255,30,60,0.3)}
+.b-koylu{background:rgba(46,230,168,0.14);color:var(--mint);border:1px solid rgba(46,230,168,0.3)}
+.pmeta{
+  display:flex;align-items:center;gap:6px;margin-top:4px;
+  font-size:11px;color:var(--muted);font-weight:700;
+}
+.pmeta svg{width:11px;height:11px}
 
+/* ============================================================
+   CHAT (shared styling)
+   ============================================================ */
 .chat{
-  flex:1 1 auto;min-height:80px;overflow-y:auto;padding:8px 12px;
-  display:flex;flex-direction:column;gap:6px;
+  flex:1 1 auto;min-height:80px;overflow-y:auto;
+  padding:10px 14px;
+  display:flex;flex-direction:column;gap:7px;
+  scrollbar-width:thin;
 }
 .msg{
-  max-width:86%;padding:9px 13px;border-radius:14px;background:var(--card);
-  font-size:14.5px;line-height:1.35;word-break:break-word;border:1px solid var(--border);
+  max-width:85%;padding:10px 14px;border-radius:14px;
+  background:var(--surface-2);
+  font-size:14px;line-height:1.4;word-break:break-word;
+  border:1px solid var(--line);
   align-self:flex-start;
+  color:var(--text-soft);
 }
-.msg .who{font-size:11px;color:var(--muted);font-weight:800;display:block;margin-bottom:2px}
-.msg.mine{align-self:flex-end;background:var(--accent);border-color:var(--accent);color:#fff}
-.msg.mine .who{color:rgba(255,255,255,.78)}
-.msg.vamp{background:rgba(255,77,109,.14);border-color:rgba(255,77,109,.4)}
-.msg.sys{align-self:center;background:transparent;border:none;color:var(--muted);font-size:13px;font-style:italic}
+.msg .who{
+  font-size:10.5px;color:var(--muted);font-weight:900;
+  display:block;margin-bottom:3px;letter-spacing:.4px;text-transform:uppercase;
+}
+.msg.mine{
+  align-self:flex-end;
+  background:linear-gradient(135deg,rgba(139,92,246,0.5),rgba(46,139,255,0.3));
+  border-color:rgba(139,92,246,0.6);
+  color:#fff;
+}
+.msg.mine .who{color:rgba(255,255,255,0.7)}
+.msg.vamp{
+  background:linear-gradient(135deg,rgba(255,30,60,0.2),rgba(255,30,60,0.08));
+  border-color:rgba(255,30,60,0.35);
+  color:#FFC7CE;
+}
+.msg.sys{
+  align-self:center;background:transparent;border:none;
+  color:var(--muted-2);font-size:12px;font-style:italic;font-weight:600;
+}
 .chatbar{
-  display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-  border-top:1px solid var(--border);background:var(--card);flex:0 0 auto;
-}
-.chatbar .inp{padding:13px 15px;border-radius:13px}
-.sendbtn{
-  width:52px;flex:0 0 52px;border-radius:13px;border:none;
-  background:linear-gradient(135deg,var(--accent),#5b3df0);color:#fff;
-  font-size:18px;font-weight:900;
-}
-.sendbtn:disabled{opacity:.35}
-
-/* ===== UNO ===== */
-#screen-uno.active{height:100dvh}
-.uno-header{
-  display:flex;align-items:center;gap:10px;padding:10px 12px 4px;flex:0 0 auto;
-}
-.uno-title{font-size:14px;font-weight:800;color:var(--accent2);letter-spacing:.5px}
-.uno-turn{font-size:13px;font-weight:800;color:var(--muted);margin-left:auto;text-align:right}
-.uno-play{
-  display:flex;align-items:center;justify-content:center;gap:18px;
-  padding:8px 12px;flex:0 0 auto;min-height:126px;
-}
-.uno-discard{display:flex;align-items:center;justify-content:center}
-.uno-color-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
-.uno-color-wrap .lbl{margin:0}
-.color-dot{
-  width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.4);
-}
-.color-dot.r{background:#ff4757}
-.color-dot.y{background:#ffd93d}
-.color-dot.g{background:#2ed573}
-.color-dot.b{background:#3742fa}
-.uno-deck{
-  width:70px;height:100px;border-radius:10px;border:3px dashed var(--border);
-  background:var(--card2);color:var(--muted);font-size:11px;font-weight:800;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-}
-.uno-deck:disabled{opacity:.4}
-.uno-deck span:first-child{font-size:24px}
-
-.uno-players{
-  display:flex;gap:6px;padding:0 12px 6px;overflow-x:auto;flex:0 0 auto;
-}
-.uno-player{
-  background:var(--card);border:1px solid var(--border);border-radius:12px;
-  padding:6px 10px;display:flex;flex-direction:column;align-items:center;min-width:64px;
+  display:flex;gap:8px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);
+  background:rgba(15,17,24,0.9);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   flex:0 0 auto;
 }
-.uno-player.turn{border-color:var(--ok);background:rgba(46,230,168,.08)}
-.uno-player.me .uno-pname{color:var(--accent2)}
-.uno-pname{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px}
-.uno-pcount{font-size:13px;font-weight:900;color:var(--warn);margin-top:2px}
-.uno-pcount::before{content:"🂠 ";font-size:11px}
-
-.uno-chat{
-  flex:0 0 auto;max-height:80px;overflow-y:auto;padding:6px 12px;
-  display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--border);
-  font-size:13px;
-}
-.uno-chat .msg{font-size:12.5px;padding:6px 10px;max-width:90%}
-.uno-chatbar{
-  display:flex;gap:6px;padding:6px 12px;border-top:1px solid var(--border);
-  background:var(--card);flex:0 0 auto;
-}
-.uno-chatbar .inp{padding:10px 12px;font-size:14px;border-radius:11px}
-.uno-chatbar .sendbtn{width:44px;flex:0 0 44px;border-radius:11px;font-size:15px}
-
-.uno-hand-wrap{
-  flex:0 0 auto;overflow-x:auto;overflow-y:hidden;padding:8px 12px calc(10px + env(safe-area-inset-bottom));
-  background:var(--card);border-top:1px solid var(--border);
-  -webkit-overflow-scrolling:touch;
-}
-.uno-hand{display:flex;gap:6px;min-height:110px;align-items:center;padding:4px 0}
-.uno-card-wrap{flex:0 0 auto;transition:transform .12s}
-.uno-card{
-  width:66px;height:100px;border-radius:10px;
+.chatbar .inp{padding:13px 16px;border-radius:13px}
+.sendbtn{
+  width:52px;flex:0 0 52px;border-radius:13px;
+  background:linear-gradient(135deg,var(--crimson),#C81032);
+  color:#fff;
   display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:24px;color:#fff;
-  border:3px solid rgba(255,255,255,.35);
-  box-shadow:0 4px 12px rgba(0,0,0,.4);
-  user-select:none;
+  transition:all .15s;
+  box-shadow:0 4px 14px var(--crimson-glow);
+}
+.sendbtn:active{transform:scale(.94)}
+.sendbtn:disabled{opacity:.35;box-shadow:none;transform:none}
+
+/* ============================================================
+   UNO SCREEN
+   ============================================================ */
+#screen-uno.active{height:100dvh;display:flex;flex-direction:column}
+.uno-header{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px 6px;flex:0 0 auto;
+}
+.uno-title{
+  font-size:12px;font-weight:900;letter-spacing:1px;
+  color:var(--text-soft);text-transform:uppercase;
+  display:flex;align-items:center;gap:6px;
+  overflow:hidden;
+}
+.uno-title span{color:var(--gold)}
+.uno-turn{
+  font-size:12px;font-weight:800;color:var(--muted);
+  margin-left:auto;text-align:right;
+  padding:8px 12px;border-radius:10px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--line);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:55%;letter-spacing:.2px;
+}
+.uno-play{
+  display:flex;align-items:center;justify-content:center;gap:24px;
+  padding:14px 16px;flex:0 0 auto;min-height:140px;
   position:relative;
 }
-.uno-card::after{
-  content:"";position:absolute;inset:5px;border-radius:6px;
-  border:2px solid rgba(255,255,255,.15);pointer-events:none;
+.uno-play::before{
+  content:"";position:absolute;inset:14px 40px;
+  background:radial-gradient(ellipse at center,rgba(46,139,255,0.08),transparent 70%);
+  pointer-events:none;
 }
-.uno-card.r{background:linear-gradient(135deg,#ff4757,#c0392b)}
-.uno-card.y{background:linear-gradient(135deg,#ffd93d,#e1a800);color:#3a2b00}
-.uno-card.g{background:linear-gradient(135deg,#2ed573,#0e9f52)}
-.uno-card.b{background:linear-gradient(135deg,#3742fa,#1f2bbf)}
-.uno-card.wild{background:linear-gradient(135deg,#ff4757 0%,#ffd93d 33%,#2ed573 66%,#3742fa 100%);font-size:20px}
-.uno-card.playable{border-color:#2ee6a8;box-shadow:0 0 0 2px #2ee6a8,0 6px 18px rgba(46,230,168,.5);transform:translateY(-8px)}
-.uno-card-wrap:active .uno-card.playable{transform:translateY(-4px) scale(.97)}
+.uno-discard{
+  display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+}
+.uno-discard .uno-card{transform:rotate(-8deg)}
+.uno-color-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.uno-color-wrap .lbl{margin:0;font-size:9px;letter-spacing:1.2px}
+.color-dot{
+  width:30px;height:30px;border-radius:50%;
+  border:3px solid rgba(255,255,255,0.35);
+  transition:all .3s;
+}
+.color-dot.r{background:radial-gradient(circle at 30% 30%,#ff6b7c,#C81032);box-shadow:0 0 16px rgba(255,71,87,0.6)}
+.color-dot.y{background:radial-gradient(circle at 30% 30%,#ffdf5d,#c98800);box-shadow:0 0 16px rgba(255,217,61,0.6)}
+.color-dot.g{background:radial-gradient(circle at 30% 30%,#4dffa0,#0a7a3e);box-shadow:0 0 16px rgba(46,213,115,0.6)}
+.color-dot.b{background:radial-gradient(circle at 30% 30%,#5d6bff,#1a1e8a);box-shadow:0 0 16px rgba(55,66,250,0.6)}
 
+.uno-deck{
+  width:82px;height:118px;border-radius:12px;
+  border:2px dashed rgba(255,255,255,0.2);
+  background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));
+  color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  font-size:10px;font-weight:800;letter-spacing:.6px;
+  transition:all .15s;
+  overflow:hidden;
+}
+.uno-deck svg{width:30px;height:30px;opacity:.5}
+.uno-deck:active:not(:disabled){
+  transform:scale(.95);
+  border-color:var(--mint);
+  background:rgba(46,230,168,0.08);
+}
+.uno-deck:disabled{opacity:.35;cursor:not-allowed}
+
+.uno-players{
+  display:flex;gap:8px;padding:4px 14px 12px;
+  overflow-x:auto;flex:0 0 auto;
+  scrollbar-width:none;
+}
+.uno-players::-webkit-scrollbar{display:none}
+.uno-player{
+  background:rgba(15,17,24,0.7);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px 12px;
+  display:flex;flex-direction:column;align-items:center;
+  min-width:72px;max-width:90px;
+  flex:0 0 auto;
+  transition:all .25s;
+  overflow:hidden;
+}
+.uno-player.turn{
+  border-color:rgba(46,230,168,0.6);
+  background:linear-gradient(180deg,rgba(46,230,168,0.12),rgba(15,17,24,0.7));
+  box-shadow:0 0 16px rgba(46,230,168,0.3);
+}
+.uno-player.me .uno-pname{color:var(--gold)}
+.uno-pname{
+  font-size:11px;font-weight:900;letter-spacing:.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:100%;color:var(--text-soft);text-transform:uppercase;
+}
+.uno-pcount{
+  font-size:15px;font-weight:900;color:var(--gold);
+  margin-top:3px;letter-spacing:-.3px;
+  display:flex;align-items:baseline;gap:3px;
+}
+.uno-pcount small{font-size:8.5px;font-weight:700;opacity:.6;letter-spacing:.5px}
+
+.uno-chat{
+  flex:0 0 auto;max-height:72px;overflow-y:auto;
+  padding:8px 14px;
+  display:flex;flex-direction:column;gap:5px;
+  border-top:1px solid var(--line);
+  background:rgba(9,10,15,0.4);
+  scrollbar-width:thin;
+}
+.uno-chat .msg{
+  font-size:12px;padding:6px 11px;max-width:90%;border-radius:11px;
+}
+.uno-chat .msg .who{font-size:9.5px;margin-bottom:1px}
+.uno-chatbar{
+  display:flex;gap:8px;padding:8px 14px;
+  background:rgba(15,17,24,0.9);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  flex:0 0 auto;
+}
+.uno-chatbar .inp{padding:11px 14px;font-size:13px;border-radius:11px}
+.uno-chatbar .sendbtn{width:44px;flex:0 0 44px;border-radius:11px}
+
+.uno-hand-wrap{
+  flex:0 0 auto;overflow-x:auto;overflow-y:hidden;
+  padding:20px 14px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(15,17,24,0.95),rgba(9,10,15,0.98));
+  border-top:1px solid var(--line);
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  min-height:130px;
+}
+.uno-hand-wrap::-webkit-scrollbar{display:none}
+.uno-hand{
+  display:flex;gap:8px;min-height:110px;align-items:flex-end;padding:8px 4px 4px;
+}
+.uno-card-wrap{
+  flex:0 0 auto;
+  transition:transform .2s cubic-bezier(.4,0,.2,1);
+  will-change:transform;
+}
+.uno-card-wrap:hover{transform:translateY(-16px)}
+.uno-card-wrap:active{transform:translateY(-8px) scale(.97)}
+
+/* ============ REAL UNO CARD ============ */
+.uno-card{
+  position:relative;
+  width:70px;height:104px;
+  border-radius:11px;
+  border:3px solid #fff;
+  overflow:hidden;
+  box-shadow:
+    0 4px 14px rgba(0,0,0,0.6),
+    0 1px 3px rgba(0,0,0,0.4),
+    inset 0 2px 0 rgba(255,255,255,0.35),
+    inset 0 -3px 0 rgba(0,0,0,0.25);
+  transition:box-shadow .2s;
+  flex:0 0 auto;
+}
+.uno-card.r{background:linear-gradient(135deg,#FF4757 0%,#B01830 100%)}
+.uno-card.y{background:linear-gradient(135deg,#FFD93D 0%,#B88600 100%)}
+.uno-card.g{background:linear-gradient(135deg,#2ED573 0%,#0A7A3E 100%)}
+.uno-card.b{background:linear-gradient(135deg,#3742FA 0%,#161C8A 100%)}
+.uno-card.wild{
+  background:conic-gradient(from 0deg,
+    #FF4757 0deg 90deg,
+    #FFD93D 90deg 180deg,
+    #2ED573 180deg 270deg,
+    #3742FA 270deg 360deg);
+}
+.uno-card.playable{
+  box-shadow:
+    0 0 0 2px var(--mint),
+    0 8px 26px rgba(46,230,168,0.55),
+    0 4px 14px rgba(0,0,0,0.6),
+    inset 0 2px 0 rgba(255,255,255,0.35),
+    inset 0 -3px 0 rgba(0,0,0,0.25);
+}
+.uno-oval{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(-25deg);
+  width:76%;height:84%;
+  background:radial-gradient(ellipse at 40% 30%,#fff,#F0F0F5);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 8px rgba(0,0,0,0.12);
+}
+.uno-center-text{
+  font-family:'Montserrat',sans-serif;
+  font-size:34px;font-weight:900;
+  transform:rotate(25deg);
+  line-height:1;
+  letter-spacing:-1px;
+}
+.uno-center-text.color-r{color:#B01830}
+.uno-center-text.color-y{color:#B88600}
+.uno-center-text.color-g{color:#0A7A3E}
+.uno-center-text.color-b{color:#161C8A}
+.uno-center-svg{width:64%;height:64%}
+.uno-center-stack{
+  position:relative;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+}
+.uno-center-stack .uno-center-svg{width:72%;height:72%}
+.uno-center-overlay{
+  position:absolute;
+  font-family:'Montserrat',sans-serif;
+  font-size:20px;font-weight:900;color:#fff;
+  transform:rotate(25deg);
+  text-shadow:
+    0 2px 4px rgba(0,0,0,0.8),
+    0 0 8px rgba(0,0,0,0.6),
+    0 0 2px rgba(0,0,0,0.9);
+  line-height:1;
+}
+.uno-corner{
+  position:absolute;
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:900;
+  color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,0.6);
+  line-height:1;
+  letter-spacing:-.3px;
+}
+.uno-corner.tl{top:5px;left:8px}
+.uno-corner.br{bottom:5px;right:8px;transform:rotate(180deg)}
+
+/* ============================================================
+   UNO ACTION BUTTONS
+   ============================================================ */
 .uno-unobtn{
-  position:fixed;bottom:150px;right:16px;width:88px;height:88px;border-radius:50%;
-  background:linear-gradient(135deg,#ff4757,#c0392b);color:#fff;
-  font-weight:900;font-size:19px;border:4px solid #fff;
-  box-shadow:0 8px 24px rgba(255,71,87,.6);
-  animation:unoPulse 1s infinite;z-index:20;
+  position:fixed;bottom:170px;right:16px;
+  width:88px;height:88px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#FF5C7C,#C81032 70%);
+  color:#fff;font-weight:900;font-size:19px;letter-spacing:.5px;
+  border:4px solid #fff;
+  box-shadow:
+    0 8px 28px rgba(255,30,60,0.7),
+    0 0 0 4px rgba(255,30,60,0.25);
+  animation:unoPulse 1s infinite;
+  z-index:20;
+  display:flex;align-items:center;justify-content:center;
+}
+.uno-unobtn::before{
+  content:"";position:absolute;inset:6px;border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,0.25),transparent 50%);
+  pointer-events:none;
 }
 @keyframes unoPulse{
   0%,100%{transform:scale(1)}
   50%{transform:scale(1.08)}
 }
 .uno-passbtn{
-  position:fixed;bottom:150px;right:16px;padding:16px 26px;border-radius:50px;
-  background:var(--card2);color:var(--text);font-weight:900;font-size:16px;
-  border:2px solid var(--border);z-index:20;box-shadow:var(--shadow);
+  position:fixed;bottom:170px;right:16px;
+  padding:16px 28px;border-radius:50px;
+  background:linear-gradient(135deg,var(--surface-3),var(--surface-2));
+  color:var(--text);font-weight:900;font-size:15px;letter-spacing:.5px;
+  border:2px solid var(--line-2);
+  z-index:20;
+  box-shadow:var(--shadow-md);
+  display:flex;align-items:center;gap:8px;
 }
 
-/* ===== COLOR PICKER ===== */
-.color-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+/* ============================================================
+   COLOR PICKER
+   ============================================================ */
+.color-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;
+}
 .color-btn{
-  padding:22px;border-radius:14px;border:none;color:#fff;
-  font-weight:900;font-size:16px;
+  padding:24px 16px;border-radius:14px;color:#fff;
+  font-weight:900;font-size:15px;letter-spacing:.5px;
+  transition:transform .15s;
+  position:relative;overflow:hidden;
 }
-.color-btn.r{background:#ff4757}
-.color-btn.y{background:#ffd93d;color:#3a2b00}
-.color-btn.g{background:#2ed573}
-.color-btn.b{background:#3742fa}
+.color-btn::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,0.25),transparent 50%);
+  pointer-events:none;
+}
+.color-btn:active{transform:scale(.96)}
+.color-btn.r{background:linear-gradient(135deg,#FF4757,#B01830);box-shadow:0 6px 20px rgba(255,71,87,0.5)}
+.color-btn.y{background:linear-gradient(135deg,#FFD93D,#B88600);color:#2B1E00;box-shadow:0 6px 20px rgba(255,217,61,0.5)}
+.color-btn.g{background:linear-gradient(135deg,#2ED573,#0A7A3E);box-shadow:0 6px 20px rgba(46,213,115,0.5)}
+.color-btn.b{background:linear-gradient(135deg,#3742FA,#161C8A);box-shadow:0 6px 20px rgba(55,66,250,0.5)}
 
-/* ===== WINNER / OVERLAY ===== */
+/* ============================================================
+   OVERLAYS
+   ============================================================ */
 .overlay{
-  position:fixed;inset:0;background:rgba(4,6,14,.86);backdrop-filter:blur(8px);
-  display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;
+  position:fixed;inset:0;
+  background:rgba(4,5,9,0.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;z-index:50;
+  animation:fadeIn .25s ease-out;
 }
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .overlay-card{
-  width:100%;max-width:420px;background:var(--card);border:1px solid var(--border);
-  border-radius:22px;padding:24px 20px;text-align:center;box-shadow:var(--shadow);
+  width:100%;max-width:420px;
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:1px solid var(--line-2);
+  border-radius:var(--radius-xl);
+  padding:28px 22px;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
   max-height:88dvh;overflow-y:auto;
+  position:relative;
 }
-.win-icon{font-size:52px;line-height:1}
-#winnerTitle{margin:10px 0 4px;font-size:24px;font-weight:900}
-#winnerSub{color:var(--muted);font-size:13px;margin:0 0 16px;font-weight:600}
-.win-roles{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;text-align:left}
+.overlay-card::before{
+  content:"";position:absolute;inset:0;border-radius:var(--radius-xl);
+  padding:1px;
+  background:linear-gradient(135deg,rgba(255,184,0,0.4),transparent 50%,rgba(255,30,60,0.3));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  pointer-events:none;
+}
+.overlay-card h3{
+  margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.3px;
+}
+.win-icon{font-size:56px;line-height:1;display:flex;justify-content:center}
+.win-icon svg{
+  width:56px;height:56px;
+  filter:drop-shadow(0 4px 20px rgba(255,184,0,0.6));
+}
+#winnerTitle{margin:14px 0 6px;font-size:24px;font-weight:900;letter-spacing:-.6px;color:#fff}
+#winnerSub{color:var(--muted);font-size:12.5px;margin:0 0 18px;font-weight:600;letter-spacing:.2px}
+.win-roles{
+  display:flex;flex-direction:column;gap:7px;margin-bottom:20px;text-align:left;
+}
 .wrow{
   display:flex;justify-content:space-between;align-items:center;
-  padding:9px 12px;border-radius:11px;background:var(--card2);
-  border:1px solid var(--border);font-size:14px;font-weight:700;
+  padding:11px 14px;border-radius:11px;
+  background:var(--surface-3);
+  border:1px solid var(--line);
+  font-size:13.5px;font-weight:700;
+  gap:8px;overflow:hidden;
 }
-.wrow.dead{opacity:.5}
-#restartBtn{margin-bottom:8px}
+.wrow.dead{opacity:.45}
+.wrow > span:first-child{
+  display:flex;align-items:center;gap:7px;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.wrow svg{width:15px;height:15px;flex:0 0 15px}
+#restartBtn{margin-bottom:10px}
 
+/* ============================================================
+   TOAST
+   ============================================================ */
 #toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
-  background:rgba(20,26,43,.96);color:#fff;padding:12px 20px;border-radius:14px;
-  font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:99;
-  border:1px solid #2b3550;max-width:88vw;text-align:center;
+  background:rgba(15,17,24,0.96);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:var(--text);padding:13px 22px;border-radius:14px;
+  font-size:13.5px;font-weight:700;letter-spacing:.2px;
+  opacity:0;pointer-events:none;transition:all .3s;z-index:99;
+  border:1px solid var(--line-2);
+  box-shadow:var(--shadow-lg);
+  max-width:88vw;text-align:center;
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted-2)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (min-width:600px){
+  .game-grid{flex-direction:row}
+  .game-card{flex:1}
+  .game-card::after{
+    background:linear-gradient(to top,rgba(9,10,15,0.98) 0%,rgba(9,10,15,0.75) 35%,rgba(9,10,15,0.1) 65%,transparent 100%);
+  }
+  .gc-content{padding:52px 20px 20px}
+  .gc-title{font-size:20px}
+}
+@media (max-height:640px){
+  .gc-content{padding-top:44px}
+  .players{max-height:28dvh}
+  .chat{min-height:60px}
+  .uno-play{min-height:120px;padding:10px 14px}
+  .uno-deck{width:70px;height:100px}
+  .uno-card{width:62px;height:92px}
+  .uno-oval{width:72%;height:80%}
+  .uno-center-text{font-size:30px}
+}
 </style>
 </head>
-<body class="night">
+<body>
 
 <div id="toast"></div>
 
-<!-- ============ MENU ============ -->
+<!-- ============================================================
+     MENU SCREEN
+     ============================================================ -->
 <section id="screen-menu" class="screen active">
-  <h1 class="menu-title">OYUN SALONU</h1>
-  <p class="menu-sub">Bir oyun seç ve arkadaşlarınla oyna</p>
-  <div class="game-grid">
-    <div class="game-card vampir" data-game="vampir">
-      <span class="gc-badge"><span class="dot"></span><span id="count-vampir">0</span> Kişi</span>
-      <div class="gc-icon">🧛</div>
-      <div class="gc-title">VAMPİR - KÖYLÜ</div>
-      <div class="gc-desc">Gece avlan, gündüz tartış. Vampirleri bul!</div>
+  <div class="menu-wrap">
+    <div class="menu-header">
+      <p class="menu-eyebrow">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="#FFB800"><path d="M12 2l3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9z"/></svg>
+        PREMIUM GAME LOUNGE
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="#FFB800"><path d="M12 2l3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9z"/></svg>
+      </p>
+      <h1 class="menu-title">OYUN SALONU</h1>
+      <p class="menu-sub">Arkadaşlarınla oyna · Tek tıkla başla</p>
     </div>
-    <div class="game-card uno" data-game="uno">
-      <span class="gc-badge"><span class="dot"></span><span id="count-uno">0</span> Kişi</span>
-      <div class="gc-icon">🎴</div>
-      <div class="gc-title">UNO</div>
-      <div class="gc-desc">Klasik kart oyunu. Renk veya sayı eşleştir, UNO de!</div>
+
+    <div class="game-grid">
+
+      <!-- ========== VAMPİR KART ========== -->
+      <div class="game-card vampir" data-game="vampir">
+        <svg class="gc-art" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="vs-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a0410"/>
+              <stop offset="45%" stop-color="#3d0820"/>
+              <stop offset="100%" stop-color="#08010a"/>
+            </linearGradient>
+            <radialGradient id="vs-moon" cx="45%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#fff5e0"/>
+              <stop offset="25%" stop-color="#ff8fa3"/>
+              <stop offset="55%" stop-color="#ff1e3c"/>
+              <stop offset="100%" stop-color="#5a0a1a"/>
+            </radialGradient>
+            <radialGradient id="vs-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff1e3c" stop-opacity="0.55"/>
+              <stop offset="60%" stop-color="#ff1e3c" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#ff1e3c" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="vs-fog" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#6a0a25" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#6a0a25" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="vs-castle" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0a0208"/>
+              <stop offset="100%" stop-color="#050108"/>
+            </linearGradient>
+            <filter id="vs-blur">
+              <feGaussianBlur stdDeviation="10"/>
+            </filter>
+            <filter id="vs-blur2">
+              <feGaussianBlur stdDeviation="4"/>
+            </filter>
+          </defs>
+
+          <rect width="600" height="320" fill="url(#vs-sky)"/>
+
+          <!-- Stars -->
+          <g fill="#ffffff" opacity="0.75">
+            <circle cx="55" cy="38" r="1.3"/>
+            <circle cx="115" cy="68" r="0.9"/>
+            <circle cx="195" cy="32" r="1.5"/>
+            <circle cx="278" cy="52" r="1"/>
+            <circle cx="348" cy="22" r="1.2"/>
+            <circle cx="98" cy="115" r="0.8"/>
+            <circle cx="510" cy="58" r="1.4"/>
+            <circle cx="555" cy="32" r="0.9"/>
+            <circle cx="472" cy="92" r="1"/>
+          </g>
+
+          <!-- Moon glow -->
+          <circle cx="440" cy="118" r="120" fill="url(#vs-glow)"/>
+          <circle cx="440" cy="118" r="85" fill="url(#vs-glow)" opacity="0.7"/>
+
+          <!-- Moon -->
+          <circle cx="440" cy="118" r="68" fill="url(#vs-moon)"/>
+
+          <!-- Moon craters -->
+          <g fill="#8b1a3a" opacity="0.45">
+            <ellipse cx="425" cy="100" rx="13" ry="9"/>
+            <ellipse cx="462" cy="130" rx="10" ry="7"/>
+            <ellipse cx="432" cy="142" rx="7" ry="5"/>
+            <ellipse cx="455" cy="98" rx="6" ry="4"/>
+            <ellipse cx="415" cy="125" rx="5" ry="3"/>
+          </g>
+
+          <!-- Castle silhouette -->
+          <path d="M 0 320 L 0 240 L 32 240 L 32 205 L 52 205 L 52 240 L 82 240 L 82 195 L 104 195 L 104 240 L 130 240 L 130 178 L 158 178 L 158 240 L 182 240 L 182 205 L 210 205 L 210 240 L 258 240 L 258 215 L 282 215 L 282 240 L 320 240 L 320 198 L 342 198 L 342 240 L 385 240 L 385 218 L 405 218 L 405 240 L 450 240 L 450 205 L 472 205 L 472 240 L 522 240 L 522 222 L 552 222 L 552 240 L 600 240 L 600 320 Z" fill="url(#vs-castle)"/>
+
+          <!-- Castle windows (crimson glow) -->
+          <g fill="#ff1e3c" opacity="0.85">
+            <rect x="108" y="208" width="6" height="14" rx="2"/>
+            <rect x="138" y="200" width="6" height="14" rx="2"/>
+            <rect x="328" y="212" width="6" height="12" rx="2"/>
+            <rect x="458" y="214" width="6" height="12" rx="2"/>
+            <rect x="500" y="228" width="4" height="8" rx="1"/>
+          </g>
+          <g fill="#ff1e3c" opacity="0.4" filter="url(#vs-blur2)">
+            <rect x="108" y="208" width="6" height="14" rx="2"/>
+            <rect x="138" y="200" width="6" height="14" rx="2"/>
+            <rect x="328" y="212" width="6" height="12" rx="2"/>
+            <rect x="458" y="214" width="6" height="12" rx="2"/>
+          </g>
+
+          <!-- Fog -->
+          <ellipse cx="300" cy="295" rx="380" ry="45" fill="url(#vs-fog)"/>
+          <ellipse cx="160" cy="285" rx="220" ry="30" fill="url(#vs-fog)" opacity="0.6"/>
+          <ellipse cx="460" cy="290" rx="200" ry="25" fill="url(#vs-fog)" opacity="0.5"/>
+
+          <!-- Vampire silhouette -->
+          <g fill="#040106">
+            <!-- Cape -->
+            <path d="M 272 320 L 246 268 Q 235 226 258 202 Q 272 182 288 172 L 298 180 L 310 168 L 322 180 L 332 172 Q 348 182 362 202 Q 385 226 374 268 L 348 320 Z"/>
+            <!-- Head -->
+            <circle cx="310" cy="155" r="24"/>
+            <!-- Hair / mane -->
+            <path d="M 284 158 Q 280 138 290 130 Q 302 122 310 128 Q 318 122 330 130 Q 340 138 336 158 Q 330 150 322 148 Q 318 152 310 150 Q 302 152 298 148 Q 290 150 284 158 Z" fill="#020105"/>
+          </g>
+
+          <!-- Vampire eyes glow -->
+          <g fill="#ff1e3c">
+            <circle cx="302" cy="155" r="2.8"/>
+            <circle cx="318" cy="155" r="2.8"/>
+          </g>
+          <g fill="#ff1e3c" opacity="0.5" filter="url(#vs-blur2)">
+            <circle cx="302" cy="155" r="7"/>
+            <circle cx="318" cy="155" r="7"/>
+          </g>
+
+          <!-- Bats -->
+          <g fill="#040106">
+            <path d="M 175 130 q -9 -7 -18 0 q 9 5 18 0 Z M 175 130 q 9 -7 18 0 q -9 5 -18 0 Z"/>
+            <path d="M 500 78 q -7 -6 -14 0 q 7 4 14 0 Z M 500 78 q 7 -6 14 0 q -7 4 -14 0 Z"/>
+            <path d="M 385 55 q -5 -4 -11 0 q 5 3 11 0 Z M 385 55 q 5 -4 11 0 q -5 3 -11 0 Z"/>
+            <path d="M 220 88 q -4 -3 -9 0 q 4 2 9 0 Z M 220 88 q 4 -3 9 0 q -4 2 -9 0 Z"/>
+          </g>
+        </svg>
+
+        <span class="gc-badge">
+          <span class="live-dot"></span>
+          <span id="count-vampir">0</span>
+          <span>Kişi</span>
+        </span>
+
+        <div class="gc-content">
+          <h2 class="gc-title">VAMPİR – KÖYLÜ</h2>
+          <p class="gc-desc">Gece avlan, gündüz tartış. Gizli vampirleri bul!</p>
+        </div>
+      </div>
+
+      <!-- ========== UNO KART ========== -->
+      <div class="game-card uno" data-game="uno">
+        <svg class="gc-art" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="uno-sky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0a1424"/>
+              <stop offset="100%" stop-color="#050810"/>
+            </linearGradient>
+            <linearGradient id="u-red" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FF6B7C"/>
+              <stop offset="100%" stop-color="#B01830"/>
+            </linearGradient>
+            <linearGradient id="u-yellow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFE45C"/>
+              <stop offset="100%" stop-color="#B88600"/>
+            </linearGradient>
+            <linearGradient id="u-green" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4DFFA0"/>
+              <stop offset="100%" stop-color="#0A7A3E"/>
+            </linearGradient>
+            <linearGradient id="u-blue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5D6BFF"/>
+              <stop offset="100%" stop-color="#161C8A"/>
+            </linearGradient>
+            <radialGradient id="uno-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#2E8BFF" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#2E8BFF" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="uno-shadow" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.65"/>
+            </filter>
+            <filter id="uno-blur">
+              <feGaussianBlur stdDeviation="14"/>
+            </filter>
+          </defs>
+
+          <rect width="600" height="320" fill="url(#uno-sky)"/>
+
+          <!-- Ambient glow -->
+          <ellipse cx="300" cy="160" rx="260" ry="130" fill="url(#uno-glow)"/>
+
+          <!-- Ambient stars -->
+          <g fill="#fff" opacity="0.4">
+            <circle cx="60" cy="50" r="1"/>
+            <circle cx="540" cy="70" r="1.2"/>
+            <circle cx="90" cy="240" r="0.8"/>
+            <circle cx="520" cy="250" r="1"/>
+            <circle cx="300" cy="40" r="0.9"/>
+          </g>
+
+          <!-- Fanned cards -->
+          <g filter="url(#uno-shadow)">
+
+            <!-- Leftmost RED card rotated -26 -->
+            <g transform="translate(170, 175) rotate(-26)">
+              <rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-red)" stroke="#fff" stroke-width="2.5"/>
+              <ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/>
+              <text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#B01830" text-anchor="middle">7</text>
+              <text x="-33" y="-45" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff">7</text>
+              <text x="33" y="55" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff" transform="rotate(180 33 50)">7</text>
+            </g>
+
+            <!-- YELLOW -->
+            <g transform="translate(232, 165) rotate(-13)">
+              <rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-yellow)" stroke="#fff" stroke-width="2.5"/>
+              <ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/>
+              <text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#B88600" text-anchor="middle">3</text>
+              <text x="-33" y="-45" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff">3</text>
+              <text x="33" y="55" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff" transform="rotate(180 33 50)">3</text>
+            </g>
+
+            <!-- GREEN (center) -->
+            <g transform="translate(300, 158) rotate(0)">
+              <rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-green)" stroke="#fff" stroke-width="2.5"/>
+              <ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/>
+              <text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#0A7A3E" text-anchor="middle">9</text>
+              <text x="-33" y="-45" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff">9</text>
+              <text x="33" y="55" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff" transform="rotate(180 33 50)">9</text>
+            </g>
+
+            <!-- BLUE -->
+            <g transform="translate(368, 165) rotate(13)">
+              <rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-blue)" stroke="#fff" stroke-width="2.5"/>
+              <ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/>
+              <text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="26" fill="#161C8A" text-anchor="middle">+2</text>
+              <text x="-33" y="-45" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff">+2</text>
+              <text x="33" y="55" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff" transform="rotate(180 33 50)">+2</text>
+            </g>
+
+            <!-- WILD -->
+            <g transform="translate(430, 175) rotate(26)">
+              <clipPath id="wild-clip">
+                <rect x="-42" y="-62" width="84" height="124" rx="9"/>
+              </clipPath>
+              <g clip-path="url(#wild-clip)">
+                <rect x="-42" y="-62" width="42" height="62" fill="url(#u-red)"/>
+                <rect x="0" y="-62" width="42" height="62" fill="url(#u-yellow)"/>
+                <rect x="-42" y="0" width="42" height="62" fill="url(#u-green)"/>
+                <rect x="0" y="0" width="42" height="62" fill="url(#u-blue)"/>
+              </g>
+              <rect x="-42" y="-62" width="84" height="124" rx="9" fill="none" stroke="#fff" stroke-width="2.5"/>
+              <ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)" opacity="0.96"/>
+              <g transform="translate(0,0) rotate(-28)">
+                <polygon points="0,-30 26,0 0,30 -26,0" fill="url(#u-red)"/>
+                <polygon points="0,-30 26,0 0,0" fill="url(#u-yellow)"/>
+                <polygon points="26,0 0,30 0,0" fill="url(#u-green)"/>
+                <polygon points="0,30 -26,0 0,0" fill="url(#u-blue)"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Reflection glow under cards -->
+          <ellipse cx="300" cy="285" rx="180" ry="14" fill="#2E8BFF" opacity="0.15" filter="url(#uno-blur)"/>
+        </svg>
+
+        <span class="gc-badge">
+          <span class="live-dot"></span>
+          <span id="count-uno">0</span>
+          <span>Kişi</span>
+        </span>
+
+        <div class="gc-content">
+          <h2 class="gc-title">UNO</h2>
+          <p class="gc-desc">Klasik kart oyunu · Renk veya sayı eşleştir, UNO de!</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ LOGIN ============ -->
+<!-- ============================================================
+     LOGIN SCREEN
+     ============================================================ -->
 <section id="screen-login" class="screen">
-  <button class="back" id="backToMenu">←</button>
   <div class="login-wrap">
-    <h1 class="game-title" id="gameTitle">VAMPİR - KÖYLÜ</h1>
-    <div class="card">
+    <button class="back" id="backToMenu" aria-label="Geri">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+    <h1 class="game-title" id="gameTitle">VAMPİR – KÖYLÜ</h1>
+    <div class="login-card">
       <label class="lbl">TAKMA AD</label>
       <input id="nameInput" class="inp" maxlength="14" placeholder="Adını yaz..." autocomplete="off">
       <div style="height:14px"></div>
@@ -425,15 +1291,23 @@ button{font-family:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- ============ LOBBY ============ -->
+<!-- ============================================================
+     LOBBY SCREEN
+     ============================================================ -->
 <section id="screen-lobby" class="screen">
   <div class="lobby-wrap">
     <div class="roomcode-card">
       <div class="lbl">ODA KODU</div>
       <div class="roomcode" id="roomCodeText">----</div>
-      <button id="copyBtn" class="btn small">📋 Kodu Kopyala</button>
+      <button id="copyBtn" class="btn small">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="8" y="8" width="12" height="12" rx="2"/>
+          <path d="M16 8V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/>
+        </svg>
+        Kodu Kopyala
+      </button>
     </div>
-    <div class="card grow" style="display:flex;flex-direction:column;min-height:0">
+    <div class="card grow" style="display:flex;flex-direction:column;min-height:0;background:rgba(15,17,24,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-2);border-radius:var(--radius-lg);padding:18px;overflow:hidden">
       <div class="lbl">OYUNCULAR (<span id="playerCount">0</span>)</div>
       <div id="lobbyPlayers" class="lobby-players"></div>
     </div>
@@ -443,11 +1317,17 @@ button{font-family:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- ============ VAMPIR GAME ============ -->
+<!-- ============================================================
+     VAMPIR SCREEN
+     ============================================================ -->
 <section id="screen-vampir" class="screen">
   <div class="gbar">
-    <button id="vampirLeaveBtn" class="iconbtn" title="Ayrıl">✕</button>
-    <div class="phase-pill" id="phasePill">🌙 Gece</div>
+    <button id="vampirLeaveBtn" class="iconbtn" title="Ayrıl">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <div class="phase-pill" id="phasePill">Gece</div>
     <div class="grow"></div>
     <div class="timer" id="timer">--</div>
   </div>
@@ -461,15 +1341,25 @@ button{font-family:inherit;cursor:pointer}
   <div class="chat" id="chat"></div>
   <div class="chatbar">
     <input id="chatInput" class="inp" placeholder="Mesaj yaz..." maxlength="200" autocomplete="off" disabled>
-    <button id="chatSend" class="sendbtn" disabled>➤</button>
+    <button id="chatSend" class="sendbtn" disabled aria-label="Gönder">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
+      </svg>
+    </button>
   </div>
 </section>
 
-<!-- ============ UNO GAME ============ -->
+<!-- ============================================================
+     UNO SCREEN
+     ============================================================ -->
 <section id="screen-uno" class="screen">
   <div class="uno-header">
-    <button id="unoLeaveBtn" class="iconbtn" title="Ayrıl">✕</button>
-    <div class="uno-title">UNO · Oda <span id="unoRoomCode">----</span></div>
+    <button id="unoLeaveBtn" class="iconbtn" title="Ayrıl">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <div class="uno-title">UNO · ODA <span id="unoRoomCode">----</span></div>
     <div class="uno-turn" id="unoTurnInfo">...</div>
   </div>
 
@@ -480,7 +1370,10 @@ button{font-family:inherit;cursor:pointer}
       <div class="color-dot r" id="unoColor"></div>
     </div>
     <button class="uno-deck" id="unoDeckBtn">
-      <span>🂠</span><span>Kart Çek</span>
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v10h10V7H7z"/>
+      </svg>
+      <span>Kart Çek</span>
     </button>
   </div>
 
@@ -489,7 +1382,11 @@ button{font-family:inherit;cursor:pointer}
   <div class="uno-chat" id="unoChat"></div>
   <div class="uno-chatbar">
     <input id="unoChatInput" class="inp" maxlength="100" placeholder="Mesaj..." autocomplete="off">
-    <button id="unoChatSend" class="sendbtn">➤</button>
+    <button id="unoChatSend" class="sendbtn" aria-label="Gönder">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
+      </svg>
+    </button>
   </div>
 
   <div class="uno-hand-wrap">
@@ -497,14 +1394,21 @@ button{font-family:inherit;cursor:pointer}
   </div>
 
   <button id="unoUnoBtn" class="uno-unobtn hidden">UNO!</button>
-  <button id="unoPassBtn" class="uno-passbtn hidden">Pas</button>
+  <button id="unoPassBtn" class="uno-passbtn hidden">
+    Pas Geç
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M9 18l6-6-6-6"/>
+    </svg>
+  </button>
 </section>
 
-<!-- ============ COLOR PICKER ============ -->
+<!-- ============================================================
+     COLOR PICKER
+     ============================================================ -->
 <div id="colorPicker" class="overlay hidden">
   <div class="overlay-card">
-    <h3 style="margin:0 0 4px">Renk Seç</h3>
-    <p style="color:var(--muted);font-size:13px;margin:0 0 16px">Hangi renk devam etsin?</p>
+    <h3>Renk Seç</h3>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 4px;font-weight:600">Hangi renk devam etsin?</p>
     <div class="color-grid">
       <button class="color-btn r" data-color="r">Kırmızı</button>
       <button class="color-btn y" data-color="y">Sarı</button>
@@ -515,10 +1419,14 @@ button{font-family:inherit;cursor:pointer}
   </div>
 </div>
 
-<!-- ============ WINNER OVERLAY ============ -->
+<!-- ============================================================
+     WINNER OVERLAY
+     ============================================================ -->
 <div id="winnerOverlay" class="overlay hidden">
   <div class="overlay-card">
-    <div id="winnerIcon" class="win-icon">🏆</div>
+    <div id="winnerIcon" class="win-icon">
+      <svg viewBox="0 0 24 24" fill="#FFB800"><path d="M20 6h-3V4H7v2H4v4c0 2 2 4 4 4h1c.5 2 2 3 3 3v3H8v2h8v-2h-4v-3c1 0 2.5-1 3-3h1c2 0 4-2 4-4V6zM6 10V8h2v4H6v-2zm12 0h-2V8h2v2z"/></svg>
+    </div>
     <h2 id="winnerTitle">Kazanan</h2>
     <p id="winnerSub"></p>
     <div id="winnerRoles" class="win-roles"></div>
@@ -527,7 +1435,9 @@ button{font-family:inherit;cursor:pointer}
   </div>
 </div>
 
-<!-- ============ FIREBASE ============ -->
+<!-- ============================================================
+     FIREBASE
+     ============================================================ -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
@@ -547,9 +1457,33 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 
-/* Sabitler */
 const NIGHT_MS = 30000;
 const DAY_MS   = 60000;
+
+/* =========================================================
+   SVG İKON SETİ (emoji yok)
+   ========================================================= */
+const ICONS = {
+  moon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4l1.4-1.4M18 6l1.4-1.4"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2v20h2v-8h10l-2-4 2-4H7V2H5z"/></svg>',
+  skull:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.6 2 4 5.6 4 10c0 2.3 1 4.3 2.5 5.8V20h2v-2h2v2h3v-2h2v2h2v-4.2A8 8 0 0 0 20 10c0-4.4-3.6-8-8-8zm-3 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm6 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>',
+  ghost:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8zm-3 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>',
+  vampire:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 2 1 3 2 4l-1 3 3 3-1 3h8l-1-3 3-3-1-3c1-1 2-2 2-4 0-4-3-7-7-7zm-3 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm-3 3l-1.2 2h2.4z"/></svg>',
+  villager:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="4"/><path d="M12 13c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6z"/></svg>',
+  crown:'<svg viewBox="0 0 24 24" fill="#FFB800"><path d="M3 18h18l-2-9-5 4-2-7-2 7-5-4z"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="#FFB800"><path d="M20 6h-3V4H7v2H4v4c0 2 2 4 4 4h1c.5 2 2 3 3 3v3H8v2h8v-2h-4v-3c1 0 2.5-1 3-3h1c2 0 4-2 4-4V6zM6 10V8h2v4H6v-2zm12 0h-2V8h2v2z"/></svg>',
+  drop:'<svg viewBox="0 0 24 24" fill="#FF1E3C"><path d="M12 2C9 8 4 12 4 16a8 8 0 0 0 16 0c0-4-5-8-8-14z"/></svg>',
+  zzz:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h6l-6 6h6v2H1v-2l6-6H1V5h8v2zm10 5h5l-5 5h5v2h-7v-2l5-5h-3v-2zm6-8h5l-5 5h5v2h-7V9l5-5h-3V2h5v2z"/></svg>',
+  speech:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v12H8l-4 4V4z"/></svg>',
+  scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l-3 7h6L5 7zm14 0l-3 7h6l-3-7zM3 19h18"/></svg>',
+  sunCloud:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6c0 1.5.5 2.8 1.5 3.8C4.6 13.3 2 15.4 2 18c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5 0-2.6-2.6-4.7-5.5-5.2A6 6 0 0 0 12 3z"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>'
+};
 
 /* =========================================================
    YARDIMCILAR
@@ -593,7 +1527,7 @@ let myName = sessionStorage.getItem('vs_name') || '';
 /* =========================================================
    UYGULAMA DURUMU
    ========================================================= */
-let currentGame = null;       // 'vampir' | 'uno'
+let currentGame = null;
 let roomCode = null;
 let roomRef  = null;
 let msgRef   = null;
@@ -602,7 +1536,6 @@ let isHost = false;
 let currentScreen = 'menu';
 let currentPresenceGame = null;
 
-/* Vampir koruma bayrakları */
 let vampirPlayersSig = '';
 let vampirChatSig = '';
 let vampirRendering = false;
@@ -610,16 +1543,14 @@ let phaseProcessing = false;
 let phaseLastAttempt = 0;
 let hostMigrating = false;
 
-/* UNO koruma bayrakları */
 let unoPlayersSig = '';
 let unoHandSig = '';
 let unoChatSig = '';
 let unoActionLock = false;
 let unoTurnFixLock = false;
-let unoRestartBtnBound = false;
 
-/* Renk seçici */
 let colorPickerResolve = null;
+let currentMessages = {};
 
 /* =========================================================
    EKRAN YÖNETİMİ
@@ -633,7 +1564,7 @@ function showScreen(name){
 }
 
 /* =========================================================
-   CANLI SAYAÇLAR (presence)
+   CANLI SAYAÇLAR
    ========================================================= */
 db.ref('presence/vampir').on('value', s => {
   const n = s.exists() ? Object.keys(s.val()).length : 0;
@@ -659,8 +1590,6 @@ async function clearPresence(){
   try{ await ref.onDisconnect().cancel(); }catch(e){}
   try{ await ref.remove(); }catch(e){}
 }
-
-/* Bağlantı yeniden kurulunca presence yeniden kur */
 db.ref('.info/connected').on('value', snap => {
   if(snap.val() !== true) return;
   if(!currentPresenceGame || !roomCode) return;
@@ -675,19 +1604,18 @@ db.ref('.info/connected').on('value', snap => {
 document.querySelectorAll('.game-card').forEach(card => {
   card.addEventListener('click', () => {
     currentGame = card.dataset.game;
-    $('gameTitle').textContent = currentGame === 'vampir' ? 'VAMPİR - KÖYLÜ' : 'UNO';
+    $('gameTitle').textContent = currentGame === 'vampir' ? 'VAMPİR – KÖYLÜ' : 'UNO';
     $('loginErr').textContent = '';
     showScreen('login');
   });
 });
-
 $('backToMenu').addEventListener('click', () => {
   currentGame = null;
   showScreen('menu');
 });
 
 /* =========================================================
-   LOGIN
+   ODA
    ========================================================= */
 async function generateRoomCode(game){
   for(let i=0;i<20;i++){
@@ -697,19 +1625,15 @@ async function generateRoomCode(game){
   }
   throw new Error('Oda kodu üretilemedi, tekrar dene.');
 }
-
 async function createRoom(name){
   if(!currentGame) throw new Error('Oyun seçilmedi');
   const code = await generateRoomCode(currentGame);
   await db.ref(`rooms/${currentGame}/${code}`).set({
-    code: code,
-    host: myUid,
-    state: 'lobby',
+    code: code, host: myUid, state: 'lobby',
     createdAt: firebase.database.ServerValue.TIMESTAMP
   });
   await joinRoom(code, name);
 }
-
 async function joinRoom(code, name){
   if(!currentGame) throw new Error('Oyun seçilmedi');
   const ref = db.ref(`rooms/${currentGame}/${code}`);
@@ -717,61 +1641,44 @@ async function joinRoom(code, name){
   if(!snap.exists()) throw new Error('Oda bulunamadı. Kodu kontrol et.');
   const room = snap.val();
   const prev = (room.players || {})[myUid];
-
   if(!prev){
     if(room.state === 'playing') throw new Error('Bu odada oyun başlamış.');
     if(room.state === 'ended')   throw new Error('Bu odada oyun bitmiş.');
     const count = Object.keys(room.players || {}).length;
     if(currentGame === 'uno' && count >= 6) throw new Error('UNO odası dolu (max 6).');
   }
-
   const upd = {
-    name: name,
-    connected: true,
+    name: name, connected: true,
     joinedAt: (prev && prev.joinedAt) ? prev.joinedAt : firebase.database.ServerValue.TIMESTAMP
   };
   if(!prev){
-    upd.alive = true;
-    upd.role = null;
+    upd.alive = true; upd.role = null;
     if(currentGame === 'uno') upd.hand = null;
   }
   await ref.child('players/' + myUid).update(upd);
-
   sessionStorage.setItem('vs_name', name);
   myName = name;
-
   attachRoom(code);
 }
-
 function attachRoom(code){
   if(roomRef){ roomRef.off(); roomRef = null; }
   if(msgRef){ msgRef.off(); msgRef = null; }
-
   roomCode = code;
   roomRef = db.ref(`rooms/${currentGame}/${code}`);
-
   roomRef.on('value', onRoomUpdate);
   msgRef = roomRef.child('messages').limitToLast(150);
   msgRef.on('value', onMessages);
-
   setPresence(currentGame, code);
   showScreen('lobby');
 }
-
 function detachRoom(){
   if(roomRef){ roomRef.off(); roomRef = null; }
   if(msgRef){ msgRef.off(); msgRef = null; }
-  roomCode = null;
-  latestRoom = null;
-  isHost = false;
-  vampirPlayersSig = '';
-  vampirChatSig = '';
-  unoPlayersSig = '';
-  unoHandSig = '';
-  unoChatSig = '';
+  roomCode = null; latestRoom = null; isHost = false;
+  vampirPlayersSig = ''; vampirChatSig = '';
+  unoPlayersSig = ''; unoHandSig = ''; unoChatSig = '';
   currentMessages = {};
 }
-
 async function leaveRoom(){
   const ref = roomRef;
   const room = latestRoom;
@@ -818,14 +1725,9 @@ function onRoomUpdate(snap){
     if(wasIn) toast('Oda kapatıldı');
     return;
   }
-
   latestRoom = room;
   isHost = (room.host === myUid);
-
-  if(room.state === 'lobby'){
-    checkHostMigration(room);
-  }
-
+  if(room.state === 'lobby') checkHostMigration(room);
   if(room.state === 'lobby'){
     setTheme('night');
     showScreen('lobby');
@@ -844,29 +1746,24 @@ function onRoomUpdate(snap){
   }
   updateTimerDisplay();
 }
-
 function checkHostMigration(room){
   if(hostMigrating) return;
   if(!room.players) return;
   const hostP = room.players[room.host];
   if(hostP && hostP.connected !== false) return;
-
   const cands = Object.entries(room.players)
     .filter(([id,p]) => p && p.connected !== false)
     .sort((a,b) => (a[1].joinedAt||0) - (b[1].joinedAt||0));
-
   if(!cands.length) return;
   if(cands[0][0] !== myUid) return;
-
   hostMigrating = true;
   roomRef.child('host').transaction(h => h === room.host ? myUid : undefined)
     .finally(() => { setTimeout(()=>{ hostMigrating = false; }, 1200); });
 }
 
 /* =========================================================
-   MESAJLAR (ortak)
+   MESAJLAR
    ========================================================= */
-let currentMessages = {};
 function onMessages(snap){
   currentMessages = snap.val() || {};
   if(!latestRoom) return;
@@ -879,18 +1776,15 @@ function onMessages(snap){
    ========================================================= */
 function renderLobby(room){
   $('roomCodeText').textContent = room.code || roomCode || '----';
-
   const players = Object.entries(room.players || {})
     .map(([id,p]) => Object.assign({id}, p))
     .sort((a,b) => (a.joinedAt||0) - (b.joinedAt||0));
-
   $('playerCount').textContent = players.length;
-
   $('lobbyPlayers').innerHTML = players.map(p => `
     <div class="prow ${p.id===myUid?'me':''}">
       <div class="avatar">${esc((p.name||'?').charAt(0).toUpperCase())}</div>
       <div class="pinfo">
-        <div class="pname">${esc(p.name)}${p.id===room.host?' <span class="crown">👑</span>':''}${p.id===myUid?' <span class="you">(sen)</span>':''}</div>
+        <div class="pname">${esc(p.name)}${p.id===room.host?' <span class="crown">'+ICONS.crown+'</span>':''}${p.id===myUid?' <span class="you">(SEN)</span>':''}</div>
       </div>
       <span class="dot-ind ${p.connected===false?'off':''}"></span>
     </div>
@@ -899,7 +1793,6 @@ function renderLobby(room){
   const hostNow = room.host === myUid;
   const btn = $('startBtn');
   btn.style.display = hostNow ? 'block' : 'none';
-
   let canStart = false, hintText = '';
   if(currentGame === 'vampir'){
     canStart = players.length >= 3;
@@ -914,7 +1807,7 @@ function renderLobby(room){
 }
 
 /* =========================================================
-   VAMPİR - KÖYLÜ
+   VAMPİR
    ========================================================= */
 function computeWinner(players){
   const list = Object.values(players || {}).filter(p => p && p.role);
@@ -937,7 +1830,6 @@ function cloneWithDeath(players, deadId){
   if(deadId && p[deadId]) p[deadId].alive = false;
   return p;
 }
-
 function isVampirLeader(room){
   const entries = Object.entries(room.players || {})
     .filter(([id, p]) => p && p.connected !== false);
@@ -955,26 +1847,18 @@ async function startVampir(){
   if(!room || room.host !== myUid || room.state !== 'lobby') return;
   const ids = Object.keys(room.players || {});
   if(ids.length < 3) return;
-
   const vampCount = ids.length >= 6 ? 2 : 1;
   const order = shuffle(ids.slice());
   const updates = {
-    state: 'playing',
-    phase: 'night',
-    round: 1,
-    winner: null,
-    lastNight: null,
-    lastDay: null,
-    nightVotes: null,
-    dayVotes: null,
-    messages: null,
+    state: 'playing', phase: 'night', round: 1,
+    winner: null, lastNight: null, lastDay: null,
+    nightVotes: null, dayVotes: null, messages: null,
     phaseEnd: now() + NIGHT_MS
   };
   order.forEach((id, i) => {
     updates['players/' + id + '/role'] = (i < vampCount) ? 'vampir' : 'koylu';
     updates['players/' + id + '/alive'] = true;
   });
-
   $('startBtn').disabled = true;
   try{ await roomRef.update(updates); }
   catch(e){ toast('Oyun başlatılamadı'); $('startBtn').disabled = false; }
@@ -989,39 +1873,44 @@ function renderVampir(room){
     const ended = room.state === 'ended';
 
     const pill = $('phasePill');
-    if(ended){ pill.textContent = '🏁 Oyun Bitti'; pill.className = 'phase-pill'; }
-    else if(isNight){ pill.textContent = '🌙 Gece'; pill.className = 'phase-pill'; }
-    else { pill.textContent = '☀️ Gündüz'; pill.className = 'phase-pill day'; }
+    if(ended){ pill.innerHTML = ICONS.flag + ' Oyun Bitti'; pill.className = 'phase-pill'; }
+    else if(isNight){ pill.innerHTML = ICONS.moon + ' Gece'; pill.className = 'phase-pill'; }
+    else { pill.innerHTML = ICONS.sun + ' Gündüz'; pill.className = 'phase-pill day'; }
 
     $('gsub').textContent = ended ? ('Oda ' + roomCode) : ('Tur ' + (room.round||1) + ' · Oda ' + roomCode);
 
-    let roleTxt = '—', roleCls = '';
-    if(me.role === 'vampir'){ roleTxt = 'VAMPİR 🧛'; roleCls = 'r-vamp'; }
-    else if(me.role === 'koylu'){ roleTxt = 'KÖYLÜ 🧑‍🌾'; roleCls = 'r-koylu'; }
-    $('roleBar').innerHTML = 'Rolün: <b class="'+roleCls+'">'+roleTxt+'</b>' +
-      (me.alive === false ? '<span class="dead-tag">ELENDİN</span>' : '');
+    let roleHTML = '—';
+    if(me.role === 'vampir') roleHTML = '<b class="r-vamp">' + ICONS.vampire + ' VAMPİR</b>';
+    else if(me.role === 'koylu') roleHTML = '<b class="r-koylu">' + ICONS.villager + ' KÖYLÜ</b>';
+    $('roleBar').innerHTML = 'Rolün: ' + roleHTML +
+      (me.alive === false ? '<span class="dead-tag">' + ICONS.skull + ' ELENDİN</span>' : '');
 
     const hintEl = $('announce').querySelector('.a-hint');
     const evEl   = $('announce').querySelector('.a-event');
 
     let hint = '';
-    if(ended) hint = 'Oyun sona erdi.';
-    else if(me.alive === false) hint = '👻 İzleyici modu — konuşamaz ve oy veremezsin.';
-    else if(isNight) hint = (me.role === 'vampir') ? '🧛 Av zamanı! Diğer vampirlerle konuş ve kurban seç.' : '😴 Uyuyorsun... Vampirler avlanıyor.';
-    else hint = '🗣️ Tartışma zamanı! Şüphelendiğin kişiyi as.';
-    hintEl.textContent = hint;
+    if(ended) hint = ICONS.flag + '<span>Oyun sona erdi.</span>';
+    else if(me.alive === false) hint = ICONS.ghost + '<span>İzleyici modu — konuşamaz ve oy veremezsin.</span>';
+    else if(isNight) hint = (me.role === 'vampir')
+      ? ICONS.vampire + '<span>Av zamanı! Diğer vampirlerle konuş ve kurban seç.</span>'
+      : ICONS.zzz + '<span>Uyuyorsun... Vampirler avlanıyor.</span>';
+    else hint = ICONS.speech + '<span>Tartışma zamanı! Şüphelendiğin kişiyi as.</span>';
+    hintEl.innerHTML = hint;
 
     let ev = '';
     if(!ended){
       if(isNight){
         if(room.lastDay && room.lastDay.name){
-          ev = '⚖️ ' + room.lastDay.name + ' asıldı — ' + (room.lastDay.role === 'vampir' ? 'Vampir 🧛' : 'Köylü 🧑‍🌾');
+          ev = ICONS.scale + '<span>' + esc(room.lastDay.name) + ' asıldı — ' +
+               (room.lastDay.role === 'vampir' ? 'Vampir' : 'Köylü') + '</span>';
         }
       }else{
-        ev = room.lastNight ? ('🩸 Gece ' + room.lastNight + ' öldürüldü!') : '🌤️ Gece kimse ölmedi.';
+        ev = room.lastNight
+          ? ICONS.drop + '<span>Gece ' + esc(room.lastNight) + ' öldürüldü!</span>'
+          : ICONS.sunCloud + '<span>Gece kimse ölmedi.</span>';
       }
     }
-    evEl.textContent = ev;
+    evEl.innerHTML = ev;
 
     renderVampirPlayers(room);
     renderVampirChat(room);
@@ -1060,10 +1949,12 @@ function renderVampirPlayers(room){
     const dead = p.alive === false;
     let showRole = (p.id === myUid) || dead || ended || (amVamp && p.role === 'vampir' && me.alive !== false);
 
-    const roleBadge = (showRole && p.role)
-      ? '<span class="badge ' + (p.role === 'vampir' ? 'b-vamp' : 'b-koylu') + '">' +
-        (p.role === 'vampir' ? 'Vampir' : 'Köylü') + '</span>'
-      : '';
+    let roleBadge = '';
+    if(showRole && p.role){
+      roleBadge = p.role === 'vampir'
+        ? '<span class="badge b-vamp">' + ICONS.vampire + ' Vampir</span>'
+        : '<span class="badge b-koylu">' + ICONS.villager + ' Köylü</span>';
+    }
 
     const cnt = counts[p.id] || 0;
     const cntHtml = (showCounts && cnt) ? '<div class="vcount">' + cnt + '</div>' : '';
@@ -1078,11 +1969,11 @@ function renderVampirPlayers(room){
     }
 
     return '<div class="prow ' + (dead?'dead ':'') + (p.id===myUid?'me':'') + '">' +
-      '<div class="avatar ' + (showRole && p.role==='vampir' ? 'vamp' : '') + '">' +
+      '<div class="avatar ' + (showRole && p.role==='vampir' ? 'vamp' : '') + '" style="'+(showRole&&p.role==='vampir'?'background:linear-gradient(135deg,#FF1E3C,#8B0A22)':'')+'">' +
         esc((p.name||'?').charAt(0).toUpperCase()) + '</div>' +
       '<div class="pinfo">' +
-        '<div class="pname">' + esc(p.name) + (p.id===myUid?' <span class="you">(sen)</span>':'') + '</div>' +
-        '<div class="pmeta">' + (dead ? '☠️ Elendi ' : '') + roleBadge + '</div>' +
+        '<div class="pname">' + esc(p.name) + (p.id===myUid?' <span class="you">(SEN)</span>':'') + '</div>' +
+        '<div class="pmeta">' + (dead ? ICONS.skull + ' Elendi ' : '') + roleBadge + '</div>' +
       '</div>' + cntHtml + voteBtn + '</div>';
   }).join('');
 
@@ -1098,7 +1989,6 @@ async function vampirCastVote(targetUid){
   if(!me || me.alive === false) return;
   const target = (room.players || {})[targetUid];
   if(!target || target.alive === false) return;
-
   if(room.phase === 'night'){
     if(me.role !== 'vampir') return;
     if(target.role === 'vampir') return;
@@ -1125,7 +2015,6 @@ function renderVampirChat(room){
   vampirChatSig = sig;
 
   const nearBottom = (chat.scrollHeight - chat.scrollTop - chat.clientHeight) < 90;
-
   if(!arr.length){ chat.innerHTML = '<div class="msg sys">Henüz mesaj yok...</div>'; return; }
 
   chat.innerHTML = arr.map(m => {
@@ -1133,7 +2022,7 @@ function renderVampirChat(room){
     const cls = ['msg'];
     if(mine) cls.push('mine');
     if(m.ch === 'vampire') cls.push('vamp');
-    const who = mine ? '' : '<span class="who">' + esc(m.name) + (m.ch === 'vampire' ? ' 🧛' : '') + '</span>';
+    const who = mine ? '' : '<span class="who">' + esc(m.name) + (m.ch === 'vampire' ? ' · VAMPİR' : '') + '</span>';
     return '<div class="' + cls.join(' ') + '">' + who + esc(m.text) + '</div>';
   }).join('');
 
@@ -1145,20 +2034,18 @@ function updateVampirChatState(room){
   const input = $('chatInput');
   const send = $('chatSend');
   let enabled = false, ph = '...';
-
   if(room.state === 'playing' && me.alive !== false){
     if(room.phase === 'night'){
       if(me.role === 'vampir'){ enabled = true; ph = 'Vampirlere yaz...'; }
-      else ph = 'Gece uyuyorsun 😴';
+      else ph = 'Gece uyuyorsun...';
     }else{
       enabled = true; ph = 'Herkesle konuş...';
     }
   }else if(room.state === 'ended'){
     ph = 'Oyun bitti';
   }else if(me.alive === false){
-    ph = 'Elendin — izleyici modu 👻';
+    ph = 'Elendin — izleyici modu';
   }
-
   input.disabled = !enabled;
   send.disabled = !enabled;
   input.placeholder = ph;
@@ -1172,21 +2059,17 @@ async function sendVampirMessage(){
   if(!room || room.state !== 'playing') return;
   const me = (room.players || {})[myUid];
   if(!me || me.alive === false) return;
-
   let ch = 'public';
   if(room.phase === 'night'){
     if(me.role !== 'vampir') return;
     ch = 'vampire';
   }
-
   input.value = '';
   try{
     await roomRef.child('messages').push({
-      uid: myUid,
-      name: me.name || myName,
+      uid: myUid, name: me.name || myName,
       text: text.slice(0,200),
-      ts: firebase.database.ServerValue.TIMESTAMP,
-      ch: ch
+      ts: firebase.database.ServerValue.TIMESTAMP, ch: ch
     });
   }catch(e){ toast('Mesaj gönderilemedi'); }
 }
@@ -1202,25 +2085,19 @@ async function endVampirNight(room){
     if(t.alive === false || t.role === 'vampir') return;
     counts[target] = (counts[target] || 0) + 1;
   });
-
   const killed = pickTop(counts);
   const p2 = cloneWithDeath(players, killed);
   const winner = computeWinner(p2);
-
   const updates = {
     nightVotes: null, dayVotes: null, lastDay: null,
     lastNight: killed ? (players[killed].name || 'Bir oyuncu') : null
   };
   if(killed) updates['players/' + killed + '/alive'] = false;
-
   if(winner){
-    updates.state = 'ended';
-    updates.winner = winner;
-    updates.phase = 'day';
-    updates.phaseEnd = null;
+    updates.state = 'ended'; updates.winner = winner;
+    updates.phase = 'day'; updates.phaseEnd = null;
   }else{
-    updates.phase = 'day';
-    updates.phaseEnd = now() + DAY_MS;
+    updates.phase = 'day'; updates.phaseEnd = now() + DAY_MS;
   }
   await roomRef.update(updates);
 }
@@ -1235,25 +2112,19 @@ async function endVampirDay(room){
     if(v.alive === false || t.alive === false) return;
     counts[target] = (counts[target] || 0) + 1;
   });
-
   const lynched = pickTop(counts);
   const p2 = cloneWithDeath(players, lynched);
   const winner = computeWinner(p2);
-
   const updates = {
     nightVotes: null, dayVotes: null, lastNight: null,
     lastDay: lynched ? { name: players[lynched].name || 'Bir oyuncu', role: players[lynched].role || 'koylu' } : null
   };
   if(lynched) updates['players/' + lynched + '/alive'] = false;
-
   if(winner){
-    updates.state = 'ended';
-    updates.winner = winner;
-    updates.phase = 'night';
-    updates.phaseEnd = null;
+    updates.state = 'ended'; updates.winner = winner;
+    updates.phase = 'night'; updates.phaseEnd = null;
   }else{
-    updates.phase = 'night';
-    updates.round = (room.round || 1) + 1;
+    updates.phase = 'night'; updates.round = (room.round || 1) + 1;
     updates.phaseEnd = now() + NIGHT_MS;
   }
   await roomRef.update(updates);
@@ -1267,10 +2138,8 @@ async function checkVampirPhaseEnd(){
   if(now() < room.phaseEnd) return;
   if(!isVampirLeader(room)) return;
   if(now() - phaseLastAttempt < 1500) return;
-
   phaseLastAttempt = now();
   phaseProcessing = true;
-
   try{
     const target = room.phaseEnd;
     const res = await roomRef.child('phaseEnd').transaction(cur => {
@@ -1278,7 +2147,6 @@ async function checkVampirPhaseEnd(){
       return undefined;
     });
     if(!res.committed) return;
-
     const fresh = (await roomRef.once('value')).val();
     if(!fresh || fresh.state !== 'playing') return;
     if(fresh.phase === 'night') await endVampirNight(fresh);
@@ -1290,9 +2158,11 @@ async function checkVampirPhaseEnd(){
 function showVampirWinner(room){
   const ov = $('winnerOverlay');
   ov.classList.remove('hidden');
-
-  $('winnerIcon').textContent = room.winner === 'villagers' ? '🌞' : '🩸';
-  $('winnerTitle').textContent = room.winner === 'villagers' ? 'Köylüler Kazandı! 🎉' : 'Vampirler Kazandı! 🧛';
+  const winIcon = $('winnerIcon');
+  winIcon.innerHTML = room.winner === 'villagers'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#FFB800"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4l1.4-1.4M18 6l1.4-1.4"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="#FF1E3C"><path d="M12 2C9 8 4 12 4 16a8 8 0 0 0 16 0c0-4-5-8-8-14z"/></svg>';
+  $('winnerTitle').textContent = room.winner === 'villagers' ? 'Köylüler Kazandı!' : 'Vampirler Kazandı!';
 
   const list = Object.entries(room.players || {})
     .map(([id,p]) => Object.assign({id}, p))
@@ -1301,7 +2171,7 @@ function showVampirWinner(room){
   $('winnerRoles').innerHTML = list.map(p => {
     const isV = p.role === 'vampir';
     return '<div class="wrow ' + (p.alive === false ? 'dead' : '') + '">' +
-      '<span>' + esc(p.name) + (p.alive === false ? ' ☠️' : '') + '</span>' +
+      '<span>' + (isV ? ICONS.vampire : ICONS.villager) + ' ' + esc(p.name) + (p.alive === false ? ' ' + ICONS.skull : '') + '</span>' +
       '<span class="badge ' + (isV ? 'b-vamp' : 'b-koylu') + '">' + (isV ? 'Vampir' : 'Köylü') + '</span>' +
     '</div>';
   }).join('');
@@ -1345,8 +2215,12 @@ function createUnoDeck(){
   return shuffleArr(deck);
 }
 
-function unoCardLabel(card){
-  if(card === 'wild') return '🌈';
+function unoCardColor(card){
+  if(card === 'wild' || card === 'wild4') return 'wild';
+  return card[0];
+}
+function unoCardCornerText(card){
+  if(card === 'wild') return 'W';
   if(card === 'wild4') return '+4';
   const v = card.slice(1);
   if(v === 'skip') return '⊘';
@@ -1354,10 +2228,37 @@ function unoCardLabel(card){
   if(v === 'draw2') return '+2';
   return v;
 }
-function unoCardColor(card){
-  if(card === 'wild' || card === 'wild4') return 'wild';
-  return card[0];
+function unoCardLabel(card){
+  if(card === 'wild') return 'Wild';
+  if(card === 'wild4') return '+4';
+  const v = card.slice(1);
+  if(v === 'skip') return 'Pas';
+  if(v === 'reverse') return 'Yön Değiştir';
+  if(v === 'draw2') return '+2';
+  return v;
 }
+function unoCenterHTML(card){
+  if(card === 'wild'){
+    return '<svg viewBox="0 0 40 40" class="uno-center-svg"><polygon points="20,2 38,20 20,38 2,20" fill="#FF4757"/><polygon points="20,2 38,20 20,20" fill="#FFD93D"/><polygon points="38,20 20,38 20,20" fill="#2ED573"/><polygon points="20,38 2,20 20,20" fill="#3742FA"/></svg>';
+  }
+  if(card === 'wild4'){
+    return '<div class="uno-center-stack"><svg viewBox="0 0 40 40" class="uno-center-svg"><polygon points="20,2 38,20 20,38 2,20" fill="#FF4757"/><polygon points="20,2 38,20 20,20" fill="#FFD93D"/><polygon points="38,20 20,38 20,20" fill="#2ED573"/><polygon points="20,38 2,20 20,20" fill="#3742FA"/></svg><span class="uno-center-overlay">+4</span></div>';
+  }
+  const color = card[0];
+  return '<span class="uno-center-text color-' + color + '">' + unoCardCornerText(card) + '</span>';
+}
+function unoCardFaceHTML(card, playable){
+  const color = unoCardColor(card);
+  const corner = unoCardCornerText(card);
+  const cls = ['uno-card', color];
+  if(playable) cls.push('playable');
+  return '<div class="' + cls.join(' ') + '">' +
+    '<div class="uno-corner tl">' + corner + '</div>' +
+    '<div class="uno-oval">' + unoCenterHTML(card) + '</div>' +
+    '<div class="uno-corner br">' + corner + '</div>' +
+  '</div>';
+}
+
 function unoCanPlay(card, topCard, currentColor){
   if(!topCard) return false;
   if(card === 'wild' || card === 'wild4') return true;
@@ -1369,7 +2270,6 @@ function unoCanPlay(card, topCard, currentColor){
   return cardColor === currentColor || cardVal === topCard.slice(1);
 }
 
-/* Deste boşsa ıskarta (üst hariç) yeniden karıştırılır */
 function unoDrawFromDeck(deck, discard, count){
   let d = (deck || []).slice();
   let disc = (discard || []).slice();
@@ -1397,35 +2297,24 @@ async function startUno(){
   if(!room || room.host !== myUid || room.state !== 'lobby') return;
   const ids = Object.keys(room.players || {});
   if(ids.length < 2 || ids.length > 6) return;
-
   const deck = createUnoDeck();
   const playersUpd = {};
   ids.forEach(id => {
     playersUpd[`players/${id}/hand`] = deck.splice(0, 7);
     playersUpd[`players/${id}/alive`] = true;
   });
-
   let firstCard = null, idx = 0;
   while(idx < deck.length){
     if(deck[idx] !== 'wild' && deck[idx] !== 'wild4'){ firstCard = deck[idx]; deck.splice(idx,1); break; }
     idx++;
   }
   if(!firstCard){ firstCard = 'r5'; }
-
   const updates = Object.assign({}, playersUpd, {
-    state: 'playing',
-    deck: deck,
-    discard: [firstCard],
-    currentColor: firstCard[0],
-    turn: ids[0],
-    direction: 1,
-    unoCalled: null,
-    winner: null,
-    drawnThisTurn: false,
-    lastAction: 'Oyun başladı!',
-    messages: null
+    state: 'playing', deck: deck, discard: [firstCard],
+    currentColor: firstCard[0], turn: ids[0], direction: 1,
+    unoCalled: null, winner: null, drawnThisTurn: false,
+    lastAction: 'Oyun başladı!', messages: null
   });
-
   $('startBtn').disabled = true;
   try{ await roomRef.update(updates); }
   catch(e){ toast('Oyun başlatılamadı'); $('startBtn').disabled = false; }
@@ -1440,29 +2329,24 @@ function renderUno(room){
   if(ended){
     $('unoTurnInfo').textContent = 'Oyun bitti';
   }else if(myTurn){
-    $('unoTurnInfo').innerHTML = '<b style="color:#2ee6a8">Sıra sende!</b>';
+    $('unoTurnInfo').innerHTML = '<b style="color:#2EE6A8">Sıra sende!</b>';
   }else{
     const tp = (room.players || {})[room.turn];
     $('unoTurnInfo').textContent = (tp ? tp.name : '?') + ' oynuyor';
   }
 
-  /* Ortadaki kart */
   const discard = room.discard || [];
   const top = discard.length ? discard[discard.length-1] : null;
   const discEl = $('unoDiscard');
-  if(top){
-    discEl.innerHTML = '<div class="uno-card ' + unoCardColor(top) + '">' + unoCardLabel(top) + '</div>';
-  }else{
-    discEl.innerHTML = '';
-  }
+  if(top){ discEl.innerHTML = unoCardFaceHTML(top, false); }
+  else { discEl.innerHTML = ''; }
+
   const colorEl = $('unoColor');
   colorEl.className = 'color-dot ' + (room.currentColor || 'r');
 
-  /* Deste */
   const deckBtn = $('unoDeckBtn');
   deckBtn.disabled = !myTurn || ended || room.drawnThisTurn === true;
 
-  /* Oyuncular */
   const sig = JSON.stringify([room.players, room.turn, room.state]);
   if(sig !== unoPlayersSig){
     unoPlayersSig = sig;
@@ -1473,12 +2357,11 @@ function renderUno(room){
       const isTurn = id === room.turn && !ended;
       return '<div class="uno-player ' + (isTurn ? 'turn ' : '') + (id === myUid ? 'me' : '') + '">' +
         '<span class="uno-pname">' + esc(p.name) + '</span>' +
-        '<span class="uno-pcount">' + ((p.hand || []).length) + '</span>' +
+        '<span class="uno-pcount">' + ((p.hand || []).length) + '<small>KART</small></span>' +
       '</div>';
     }).join('');
   }
 
-  /* El */
   const myHand = me.hand || [];
   const handSig = JSON.stringify([myHand, myTurn, ended, top, room.currentColor]);
   if(handSig !== unoHandSig){
@@ -1487,10 +2370,7 @@ function renderUno(room){
     const sl = wrap ? wrap.scrollLeft : 0;
     $('unoHand').innerHTML = myHand.map((card, i) => {
       const playable = !ended && myTurn && unoCanPlay(card, top, room.currentColor);
-      return '<div class="uno-card-wrap" data-idx="' + i + '">' +
-        '<div class="uno-card ' + unoCardColor(card) + (playable ? ' playable' : '') + '">' +
-          unoCardLabel(card) +
-        '</div></div>';
+      return '<div class="uno-card-wrap" data-idx="' + i + '">' + unoCardFaceHTML(card, playable) + '</div>';
     }).join('');
     $('unoHand').querySelectorAll('.uno-card-wrap').forEach(el => {
       el.onclick = () => unoTryPlay(parseInt(el.dataset.idx,10));
@@ -1498,20 +2378,16 @@ function renderUno(room){
     if(wrap) wrap.scrollLeft = sl;
   }
 
-  /* UNO butonu */
   const unoBtn = $('unoUnoBtn');
   const showUno = !ended && myTurn && myHand.length === 2 && room.unoCalled !== myUid;
   unoBtn.classList.toggle('hidden', !showUno);
 
-  /* Pas butonu */
   const passBtn = $('unoPassBtn');
   const showPass = !ended && myTurn && room.drawnThisTurn === true;
   passBtn.classList.toggle('hidden', !showPass);
 
-  /* Chat */
   renderUnoChat(room);
 
-  /* Kazanan */
   if(ended && room.winner) showUnoWinner(room);
   else $('winnerOverlay').classList.add('hidden');
 }
@@ -1522,17 +2398,11 @@ function renderUnoChat(room){
   const arr = Object.entries(currentMessages)
     .map(([id,m]) => Object.assign({id}, m))
     .sort((a,b) => (a.ts||0) - (b.ts||0));
-
   const sig = JSON.stringify(arr.map(m => [m.id, m.text]));
   if(sig === unoChatSig) return;
   unoChatSig = sig;
-
   const nearBottom = (chat.scrollHeight - chat.scrollTop - chat.clientHeight) < 30;
-
-  if(!arr.length){
-    chat.innerHTML = '<div class="msg sys">Sohbet boş...</div>';
-    return;
-  }
+  if(!arr.length){ chat.innerHTML = '<div class="msg sys">Sohbet boş...</div>'; return; }
   chat.innerHTML = arr.map(m => {
     const mine = m.uid === myUid;
     const cls = ['msg'];
@@ -1540,7 +2410,6 @@ function renderUnoChat(room){
     const who = mine ? '' : '<span class="who">' + esc(m.name) + '</span>';
     return '<div class="' + cls.join(' ') + '">' + who + esc(m.text) + '</div>';
   }).join('');
-
   if(nearBottom) chat.scrollTop = chat.scrollHeight;
 }
 
@@ -1553,15 +2422,13 @@ async function sendUnoMessage(){
   input.value = '';
   try{
     await roomRef.child('messages').push({
-      uid: myUid,
-      name: room.players[myUid].name || myName,
+      uid: myUid, name: room.players[myUid].name || myName,
       text: text.slice(0,100),
       ts: firebase.database.ServerValue.TIMESTAMP
     });
   }catch(e){ toast('Mesaj gönderilemedi'); }
 }
 
-/* Renk seçici */
 function askColor(){
   return new Promise(resolve => {
     colorPickerResolve = resolve;
@@ -1579,17 +2446,14 @@ $('colorCancel').addEventListener('click', () => {
   if(colorPickerResolve){ const r = colorPickerResolve; colorPickerResolve = null; r(null); }
 });
 
-/* Kart oynama */
 async function unoTryPlay(cardIndex){
   if(unoActionLock) return;
   const room = latestRoom;
   if(!room || room.state !== 'playing') return;
   if(room.turn !== myUid) return toast('Sıra sende değil');
-
   const me = room.players[myUid];
   if(!me || !me.hand || !me.hand[cardIndex]) return;
   const card = me.hand[cardIndex];
-
   const discard = room.discard || [];
   const top = discard.length ? discard[discard.length-1] : null;
   if(!unoCanPlay(card, top, room.currentColor)) return toast('Bu kart oynanamaz');
@@ -1612,10 +2476,8 @@ async function unoExecutePlay(cardIndex, card, chosenColor){
   const room = snap.val();
   if(!room || room.state !== 'playing') return;
   if(room.turn !== myUid) return toast('Sıra değişti');
-
   const me = room.players[myUid];
   if(!me || !me.hand || me.hand[cardIndex] !== card) return toast('Kart değişti');
-
   const discard = room.discard || [];
   const top = discard.length ? discard[discard.length-1] : null;
   if(!unoCanPlay(card, top, room.currentColor)) return toast('Oynanamaz');
@@ -1628,21 +2490,16 @@ async function unoExecutePlay(cardIndex, card, chosenColor){
   const order = unoOrder(room);
   if(!order.length) return;
 
-  /* Kazanma */
   if(newHand.length === 0){
     await roomRef.update({
       ['players/' + myUid + '/hand']: newHand,
-      discard: newDiscard,
-      currentColor: newColor,
-      state: 'ended',
-      winner: myUid,
-      turn: null,
+      discard: newDiscard, currentColor: newColor,
+      state: 'ended', winner: myUid, turn: null,
       lastAction: me.name + ' kazandı!'
     });
     return;
   }
 
-  /* UNO ceza kontrolü */
   let unoCalled = room.unoCalled || null;
   let penaltyInfo = '';
   if(newHand.length === 1){
@@ -1655,37 +2512,28 @@ async function unoExecutePlay(cardIndex, card, chosenColor){
     unoCalled = null;
   }
 
-  /* Efektler */
   let skipNext = 0;
   let direction = room.direction || 1;
   let nextPlayerDraw = 0;
   let action = me.name + ' ' + unoCardLabel(card) + ' oynadı';
 
-  if(card.endsWith('skip')){
-    skipNext = 1;
-    action += ' (Pas)';
-  }else if(card.endsWith('reverse')){
-    direction = -direction;
-    action += ' (Yön Değiştir)';
+  if(card.endsWith('skip')){ skipNext = 1; action += ' (Pas)'; }
+  else if(card.endsWith('reverse')){
+    direction = -direction; action += ' (Yön Değiştir)';
     if(order.length === 2) skipNext = 1;
-  }else if(card.endsWith('draw2')){
-    nextPlayerDraw = 2; skipNext = 1;
-    action += ' (+2)';
-  }else if(card === 'wild4'){
-    nextPlayerDraw = 4; skipNext = 1;
-    action += ' (+4)';
-  }else if(card === 'wild'){
+  }
+  else if(card.endsWith('draw2')){ nextPlayerDraw = 2; skipNext = 1; action += ' (+2)'; }
+  else if(card === 'wild4'){ nextPlayerDraw = 4; skipNext = 1; action += ' (+4)'; }
+  else if(card === 'wild'){
     action += ' (Renk: ' + ({r:'Kırmızı',y:'Sarı',g:'Yeşil',b:'Mavi'}[newColor] || newColor) + ')';
   }
   action += penaltyInfo;
 
-  /* Sıra hesapla */
   let idx = order.indexOf(myUid);
   const steps = 1 + skipNext;
   for(let i=0;i<steps;i++) idx = (idx + direction + order.length) % order.length;
   const nextTurn = order[idx];
 
-  /* Desteyi güncelle */
   let newDeck = (room.deck || []).slice();
   let finalDiscard = newDiscard;
   let nextPlayerHand = null;
@@ -1701,58 +2549,43 @@ async function unoExecutePlay(cardIndex, card, chosenColor){
 
   const updates = {
     ['players/' + myUid + '/hand']: newHand,
-    deck: newDeck,
-    discard: finalDiscard,
-    currentColor: newColor,
-    turn: nextTurn,
-    direction: direction,
-    unoCalled: unoCalled,
-    drawnThisTurn: false,
-    lastAction: action
+    deck: newDeck, discard: finalDiscard,
+    currentColor: newColor, turn: nextTurn, direction: direction,
+    unoCalled: unoCalled, drawnThisTurn: false, lastAction: action
   };
   if(nextPlayerHand) updates['players/' + nextTurn + '/hand'] = nextPlayerHand;
-
   await roomRef.update(updates);
 }
 
-/* Kart çekme */
 async function unoDrawCard(){
   if(unoActionLock) return;
   const room = latestRoom;
   if(!room || room.state !== 'playing') return;
   if(room.turn !== myUid) return toast('Sıra sende değil');
   if(room.drawnThisTurn === true) return toast('Zaten kart çektin');
-
   unoActionLock = true;
   try{
     const snap = await roomRef.once('value');
     const r = snap.val();
     if(!r || r.state !== 'playing') return;
     if(r.turn !== myUid) return toast('Sıra değişti');
-
     const me = r.players[myUid];
     if(!me) return;
-
     const dr = unoDrawFromDeck(r.deck, r.discard, 1);
     if(!dr.drawn.length){ toast('Deste boş, kart yok'); return; }
-
     const drawn = dr.drawn[0];
     const newHand = (me.hand || []).concat([drawn]);
-
     const discard = r.discard || [];
     const top = discard.length ? discard[discard.length-1] : null;
     const playable = unoCanPlay(drawn, top, r.currentColor);
-
     if(playable){
       await roomRef.update({
         ['players/' + myUid + '/hand']: newHand,
-        deck: dr.deck,
-        discard: dr.discard,
+        deck: dr.deck, discard: dr.discard,
         drawnThisTurn: true,
         lastAction: me.name + ' kart çekti (oynanabilir)'
       });
     }else{
-      /* Sıra geç */
       const order = unoOrder(r);
       if(!order.length) return;
       let idx = order.indexOf(myUid);
@@ -1761,31 +2594,24 @@ async function unoDrawCard(){
       const nextTurn = order[idx];
       await roomRef.update({
         ['players/' + myUid + '/hand']: newHand,
-        deck: dr.deck,
-        discard: dr.discard,
-        turn: nextTurn,
-        drawnThisTurn: false,
+        deck: dr.deck, discard: dr.discard,
+        turn: nextTurn, drawnThisTurn: false,
         lastAction: me.name + ' kart çekti ve pas geçti'
       });
     }
-  }finally{
-    unoActionLock = false;
-  }
+  }finally{ unoActionLock = false; }
 }
 
-/* Pas butonu (kart çektikten sonra) */
 async function unoPass(){
   if(unoActionLock) return;
   const room = latestRoom;
   if(!room || room.state !== 'playing') return;
   if(room.turn !== myUid) return;
-
   unoActionLock = true;
   try{
     const snap = await roomRef.once('value');
     const r = snap.val();
     if(!r || r.state !== 'playing' || r.turn !== myUid) return;
-
     const order = unoOrder(r);
     if(!order.length) return;
     let idx = order.indexOf(myUid);
@@ -1793,18 +2619,13 @@ async function unoPass(){
     idx = (idx + dir + order.length) % order.length;
     const nextTurn = order[idx];
     const me = r.players[myUid] || {};
-
     await roomRef.update({
-      turn: nextTurn,
-      drawnThisTurn: false,
+      turn: nextTurn, drawnThisTurn: false,
       lastAction: (me.name || '?') + ' pas geçti'
     });
-  }finally{
-    unoActionLock = false;
-  }
+  }finally{ unoActionLock = false; }
 }
 
-/* UNO! butonu */
 async function unoSayUno(){
   const room = latestRoom;
   if(!room || room.state !== 'playing') return;
@@ -1818,21 +2639,19 @@ function showUnoWinner(room){
   const ov = $('winnerOverlay');
   ov.classList.remove('hidden');
   const w = room.players[room.winner];
-  $('winnerIcon').textContent = '🎉';
+  $('winnerIcon').innerHTML = '<svg viewBox="0 0 24 24" fill="#FFB800"><path d="M20 6h-3V4H7v2H4v4c0 2 2 4 4 4h1c.5 2 2 3 3 3v3H8v2h8v-2h-4v-3c1 0 2.5-1 3-3h1c2 0 4-2 4-4V6zM6 10V8h2v4H6v-2zm12 0h-2V8h2v2z"/></svg>';
   $('winnerTitle').textContent = (w ? w.name : '?') + ' Kazandı!';
   $('winnerSub').textContent = room.host === myUid ? 'Tekrar oynamak için sıfırla.' : 'Oda sahibi sıfırlayabilir.';
-
   const order = Object.keys(room.players || {})
     .sort((a,b) => (room.players[a].joinedAt||0) - (room.players[b].joinedAt||0));
   $('winnerRoles').innerHTML = order.map(id => {
     const p = room.players[id];
     const isW = id === room.winner;
     return '<div class="wrow ' + (isW ? '' : 'dead') + '">' +
-      '<span>' + (isW ? '🏆 ' : '') + esc(p.name) + '</span>' +
+      '<span>' + (isW ? ICONS.trophy : ICONS.villager) + ' ' + esc(p.name) + '</span>' +
       '<span class="badge b-koylu">' + ((p.hand || []).length) + ' kart</span>' +
     '</div>';
   }).join('');
-
   $('restartBtn').style.display = room.host === myUid ? 'block' : 'none';
   $('restartBtn').onclick = restartUno;
 }
@@ -1852,7 +2671,6 @@ async function restartUno(){
   catch(e){ toast('Sıfırlanamadı'); }
 }
 
-/* Bağlantısı kopmuş oyuncunun sırasını otomatik geç */
 async function fixStuckUnoTurn(room){
   if(unoTurnFixLock) return;
   if(!room || room.state !== 'playing') return;
@@ -1860,7 +2678,6 @@ async function fixStuckUnoTurn(room){
   if(!turnP) return;
   if(turnP.connected !== false) return;
   if(!isVampirLeader(room)) return;
-
   unoTurnFixLock = true;
   try{
     const order = unoOrder(room);
@@ -1873,23 +2690,20 @@ async function fixStuckUnoTurn(room){
       i = (i + 1) % order.length;
       return order[i];
     });
-    if(res.committed){
-      await roomRef.update({ drawnThisTurn: false });
-    }
+    if(res.committed){ await roomRef.update({ drawnThisTurn: false }); }
   }finally{
     setTimeout(()=>{ unoTurnFixLock = false; }, 2500);
   }
 }
 
 /* =========================================================
-   ZAMANLAYICI (ana döngü)
+   ZAMANLAYICI
    ========================================================= */
 let lastTimerText = '';
 function updateTimerDisplay(){
   const t = $('timer');
   if(!t) return;
   if(currentGame !== 'vampir') return;
-
   const room = latestRoom;
   let text = '--', low = false;
   if(room && room.state === 'playing' && room.phaseEnd){
@@ -1970,24 +2784,20 @@ $('vampirLeaveBtn').addEventListener('click', leaveRoom);
 $('unoLeaveBtn').addEventListener('click', leaveRoom);
 $('leaveGameBtn2').addEventListener('click', leaveRoom);
 
-/* Vampir chat */
 $('chatSend').addEventListener('click', sendVampirMessage);
 $('chatInput').addEventListener('keydown', e => {
   if(e.key === 'Enter'){ e.preventDefault(); sendVampirMessage(); }
 });
 
-/* UNO chat */
 $('unoChatSend').addEventListener('click', sendUnoMessage);
 $('unoChatInput').addEventListener('keydown', e => {
   if(e.key === 'Enter'){ e.preventDefault(); sendUnoMessage(); }
 });
 
-/* UNO butonlar */
 $('unoDeckBtn').addEventListener('click', unoDrawCard);
 $('unoUnoBtn').addEventListener('click', unoSayUno);
 $('unoPassBtn').addEventListener('click', unoPass);
 
-/* Başlangıç teması */
 setTheme('night');
 </script>
 </body>
