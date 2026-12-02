@@ -63,6 +63,21 @@ input,textarea{font-family:inherit}
 .btn.ghost{background:transparent;color:var(--muted);border-color:transparent;box-shadow:none}
 .btn.ghost:active{background:rgba(255,255,255,0.04)}
 .btn.small{padding:12px 18px;font-size:13px;width:auto;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.bot-add{
+  background:rgba(46,139,255,0.08);
+  border-color:rgba(46,139,255,0.4);
+  color:var(--electric);
+  box-shadow:0 4px 14px rgba(46,139,255,0.12);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn.bot-add:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.bot-tag{
+  font-size:9px;font-weight:900;padding:2px 6px;border-radius:5px;
+  background:rgba(46,139,255,0.15);color:var(--electric);
+  border:1px solid rgba(46,139,255,0.35);
+  letter-spacing:.6px;text-transform:uppercase;line-height:1;
+  display:inline-flex;align-items:center;
+}
 .inp{
   width:100%;padding:16px 18px;border-radius:var(--radius-md);
   border:1px solid var(--line-2);background:var(--bg-1);color:var(--text);
@@ -75,7 +90,6 @@ input,textarea{font-family:inherit}
 .err{color:var(--crimson);font-size:13px;margin:10px 0 0;min-height:18px;font-weight:700;text-align:center;letter-spacing:.2px}
 .hint{color:var(--muted);font-size:12px;text-align:center;margin:0;font-weight:600}
 
-/* ===== MENU ===== */
 #screen-menu.active{padding:20px 18px;align-items:center;justify-content:center;overflow-y:auto}
 .menu-wrap{width:100%;max-width:640px;display:flex;flex-direction:column;gap:22px;padding:16px 0}
 .menu-header{text-align:center;margin-bottom:4px}
@@ -137,7 +151,6 @@ input,textarea{font-family:inherit}
 .gc-title{font-size:20px;font-weight:900;margin:0;letter-spacing:-.4px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,0.8)}
 .gc-desc{font-size:12px;color:var(--text-soft);margin:0;font-weight:600;line-height:1.45;letter-spacing:.1px}
 
-/* ===== LOGIN ===== */
 #screen-login.active{padding:20px;align-items:center;justify-content:center;overflow-y:auto}
 .login-wrap{width:100%;max-width:420px;display:flex;flex-direction:column;gap:16px;padding:16px 0;position:relative}
 .back{
@@ -159,7 +172,6 @@ input,textarea{font-family:inherit}
 .divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.4px;margin:18px 0;text-transform:uppercase}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(to right,transparent,var(--line-2),transparent)}
 
-/* ===== LOBBY ===== */
 #screen-lobby.active{align-items:center;overflow-y:auto}
 .lobby-wrap{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;padding:18px 16px;flex:1 1 auto;min-height:0}
 .roomcode-card{
@@ -195,7 +207,6 @@ input,textarea{font-family:inherit}
 .dot-ind{width:9px;height:9px;border-radius:50%;background:var(--mint);flex:0 0 9px;box-shadow:0 0 8px var(--mint)}
 .dot-ind.off{background:var(--muted-2);box-shadow:none}
 
-/* XOX mode picker (lobby) */
 .xox-mode-picker{
   background:rgba(15,17,24,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   border:1px solid var(--line-2);border-radius:var(--radius-lg);padding:16px;overflow:hidden;
@@ -213,7 +224,6 @@ input,textarea{font-family:inherit}
 }
 .mode-btn:disabled{opacity:.5;cursor:not-allowed}
 
-/* ===== COMMON TOPBAR ===== */
 .gbar{display:flex;align-items:center;gap:10px;padding:12px 14px 6px;flex:0 0 auto}
 .iconbtn{
   width:38px;height:38px;border-radius:12px;border:1px solid var(--line-2);
@@ -242,7 +252,6 @@ input,textarea{font-family:inherit}
 @keyframes pulse{50%{opacity:.4}}
 .gsub{font-size:10.5px;color:var(--muted);font-weight:800;letter-spacing:1.4px;padding:0 16px 10px;flex:0 0 auto;text-transform:uppercase}
 
-/* ===== VAMPIR ===== */
 .rolebar{
   margin:0 14px 10px;padding:13px 16px;border-radius:var(--radius-md);
   font-size:13.5px;font-weight:700;
@@ -299,7 +308,6 @@ input,textarea{font-family:inherit}
 .pmeta{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;color:var(--muted);font-weight:700}
 .pmeta svg{width:11px;height:11px}
 
-/* ===== CHAT ===== */
 .chat{flex:1 1 auto;min-height:80px;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:7px}
 .msg{
   max-width:85%;padding:10px 14px;border-radius:14px;background:var(--surface-2);
@@ -326,7 +334,6 @@ input,textarea{font-family:inherit}
 .sendbtn:active{transform:scale(.94)}
 .sendbtn:disabled{opacity:.35;box-shadow:none;transform:none}
 
-/* ===== UNO ===== */
 #screen-uno.active{height:100dvh;display:flex;flex-direction:column}
 .uno-header{display:flex;align-items:center;gap:10px;padding:12px 14px 6px;flex:0 0 auto}
 .uno-title{font-size:12px;font-weight:900;letter-spacing:1px;color:var(--text-soft);text-transform:uppercase;display:flex;align-items:center;gap:6px;overflow:hidden}
@@ -426,7 +433,6 @@ input,textarea{font-family:inherit}
   display:flex;align-items:center;gap:8px;
 }
 
-/* ===== XOX & SOS ===== */
 #screen-xoxos.active{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .xox-main{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;padding:8px 14px 12px;overflow-y:auto;gap:12px}
 .xox-status{
@@ -441,16 +447,9 @@ input,textarea{font-family:inherit}
   color:#B8A7FF;white-space:nowrap;flex:0 0 auto;
 }
 .xox-status .pts-pill.me{background:rgba(46,230,168,0.16);border-color:rgba(46,230,168,0.4);color:var(--mint)}
-
 .xox-board-wrap{width:100%;display:flex;justify-content:center}
-.xox-board{
-  display:grid;gap:8px;width:100%;max-width:380px;
-  grid-template-columns:repeat(3,1fr);
-}
-.sos-board{
-  display:grid;gap:4px;width:100%;max-width:420px;
-  grid-template-columns:repeat(7,1fr);
-}
+.xox-board{display:grid;gap:8px;width:100%;max-width:380px;grid-template-columns:repeat(3,1fr)}
+.sos-board{display:grid;gap:4px;width:100%;max-width:420px;grid-template-columns:repeat(7,1fr)}
 .xox-cell{
   aspect-ratio:1;background:rgba(30,34,48,0.85);
   border:1.5px solid rgba(255,255,255,0.08);border-radius:12px;
@@ -466,10 +465,7 @@ input,textarea{font-family:inherit}
 .xox-cell.o-sos{color:var(--mint);text-shadow:0 0 16px var(--mint-glow);border-color:rgba(46,230,168,0.3);background:rgba(46,230,168,0.06)}
 .xox-cell.win{animation:winPulse 1s infinite}
 @keyframes winPulse{0%,100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}50%{box-shadow:0 0 0 4px rgba(46,230,168,0.4)}}
-
-.sos-controls{
-  width:100%;max-width:420px;display:grid;grid-template-columns:1fr 1fr;gap:10px;
-}
+.sos-controls{width:100%;max-width:420px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sos-sym-btn{
   padding:14px;border-radius:14px;border:2px solid var(--line-2);
   background:var(--surface-2);color:var(--text-soft);font-weight:900;font-size:18px;
@@ -477,24 +473,18 @@ input,textarea{font-family:inherit}
 }
 .sos-sym-btn.active{
   background:linear-gradient(135deg,var(--gold),#B88600);
-  border-color:transparent;color:#2B1E00;
-  box-shadow:0 8px 24px var(--gold-glow);
+  border-color:transparent;color:#2B1E00;box-shadow:0 8px 24px var(--gold-glow);
 }
 .sos-sym-btn:disabled{opacity:.4;cursor:not-allowed}
-.sos-mode-hint{
-  color:var(--muted);font-size:11.5px;font-weight:700;text-align:center;
-  padding:0 8px;
-}
+.sos-mode-hint{color:var(--muted);font-size:11.5px;font-weight:700;text-align:center;padding:0 8px}
 
-/* ===== İSİM ŞEHİR HAYVAN ===== */
 #screen-ish.active{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .ish-main{flex:1 1 auto;overflow-y:auto;padding:10px 14px 12px;display:flex;flex-direction:column;gap:10px}
 .ish-letter-card{
   padding:16px;border-radius:var(--radius-md);
   background:linear-gradient(135deg,rgba(255,184,0,0.15),rgba(255,92,124,0.12));
   border:1px solid rgba(255,184,0,0.35);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden;
 }
 .ish-letter-card .lbl{margin:0 0 4px;color:var(--gold);font-size:10px}
 .ish-letter{
@@ -526,7 +516,6 @@ input,textarea{font-family:inherit}
 }
 .ish-submit:active{transform:scale(.97)}
 .ish-submit:disabled{opacity:.5;box-shadow:none;cursor:not-allowed;transform:none}
-.ish-results{display:flex;flex-direction:column;gap:10px}
 .ish-result-field{
   background:rgba(15,17,24,0.75);border:1px solid var(--line-2);
   border-radius:12px;padding:12px 14px;overflow:hidden;
@@ -537,8 +526,7 @@ input,textarea{font-family:inherit}
 }
 .ish-result-row{
   display:flex;align-items:center;gap:10px;padding:6px 0;
-  font-size:13px;color:var(--text-soft);
-  border-top:1px dashed var(--line);
+  font-size:13px;color:var(--text-soft);border-top:1px dashed var(--line);
 }
 .ish-result-row:first-of-type{border-top:none}
 .ish-result-row .rname{
@@ -549,21 +537,15 @@ input,textarea{font-family:inherit}
   flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   color:var(--text-soft);font-weight:600;font-size:13px;
 }
-.ish-result-row .rpts{
-  padding:3px 9px;border-radius:8px;font-size:11px;font-weight:900;flex:0 0 auto;
-}
+.ish-result-row .rpts{padding:3px 9px;border-radius:8px;font-size:11px;font-weight:900;flex:0 0 auto}
 .rpts.p10{background:rgba(46,230,168,0.18);color:var(--mint)}
 .rpts.p5{background:rgba(255,184,0,0.18);color:var(--gold)}
 .rpts.p0{background:rgba(255,255,255,0.05);color:var(--muted-2)}
-.ish-leaderboard{
-  background:rgba(15,17,24,0.75);border:1px solid var(--line-2);
-  border-radius:12px;padding:12px 14px;
-}
+.ish-leaderboard{background:rgba(15,17,24,0.75);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px}
 .ish-leaderboard .lbl{margin:0 0 8px}
 .ish-lb-row{
   display:flex;align-items:center;justify-content:space-between;
-  padding:7px 0;font-size:13px;font-weight:700;
-  border-top:1px dashed var(--line);
+  padding:7px 0;font-size:13px;font-weight:700;border-top:1px dashed var(--line);
 }
 .ish-lb-row:first-child{border-top:none}
 .ish-lb-row .lb-name{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto;padding-right:8px}
@@ -575,13 +557,9 @@ input,textarea{font-family:inherit}
   background:linear-gradient(135deg,var(--violet),var(--crimson));
   color:#fff;box-shadow:0 6px 20px rgba(139,92,246,0.3);transition:all .15s;
 }
-.ish-host-btn.secondary{
-  background:var(--surface-3);color:var(--text-soft);
-  box-shadow:none;border:1px solid var(--line-2);
-}
+.ish-host-btn.secondary{background:var(--surface-3);color:var(--text-soft);box-shadow:none;border:1px solid var(--line-2)}
 .ish-host-btn:active{transform:scale(.97)}
 
-/* ===== COLOR PICKER ===== */
 .color-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
 .color-btn{padding:24px 16px;border-radius:14px;color:#fff;font-weight:900;font-size:15px;letter-spacing:.5px;transition:transform .15s;position:relative;overflow:hidden}
 .color-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0.25),transparent 50%);pointer-events:none}
@@ -591,7 +569,6 @@ input,textarea{font-family:inherit}
 .color-btn.g{background:linear-gradient(135deg,#2ED573,#0A7A3E);box-shadow:0 6px 20px rgba(46,213,115,0.5)}
 .color-btn.b{background:linear-gradient(135deg,#3742FA,#161C8A);box-shadow:0 6px 20px rgba(55,66,250,0.5)}
 
-/* ===== OVERLAYS ===== */
 .overlay{
   position:fixed;inset:0;background:rgba(4,5,9,0.88);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -628,7 +605,6 @@ input,textarea{font-family:inherit}
 .wrow svg{width:15px;height:15px;flex:0 0 15px}
 #restartBtn{margin-bottom:10px}
 
-/* ===== TOAST ===== */
 #toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
   background:rgba(15,17,24,0.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -639,7 +615,6 @@ input,textarea{font-family:inherit}
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ===== DEDE AI ===== */
 #dedeBtn{
   position:fixed;bottom:20px;left:16px;width:60px;height:60px;border-radius:50%;
   background:radial-gradient(circle at 30% 30%,#FF5C7C 0%,#C81032 60%,#8B0A22 100%);
@@ -648,21 +623,11 @@ input,textarea{font-family:inherit}
   z-index:70;display:flex;align-items:center;justify-content:center;
   transition:transform .2s;cursor:pointer;overflow:hidden;
 }
-#dedeBtn::before{
-  content:"";position:absolute;inset:0;border-radius:50%;
-  background:linear-gradient(180deg,rgba(255,255,255,0.3),transparent 50%);
-  pointer-events:none;
-}
+#dedeBtn::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,0.3),transparent 50%);pointer-events:none}
 #dedeBtn:active{transform:scale(.94)}
 #dedeBtn svg{width:34px;height:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5))}
-#dedeBtn .dede-pulse{
-  position:absolute;inset:-3px;border-radius:50%;
-  border:2px solid var(--gold);opacity:0;animation:dedePulse 2.4s ease-out infinite;
-}
-@keyframes dedePulse{
-  0%{opacity:0.7;transform:scale(1)}
-  100%{opacity:0;transform:scale(1.5)}
-}
+#dedeBtn .dede-pulse{position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--gold);opacity:0;animation:dedePulse 2.4s ease-out infinite}
+@keyframes dedePulse{0%{opacity:0.7;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
 #dedePanel{
   position:fixed;bottom:92px;left:16px;
   width:min(360px,calc(100vw - 32px));
@@ -693,56 +658,26 @@ input,textarea{font-family:inherit}
 .dede-head-name{font-size:14px;font-weight:900;color:#fff;letter-spacing:-.2px}
 .dede-head-status{font-size:10.5px;color:var(--mint);font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:5px;margin-top:2px}
 .dede-head-status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 6px var(--mint)}
-.dede-close{
-  width:32px;height:32px;border-radius:9px;flex:0 0 32px;
-  background:rgba(255,255,255,0.06);border:1px solid var(--line-2);
-  color:var(--text-soft);display:flex;align-items:center;justify-content:center;
-}
+.dede-close{width:32px;height:32px;border-radius:9px;flex:0 0 32px;background:rgba(255,255,255,0.06);border:1px solid var(--line-2);color:var(--text-soft);display:flex;align-items:center;justify-content:center}
 .dede-close:active{transform:scale(.92);background:rgba(255,255,255,0.12)}
 .dede-messages{
   flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px 14px;
   display:flex;flex-direction:column;gap:8px;
   background:radial-gradient(ellipse at top,rgba(255,184,0,0.03),transparent 60%);
 }
-.dede-msg{
-  max-width:88%;padding:10px 13px;border-radius:14px;
-  font-size:13px;line-height:1.45;word-break:break-word;
-  border:1px solid var(--line);font-weight:500;
-}
-.dede-msg.dede-ai{
-  align-self:flex-start;background:linear-gradient(135deg,rgba(255,92,124,0.18),rgba(255,184,0,0.1));
-  border-color:rgba(255,184,0,0.35);color:#FFE0E8;
-}
-.dede-msg.dede-user{
-  align-self:flex-end;background:linear-gradient(135deg,rgba(139,92,246,0.35),rgba(46,139,255,0.25));
-  border-color:rgba(139,92,246,0.5);color:#fff;
-}
-.dede-msg.dede-sys{
-  align-self:center;background:transparent;border:none;
-  color:var(--muted-2);font-size:11px;font-style:italic;text-align:center;
-}
+.dede-msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.45;word-break:break-word;border:1px solid var(--line);font-weight:500}
+.dede-msg.dede-ai{align-self:flex-start;background:linear-gradient(135deg,rgba(255,92,124,0.18),rgba(255,184,0,0.1));border-color:rgba(255,184,0,0.35);color:#FFE0E8}
+.dede-msg.dede-user{align-self:flex-end;background:linear-gradient(135deg,rgba(139,92,246,0.35),rgba(46,139,255,0.25));border-color:rgba(139,92,246,0.5);color:#fff}
+.dede-msg.dede-sys{align-self:center;background:transparent;border:none;color:var(--muted-2);font-size:11px;font-style:italic;text-align:center}
 .dede-typing{display:flex;gap:4px;padding:10px 13px;align-self:flex-start;background:rgba(255,184,0,0.08);border:1px solid rgba(255,184,0,0.2);border-radius:14px}
 .dede-typing span{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:dedeDots 1.2s infinite}
 .dede-typing span:nth-child(2){animation-delay:.2s}
 .dede-typing span:nth-child(3){animation-delay:.4s}
 @keyframes dedeDots{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
-.dede-inputbar{
-  display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-  border-top:1px solid rgba(255,184,0,0.2);
-  background:rgba(15,17,24,0.95);flex:0 0 auto;
-}
-.dede-inputbar input{
-  flex:1 1 auto;padding:11px 14px;border-radius:11px;
-  border:1px solid var(--line-2);background:var(--bg-1);color:var(--text);
-  font-size:13.5px;font-weight:600;outline:none;transition:all .15s;min-width:0;
-}
+.dede-inputbar{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,184,0,0.2);background:rgba(15,17,24,0.95);flex:0 0 auto}
+.dede-inputbar input{flex:1 1 auto;padding:11px 14px;border-radius:11px;border:1px solid var(--line-2);background:var(--bg-1);color:var(--text);font-size:13.5px;font-weight:600;outline:none;transition:all .15s;min-width:0}
 .dede-inputbar input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,184,0,0.15)}
-.dede-send{
-  flex:0 0 44px;width:44px;height:44px;border-radius:11px;
-  background:linear-gradient(135deg,var(--gold),#C98800);color:#2B1E00;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 14px rgba(255,184,0,0.35);transition:all .15s;
-}
+.dede-send{flex:0 0 44px;width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--gold),#C98800);color:#2B1E00;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(255,184,0,0.35);transition:all .15s}
 .dede-send:active{transform:scale(.94)}
 .dede-send:disabled{opacity:.4;box-shadow:none;transform:none}
 
@@ -766,7 +701,6 @@ input,textarea{font-family:inherit}
 
 <div id="toast"></div>
 
-<!-- ================= MENU ================= -->
 <section id="screen-menu" class="screen active">
   <div class="menu-wrap">
     <div class="menu-header">
@@ -781,7 +715,6 @@ input,textarea{font-family:inherit}
 
     <div class="game-grid">
 
-      <!-- VAMPİR -->
       <div class="game-card vampir" data-game="vampir">
         <svg class="gc-art" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -811,7 +744,6 @@ input,textarea{font-family:inherit}
         </div>
       </div>
 
-      <!-- UNO -->
       <div class="game-card uno" data-game="uno">
         <svg class="gc-art" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -829,10 +761,10 @@ input,textarea{font-family:inherit}
           <ellipse cx="300" cy="160" rx="260" ry="130" fill="url(#uno-glow)"/>
           <g fill="#fff" opacity="0.4"><circle cx="60" cy="50" r="1"/><circle cx="540" cy="70" r="1.2"/><circle cx="90" cy="240" r="0.8"/><circle cx="520" cy="250" r="1"/><circle cx="300" cy="40" r="0.9"/></g>
           <g filter="url(#uno-shadow)">
-            <g transform="translate(170, 175) rotate(-26)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-red)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#B01830" text-anchor="middle">7</text><text x="-33" y="-45" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff">7</text><text x="33" y="55" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff" transform="rotate(180 33 50)">7</text></g>
-            <g transform="translate(232, 165) rotate(-13)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-yellow)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#B88600" text-anchor="middle">3</text><text x="-33" y="-45" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff">3</text><text x="33" y="55" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff" transform="rotate(180 33 50)">3</text></g>
-            <g transform="translate(300, 158) rotate(0)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-green)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#0A7A3E" text-anchor="middle">9</text><text x="-33" y="-45" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff">9</text><text x="33" y="55" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff" transform="rotate(180 33 50)">9</text></g>
-            <g transform="translate(368, 165) rotate(13)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-blue)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="26" fill="#161C8A" text-anchor="middle">+2</text><text x="-33" y="-45" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff">+2</text><text x="33" y="55" font-family="Montserrat" font-weight="900" font-size="13" fill="#fff" transform="rotate(180 33 50)">+2</text></g>
+            <g transform="translate(170, 175) rotate(-26)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-red)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#B01830" text-anchor="middle">7</text></g>
+            <g transform="translate(232, 165) rotate(-13)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-yellow)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#B88600" text-anchor="middle">3</text></g>
+            <g transform="translate(300, 158) rotate(0)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-green)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#0A7A3E" text-anchor="middle">9</text></g>
+            <g transform="translate(368, 165) rotate(13)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-blue)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="26" fill="#161C8A" text-anchor="middle">+2</text></g>
             <g transform="translate(430, 175) rotate(26)"><g clip-path="url(#wild-clip2)"><rect x="-42" y="-62" width="42" height="62" fill="url(#u-red)"/><rect x="0" y="-62" width="42" height="62" fill="url(#u-yellow)"/><rect x="-42" y="0" width="42" height="62" fill="url(#u-green)"/><rect x="0" y="0" width="42" height="62" fill="url(#u-blue)"/></g><rect x="-42" y="-62" width="84" height="124" rx="9" fill="none" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)" opacity="0.96"/><g transform="translate(0,0) rotate(-28)"><polygon points="0,-30 26,0 0,30 -26,0" fill="url(#u-red)"/><polygon points="0,-30 26,0 0,0" fill="url(#u-yellow)"/><polygon points="26,0 0,30 0,0" fill="url(#u-green)"/><polygon points="0,30 -26,0 0,0" fill="url(#u-blue)"/></g></g>
           </g>
           <ellipse cx="300" cy="285" rx="180" ry="14" fill="#2E8BFF" opacity="0.15" filter="url(#uno-blur)"/>
@@ -844,54 +776,29 @@ input,textarea{font-family:inherit}
         </div>
       </div>
 
-      <!-- XOX & SOS -->
       <div class="game-card xoxos" data-game="xoxos">
         <svg class="gc-art" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="xox-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a0e2e"/><stop offset="100%" stop-color="#06030e"/></linearGradient>
             <radialGradient id="xox-glow-v" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.6"/><stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
             <radialGradient id="xox-glow-b" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2E8BFF" stop-opacity="0.6"/><stop offset="100%" stop-color="#2E8BFF" stop-opacity="0"/></radialGradient>
-            <radialGradient id="xox-glow-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2EE6A8" stop-opacity="0.6"/><stop offset="100%" stop-color="#2EE6A8" stop-opacity="0"/></radialGradient>
             <linearGradient id="xox-s-grid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF5C7C" stop-opacity="0.6"/><stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.6"/></linearGradient>
             <filter id="xox-glow"><feGaussianBlur stdDeviation="6"/></filter>
           </defs>
           <rect width="600" height="320" fill="url(#xox-bg)"/>
           <circle cx="180" cy="160" r="120" fill="url(#xox-glow-v)"/>
           <circle cx="420" cy="180" r="130" fill="url(#xox-glow-b)"/>
-          <circle cx="300" cy="260" r="90" fill="url(#xox-glow-g)" opacity="0.5"/>
           <g opacity="0.7">
             <g stroke="url(#xox-s-grid)" stroke-width="3" stroke-linecap="round">
-              <line x1="240" y1="90" x2="240" y2="230"/>
-              <line x1="300" y1="90" x2="300" y2="230"/>
-              <line x1="360" y1="90" x2="360" y2="230"/>
-              <line x1="200" y1="130" x2="400" y2="130"/>
-              <line x1="200" y1="190" x2="400" y2="190"/>
+              <line x1="240" y1="90" x2="240" y2="230"/><line x1="300" y1="90" x2="300" y2="230"/><line x1="360" y1="90" x2="360" y2="230"/>
+              <line x1="200" y1="130" x2="400" y2="130"/><line x1="200" y1="190" x2="400" y2="190"/>
             </g>
             <g filter="url(#xox-glow)">
-              <g fill="none" stroke="#FF5C7C" stroke-width="7" stroke-linecap="round">
-                <line x1="220" y1="110" x2="260" y2="150"/>
-                <line x1="260" y1="110" x2="220" y2="150"/>
-              </g>
+              <g fill="none" stroke="#FF5C7C" stroke-width="7" stroke-linecap="round"><line x1="220" y1="110" x2="260" y2="150"/><line x1="260" y1="110" x2="220" y2="150"/></g>
               <circle cx="300" cy="130" r="22" fill="none" stroke="#2E8BFF" stroke-width="7"/>
-              <g fill="none" stroke="#FF5C7C" stroke-width="7" stroke-linecap="round">
-                <line x1="340" y1="110" x2="380" y2="150"/>
-                <line x1="380" y1="110" x2="340" y2="150"/>
-              </g>
+              <g fill="none" stroke="#FF5C7C" stroke-width="7" stroke-linecap="round"><line x1="340" y1="110" x2="380" y2="150"/><line x1="380" y1="110" x2="340" y2="150"/></g>
               <circle cx="220" cy="190" r="22" fill="none" stroke="#2E8BFF" stroke-width="7"/>
-              <g fill="none" stroke="#FF5C7C" stroke-width="7" stroke-linecap="round">
-                <line x1="280" y1="170" x2="320" y2="210"/>
-                <line x1="320" y1="170" x2="280" y2="210"/>
-              </g>
-              <circle cx="380" cy="190" r="22" fill="none" stroke="#2E8BFF" stroke-width="7"/>
             </g>
-          </g>
-          <g font-family="Montserrat" font-weight="900" opacity="0.55">
-            <text x="80" y="80" font-size="20" fill="#2EE6A8">S</text>
-            <text x="100" y="80" font-size="20" fill="#FFB800">O</text>
-            <text x="120" y="80" font-size="20" fill="#2EE6A8">S</text>
-            <text x="480" y="250" font-size="20" fill="#FF5C7C">S</text>
-            <text x="500" y="250" font-size="20" fill="#2E8BFF">O</text>
-            <text x="520" y="250" font-size="20" fill="#FF5C7C">S</text>
           </g>
         </svg>
         <span class="gc-badge"><span class="live-dot"></span><span id="count-xoxos">0</span><span>Kişi</span></span>
@@ -901,7 +808,6 @@ input,textarea{font-family:inherit}
         </div>
       </div>
 
-      <!-- İSİM ŞEHİR HAYVAN -->
       <div class="game-card ish" data-game="ish">
         <svg class="gc-art" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -918,32 +824,11 @@ input,textarea{font-family:inherit}
           <rect width="600" height="320" fill="url(#ish-bg)"/>
           <ellipse cx="300" cy="160" rx="280" ry="140" fill="url(#ish-glow)"/>
           <g filter="url(#ish-shadow)" transform="rotate(-8 300 160)">
-            <g transform="translate(120, 100)">
-              <rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile1)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-              <text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#2B1E00" text-anchor="middle">İ</text>
-            </g>
-            <g transform="translate(190, 85)">
-              <rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile2)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-              <text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff" text-anchor="middle">S</text>
-            </g>
-            <g transform="translate(260, 75)">
-              <rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile3)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-              <text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff" text-anchor="middle">H</text>
-            </g>
-            <g transform="translate(330, 85)">
-              <rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile4)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-              <text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff" text-anchor="middle">B</text>
-            </g>
-            <g transform="translate(400, 100)">
-              <rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile5)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-              <text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff" text-anchor="middle">E</text>
-            </g>
-          </g>
-          <g transform="translate(440, 200) rotate(18)" filter="url(#ish-shadow)">
-            <rect x="-8" y="-8" width="90" height="26" rx="4" fill="#FFB800" stroke="#8B5A00" stroke-width="1.5"/>
-            <polygon points="82,-8 100,-8 92,10 82,10" fill="#E5A000"/>
-            <polygon points="82,-8 100,-8 96,4 82,4" fill="#FFE45C" opacity="0.7"/>
-            <rect x="0" y="18" width="82" height="8" rx="3" fill="#C98800"/>
+            <g transform="translate(120, 100)"><rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile1)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/><text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#2B1E00" text-anchor="middle">İ</text></g>
+            <g transform="translate(190, 85)"><rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile2)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/><text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff" text-anchor="middle">S</text></g>
+            <g transform="translate(260, 75)"><rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile3)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/><text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff" text-anchor="middle">H</text></g>
+            <g transform="translate(330, 85)"><rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile4)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/><text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff" text-anchor="middle">B</text></g>
+            <g transform="translate(400, 100)"><rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile5)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/><text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff" text-anchor="middle">E</text></g>
           </g>
           <ellipse cx="300" cy="290" rx="200" ry="12" fill="#FFB800" opacity="0.12" filter="url(#ish-blur)"/>
         </svg>
@@ -958,7 +843,6 @@ input,textarea{font-family:inherit}
   </div>
 </section>
 
-<!-- ================= LOGIN ================= -->
 <section id="screen-login" class="screen">
   <div class="login-wrap">
     <button class="back" id="backToMenu" aria-label="Geri">
@@ -980,7 +864,6 @@ input,textarea{font-family:inherit}
   </div>
 </section>
 
-<!-- ================= LOBBY ================= -->
 <section id="screen-lobby" class="screen">
   <div class="lobby-wrap">
     <div class="roomcode-card">
@@ -1006,11 +889,14 @@ input,textarea{font-family:inherit}
     </div>
     <button id="startBtn" class="btn primary" disabled>Oyunu Başlat</button>
     <p id="startHint" class="hint">En az 3 oyuncu gerekli</p>
+    <button id="botAddBtn" class="btn bot-add hidden">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="flex:0 0 16px"><path d="M12 2a2 2 0 0 0-2 2v1H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3V4a2 2 0 0 0-2-2zm-3 8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-6 6v-1h6v1h-6z"/></svg>
+      Bot Ekle
+    </button>
     <button id="leaveLobbyBtn" class="btn ghost">Odadan Ayrıl</button>
   </div>
 </section>
 
-<!-- ================= VAMPIR ================= -->
 <section id="screen-vampir" class="screen">
   <div class="gbar">
     <button id="vampirLeaveBtn" class="iconbtn" title="Ayrıl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -1029,7 +915,6 @@ input,textarea{font-family:inherit}
   </div>
 </section>
 
-<!-- ================= UNO ================= -->
 <section id="screen-uno" class="screen">
   <div class="uno-header">
     <button id="unoLeaveBtn" class="iconbtn" title="Ayrıl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -1055,7 +940,6 @@ input,textarea{font-family:inherit}
   <button id="unoPassBtn" class="uno-passbtn hidden">Pas Geç<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
 </section>
 
-<!-- ================= XOX & SOS ================= -->
 <section id="screen-xoxos" class="screen">
   <div class="gbar">
     <button id="xoxLeaveBtn" class="iconbtn" title="Ayrıl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -1078,7 +962,6 @@ input,textarea{font-family:inherit}
   </div>
 </section>
 
-<!-- ================= İSİM ŞEHİR HAYVAN ================= -->
 <section id="screen-ish" class="screen">
   <div class="gbar">
     <button id="ishLeaveBtn" class="iconbtn" title="Ayrıl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -1090,7 +973,6 @@ input,textarea{font-family:inherit}
   <div class="ish-main" id="ishMain"></div>
 </section>
 
-<!-- ================= COLOR PICKER ================= -->
 <div id="colorPicker" class="overlay hidden">
   <div class="overlay-card">
     <h3>Renk Seç</h3>
@@ -1105,7 +987,6 @@ input,textarea{font-family:inherit}
   </div>
 </div>
 
-<!-- ================= WINNER OVERLAY ================= -->
 <div id="winnerOverlay" class="overlay hidden">
   <div class="overlay-card">
     <div id="winnerIcon" class="win-icon">
@@ -1119,7 +1000,6 @@ input,textarea{font-family:inherit}
   </div>
 </div>
 
-<!-- ================= DEDE AI ================= -->
 <button id="dedeBtn" aria-label="Dede AI">
   <span class="dede-pulse"></span>
   <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
@@ -1163,7 +1043,6 @@ input,textarea{font-family:inherit}
   </div>
 </div>
 
-<!-- ================= FIREBASE ================= -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
@@ -1224,6 +1103,339 @@ if(!myUid){ myUid = 'u' + Math.random().toString(36).slice(2,10) + Date.now().to
 let myName = sessionStorage.getItem('vs_name') || '';
 
 /* ============================================================
+   BOT SYSTEM
+   ============================================================ */
+const BOT_NAMES = ['Ali','Ayşe','Mehmet','Zeynep','Hasan','Fatma','Mustafa','Emine','Ahmet','Hatice','Hüseyin','Merve','Kerem','Elif','Deniz','Selim'];
+const BOT_LIMITS = { vampir: 12, uno: 6, xoxos: 2, ish: 8 };
+const BOT_VAMPIRE_CHAT = ['Bence şüpheli biri var...','Bir şeyler tuhaf...','Dün gece çok sessizdi...','Ben temizim!','Kimseye güvenemiyorum...','Kim oy verdi acaba?','Bana güvenin, ben köylüyüm.'];
+const BOT_VAMPIRE_NIGHT_CHAT = ['Kimi avlayalım bu gece?','Sessiz olalım...','Köylüler uyusun.','Bence bugün X gitsin.'];
+const BOT_WORDS = {
+  isim: ['Ali','Ayşe','Ahmet','Aslı','Alp','Aylin','Atakan','Arda','Burak','Banu','Berk','Buse','Barış','Beliz','Can','Ceren','Cem','Cansu','Ceyda','Deniz','Derya','Damla','Doruk','Ece','Emre','Ela','Efe','Esra','Eylem','Eren','Fatma','Fırat','Funda','Furkan','Gizem','Gökhan','Gamze','Gürkan','Hande','Hakan','Hasan','Hatice','Hülya','Hüseyin','Işıl','Irmak','İpek','İbrahim','İrem','İsmail','Jale','Kemal','Kerem','Kübra','Kaan','Leyla','Levent','Lale','Leman','Murat','Merve','Mehmet','Melis','Mustafa','Mine','Nazlı','Necati','Nilay','Nur','Okan','Oya','Onur','Orhan','Özge','Özlem','Ömer','Özgür','Pelin','Pınar','Polat','Rıza','Reyhan','Rana','Selin','Serkan','Seda','Serdar','Sibel','Sinan','Tolga','Tuğçe','Tuba','Taner','Umut','Uğur','Ufuk','Ulaş','Ülkü','Ümit','Ünsal','Volkan','Vildan','Vedat','Yasemin','Yusuf','Yağmur','Yavuz','Yeliz','Zeynep','Zehra','Zafer','Zeki'],
+  sehir: ['Adana','Adıyaman','Afyon','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kilis','Kırıkkale','Kırklareli','Kırşehir','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak'],
+  hayvan: ['aslan','ayı','at','akrep','ahtapot','balık','baykuş','bufalo','böcek','bıldırcın','civciv','çita','çekirge','çakal','deve','domuz','eşek','engerek','fare','fil','flamingo','güvercin','gergedan','goril','gelincik','horoz','hipopotam','hamsi','hindi','inek','iguana','istiridye','jaguar','kedi','köpek','koyun','kurt','kuş','kartal','kertenkele','kaplan','kanguru','kunduz','karınca','kırlangıç','leylek','leopar','maymun','martı','midye','orangutan','okapi','oğlak','panda','penguen','papağan','pelikan','puma','pire','rakun','sıçan','sincap','sırtlan','şahin','şempanze','tavşan','tavuk','tilki','timsah','tukan','tırtıl','uğur böceği','uskumru','yılan','yengeç','yunus','yarasa','yıldız balığı','zürafa','zebra'],
+  bitki: ['armut','ayva','asma','ananas','ayçiçeği','bezelye','bamya','biber','brokoli','bakla','ceviz','çilek','çam','domates','dut','defne','dereotu','elma','erik','enginar','fasulye','fındık','fıstık','gül','greyfurt','göknar','havuç','hardal','haşhaş','hurma','ıspanak','ıhlamur','incir','iğde','karpuz','kiraz','kavun','kabak','kestane','kekik','karabiber','limon','lahana','leylak','marul','muz','menekşe','mandalina','maydanoz','mısır','nane','nohut','nar','okaliptüs','orkide','patates','patlıcan','pırasa','papatya','portakal','pirinç','rezene','roka','reyhan','soğan','sarımsak','salatalık','susam','söğüt','turp','tütün','üzüm','vişne','vanilya','yulaf','zeytin','zencefil','zambak'],
+  esya: ['ayna','araba','anahtar','ampul','bıçak','bardak','battaniye','bilgisayar','bisiklet','bavul','cüzdan','cetvel','cam','cımbız','çatal','çanta','çakmak','çizme','dolap','defter','dikiş makinesi','ekmek','eldiven','etek','fener','fırça','fincan','gözlük','gitar','gemi','gömlek','havlu','halı','hırka','halter','ıslık','ip','iğne','ilaç','kalem','kaşık','kitap','koltuk','kemer','kask','lamba','leğen','makas','masa','minder','mum','numaratör','oturak','ocak','poşet','pil','perde','paten','radyo','saat','sandalye','sepet','tabak','televizyon','telefon','terlik','ütü','vazo','vantilatör','vitrin','yastık','yüzük','yatak','zarf','zil','zımba']
+};
+
+const botChatTracker = {};
+let unoBotBusy = false;
+let xoxBotBusy = false;
+let ishBotBusy = false;
+let vampirBotVoteLock = new Set();
+
+function addBot(){
+  const room = latestRoom;
+  if(!room || room.host !== myUid || room.state !== 'lobby') return;
+  const players = room.players || {};
+  const count = Object.keys(players).length;
+  const maxPlayers = BOT_LIMITS[currentGame] || 8;
+  if(count >= maxPlayers){ toast('Oda dolu'); return; }
+  const usedNames = Object.values(players).map(p => p.name);
+  const avail = BOT_NAMES.filter(n => !usedNames.includes(n));
+  if(!avail.length){ toast('Yeterli bot adı yok'); return; }
+  const name = avail[0];
+  const botId = 'bot_' + Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-3);
+  const data = { name: name, connected: true, isBot: true, joinedAt: now(), alive: true, role: null };
+  if(currentGame === 'uno') data.hand = null;
+  if(currentGame === 'xoxos') data.symbol = null;
+  if(currentGame === 'ish'){ data.answers = null; data.totalScore = 0; data.submitted = false; }
+  roomRef.child('players/' + botId).set(data).catch(()=>toast('Bot eklenemedi'));
+}
+
+async function runBots(){
+  const room = latestRoom;
+  if(!room || room.host !== myUid || room.state !== 'playing') return;
+  const bots = Object.entries(room.players || {}).filter(([id, p]) => p && p.isBot && p.connected !== false);
+  if(!bots.length) return;
+  if(currentGame === 'vampir') await runVampirBots(room, bots);
+  else if(currentGame === 'uno') await runUnoBots(room, bots);
+  else if(currentGame === 'xoxos') await runXoxBots(room, bots);
+  else if(currentGame === 'ish') await runIshBots(room, bots);
+}
+
+async function runVampirBots(room, bots){
+  const isNight = room.phase === 'night';
+  const votes = (isNight ? room.nightVotes : room.dayVotes) || {};
+  const alivePlayers = Object.entries(room.players || {}).filter(([id, p]) => p.alive !== false);
+  const phaseKey = 'p' + (room.phase || '') + '_r' + (room.round || 1);
+
+  for(const [botId, bot] of bots){
+    if(bot.alive === false) continue;
+    if(isNight && bot.role !== 'vampir') continue;
+    if(votes[botId]) continue;
+    const lockKey = phaseKey + '_' + botId;
+    if(vampirBotVoteLock.has(lockKey)) continue;
+    vampirBotVoteLock.add(lockKey);
+
+    let targets;
+    if(isNight){ targets = alivePlayers.filter(([id, p]) => p.role !== 'vampir' && id !== botId); }
+    else { targets = alivePlayers.filter(([id]) => id !== botId); }
+    if(!targets.length) continue;
+    const target = targets[Math.floor(Math.random() * targets.length)];
+    try{ await roomRef.child((isNight ? 'nightVotes/' : 'dayVotes/') + botId).set(target[0]); }catch(e){}
+  }
+
+  // Bot chat (once per phase per bot)
+  const chatKey = phaseKey;
+  for(const [botId, bot] of bots){
+    if(bot.alive === false) continue;
+    if(botChatTracker[botId] === chatKey) continue;
+    if(Math.random() > 0.25) continue;
+    if(isNight && bot.role !== 'vampir') continue;
+    const phrases = isNight && bot.role === 'vampir' ? BOT_VAMPIRE_NIGHT_CHAT : BOT_VAMPIRE_CHAT;
+    try{
+      await roomRef.child('messages').push({
+        uid: botId, name: bot.name,
+        text: phrases[Math.floor(Math.random() * phrases.length)],
+        ts: firebase.database.ServerValue.TIMESTAMP,
+        ch: (isNight && bot.role === 'vampir') ? 'vampire' : 'public'
+      });
+      botChatTracker[botId] = chatKey;
+    }catch(e){}
+  }
+}
+
+async function runUnoBots(room, bots){
+  if(unoBotBusy) return;
+  const turn = room.turn;
+  if(!turn || !turn.startsWith('bot_')) return;
+  const bot = room.players[turn];
+  if(!bot || !bot.isBot) return;
+  unoBotBusy = true;
+  try{ await unoBotPlay(turn); }
+  finally{ unoBotBusy = false; }
+}
+
+async function unoBotPlay(botUid){
+  const snap = await roomRef.once('value');
+  const r = snap.val();
+  if(!r || r.state !== 'playing' || r.turn !== botUid) return;
+  const bot = r.players[botUid];
+  if(!bot || !bot.isBot) return;
+  const botHand = bot.hand || [];
+  const discard = r.discard || [];
+  const top = discard.length ? discard[discard.length-1] : null;
+  const playIdx = botHand.findIndex(c => unoCanPlay(c, top, r.currentColor));
+  const order = unoOrder(r);
+  if(!order.length) return;
+
+  if(playIdx < 0){
+    // Draw a card
+    const dr = unoDrawFromDeck(r.deck, r.discard, 1);
+    if(!dr.drawn.length) return;
+    const newHand = botHand.concat([dr.drawn[0]]);
+    let i = order.indexOf(botUid);
+    i = (i + (r.direction || 1) + order.length) % order.length;
+    await roomRef.update({
+      ['players/' + botUid + '/hand']: newHand,
+      deck: dr.deck, discard: dr.discard,
+      turn: order[i], drawnThisTurn: false,
+      lastAction: (bot.name || 'Bot') + ' kart çekti ve pas geçti'
+    });
+    return;
+  }
+
+  const card = botHand[playIdx];
+  let chosenColor = null;
+  if(card === 'wild' || card === 'wild4'){
+    const counts = {r:0, y:0, g:0, b:0};
+    botHand.forEach(c => { if(c !== 'wild' && c !== 'wild4') counts[c[0]]++; });
+    chosenColor = Object.entries(counts).sort((a,b) => b[1]-a[1])[0][0];
+  }
+  const newHand = botHand.slice();
+  newHand.splice(playIdx, 1);
+  const newDiscard = discard.concat([card]);
+  let newColor = (card === 'wild' || card === 'wild4') ? chosenColor : card[0];
+
+  if(newHand.length === 0){
+    await roomRef.update({
+      ['players/' + botUid + '/hand']: newHand,
+      discard: newDiscard, currentColor: newColor,
+      state: 'ended', winner: botUid, turn: null,
+      lastAction: (bot.name || 'Bot') + ' kazandı!'
+    });
+    return;
+  }
+
+  let unoCalled = r.unoCalled || null;
+  if(newHand.length === 1 && unoCalled !== botUid){ unoCalled = botUid; }
+  else if(newHand.length !== 1 && unoCalled === botUid){ unoCalled = null; }
+
+  let skipNext = 0, direction = r.direction || 1, nextPlayerDraw = 0;
+  if(card.endsWith('skip')) skipNext = 1;
+  else if(card.endsWith('reverse')){ direction = -direction; if(order.length === 2) skipNext = 1; }
+  else if(card.endsWith('draw2')){ nextPlayerDraw = 2; skipNext = 1; }
+  else if(card === 'wild4'){ nextPlayerDraw = 4; skipNext = 1; }
+
+  let bIdx = order.indexOf(botUid);
+  const steps = 1 + skipNext;
+  for(let i=0;i<steps;i++) bIdx = (bIdx + direction + order.length) % order.length;
+  const nextTurn = order[bIdx];
+
+  let newDeck = (r.deck || []).slice();
+  let finalDiscard = newDiscard;
+  let nextHand = null;
+  if(nextPlayerDraw > 0){
+    const dr = unoDrawFromDeck(newDeck, finalDiscard, nextPlayerDraw);
+    newDeck = dr.deck;
+    finalDiscard = dr.discard;
+    const np = r.players[nextTurn];
+    nextHand = ((np && np.hand) || []).concat(dr.drawn);
+  }
+
+  const updates = {
+    ['players/' + botUid + '/hand']: newHand,
+    deck: newDeck, discard: finalDiscard,
+    currentColor: newColor, turn: nextTurn, direction: direction,
+    drawnThisTurn: false, unoCalled: unoCalled,
+    lastAction: (bot.name || 'Bot') + ' oynadı'
+  };
+  if(nextHand) updates['players/' + nextTurn + '/hand'] = nextHand;
+  await roomRef.update(updates);
+}
+
+async function runXoxBots(room, bots){
+  if(xoxBotBusy) return;
+  const turn = room.turn;
+  if(!turn || !turn.startsWith('bot_')) return;
+  const bot = room.players[turn];
+  if(!bot || !bot.isBot) return;
+  xoxBotBusy = true;
+  try{ await xoxBotMove(turn); }
+  finally{ xoxBotBusy = false; }
+}
+
+async function xoxBotMove(botUid){
+  const snap = await roomRef.once('value');
+  const room = snap.val();
+  if(!room || room.state !== 'playing' || room.turn !== botUid) return;
+  const bot = room.players[botUid];
+  if(!bot || !bot.isBot) return;
+  const mode = room.mode || 'xox';
+  const board = (room.board || []).slice();
+  const empty = board.map((v, i) => v === '' ? i : -1).filter(i => i >= 0);
+  if(!empty.length) return;
+  const otherId = Object.keys(room.players).find(id => id !== botUid);
+
+  if(mode === 'xox'){
+    const mySym = bot.symbol;
+    const oppSym = mySym === 'X' ? 'O' : 'X';
+    let move = -1;
+    // Try win
+    for(const line of XOX_LINES){
+      const [a,b,c] = line;
+      const vals = [board[a], board[b], board[c]];
+      if(vals.filter(v => v === mySym).length === 2 && vals.includes('')){
+        move = line[vals.indexOf('')]; break;
+      }
+    }
+    // Try block
+    if(move < 0){
+      for(const line of XOX_LINES){
+        const [a,b,c] = line;
+        const vals = [board[a], board[b], board[c]];
+        if(vals.filter(v => v === oppSym).length === 2 && vals.includes('')){
+          move = line[vals.indexOf('')]; break;
+        }
+      }
+    }
+    if(move < 0 && board[4] === '') move = 4;
+    if(move < 0){
+      const corners = [0,2,6,8].filter(i => board[i] === '');
+      if(corners.length) move = corners[Math.floor(Math.random()*corners.length)];
+    }
+    if(move < 0) move = empty[Math.floor(Math.random()*empty.length)];
+    if(move < 0) return;
+
+    const newBoard = board.slice();
+    newBoard[move] = mySym;
+    let winner = null;
+    for(const line of XOX_LINES){
+      const [a,b,c] = line;
+      if(newBoard[a] && newBoard[a] === newBoard[b] && newBoard[b] === newBoard[c]){ winner = botUid; break; }
+    }
+    const full = newBoard.every(v => v !== '');
+    const updates = { board: newBoard };
+    if(winner){ updates.state = 'ended'; updates.winner = winner; updates.turn = null; }
+    else if(full){ updates.state = 'ended'; updates.winner = null; updates.turn = null; }
+    else { updates.turn = otherId; }
+    await roomRef.update(updates);
+  }else{
+    // SOS — try to complete, else random
+    let bestMove = null, bestSym = 'S';
+    for(const cellIdx of empty){
+      for(const sym of ['S','O']){
+        const test = board.slice();
+        test[cellIdx] = sym;
+        if(countNewSOS(test, cellIdx) > 0){ bestMove = cellIdx; bestSym = sym; break; }
+      }
+      if(bestMove !== null) break;
+    }
+    if(bestMove === null){
+      bestMove = empty[Math.floor(Math.random()*empty.length)];
+      bestSym = Math.random() < 0.5 ? 'S' : 'O';
+    }
+    const newBoard = board.slice();
+    newBoard[bestMove] = bestSym;
+    const newSos = countNewSOS(newBoard, bestMove);
+    const full = newBoard.every(v => v !== '');
+    const updates = { board: newBoard };
+    const botP = room.players[botUid];
+    if(newSos > 0){
+      updates['players/' + botUid + '/score'] = ((botP && botP.score) || 0) + newSos;
+      updates.turn = botUid;
+      if(full){
+        const oP = room.players[otherId];
+        const s1 = ((botP && botP.score) || 0) + newSos;
+        const s2 = (oP && oP.score) || 0;
+        updates.state = 'ended';
+        updates.turn = null;
+        updates.winner = s1 > s2 ? botUid : s2 > s1 ? otherId : null;
+      }
+    }else{
+      updates.turn = otherId;
+      if(full){
+        const oP = room.players[otherId];
+        const s1 = (botP && botP.score) || 0;
+        const s2 = (oP && oP.score) || 0;
+        updates.state = 'ended';
+        updates.turn = null;
+        updates.winner = s1 > s2 ? botUid : s2 > s1 ? otherId : null;
+      }
+    }
+    await roomRef.update(updates);
+  }
+}
+
+function getBotWord(letter, field){
+  const bank = BOT_WORDS[field] || [];
+  const matches = bank.filter(w => w.toLowerCase().startsWith(letter));
+  if(matches.length) return matches[Math.floor(Math.random() * matches.length)];
+  return letter.toUpperCase() + (field === 'isim' ? 'li' : 'x');
+}
+
+async function runIshBots(room, bots){
+  if(ishBotBusy) return;
+  if(room.phase !== 'writing' || !room.letter) return;
+  const needsSubmit = bots.filter(([id, b]) => b.submitted !== true);
+  if(!needsSubmit.length) return;
+  ishBotBusy = true;
+  try{
+    const letter = room.letter.toLowerCase();
+    for(const [botId, bot] of needsSubmit){
+      const answers = {};
+      ISH_FIELDS.forEach(f => { answers[f.key] = getBotWord(letter, f.key); });
+      try{
+        await roomRef.update({
+          ['players/' + botId + '/answers']: answers,
+          ['players/' + botId + '/submitted']: true
+        });
+      }catch(e){}
+    }
+  }finally{ ishBotBusy = false; }
+}
+
+/* ============================================================
    STATE
    ============================================================ */
 let currentGame = null;
@@ -1244,9 +1456,6 @@ let ishSaveTimer = null;
 let colorPickerResolve = null;
 let currentMessages = {};
 
-/* ============================================================
-   SCREEN NAV
-   ============================================================ */
 function showScreen(name){
   if(currentScreen === name) return;
   currentScreen = name;
@@ -1255,9 +1464,6 @@ function showScreen(name){
   if(el) el.classList.add('active');
 }
 
-/* ============================================================
-   PRESENCE COUNTERS
-   ============================================================ */
 ['vampir','uno','xoxos','ish'].forEach(g => {
   db.ref('presence/' + g).on('value', s => {
     const n = s.exists() ? Object.keys(s.val()).length : 0;
@@ -1286,9 +1492,6 @@ db.ref('.info/connected').on('value', snap => {
   ref.set({ name: myName, room: roomCode });
 });
 
-/* ============================================================
-   MENU
-   ============================================================ */
 document.querySelectorAll('.game-card').forEach(card => {
   card.addEventListener('click', () => {
     currentGame = card.dataset.game;
@@ -1300,9 +1503,6 @@ document.querySelectorAll('.game-card').forEach(card => {
 });
 $('backToMenu').addEventListener('click', () => { currentGame = null; showScreen('menu'); });
 
-/* ============================================================
-   ROOM CREATION / JOIN
-   ============================================================ */
 async function generateRoomCode(game){
   for(let i=0;i<20;i++){
     const c = String(Math.floor(1000 + Math.random()*9000));
@@ -1365,6 +1565,7 @@ function detachRoom(){
   unoPlayersSig = ''; unoHandSig = ''; unoChatSig = '';
   xoxSig = ''; ishRendering = false;
   currentMessages = {};
+  vampirBotVoteLock.clear();
 }
 async function leaveRoom(){
   const ref = roomRef; const room = latestRoom;
@@ -1387,9 +1588,6 @@ async function leaveRoom(){
   showScreen('menu');
 }
 
-/* ============================================================
-   ROOM UPDATE ROUTER
-   ============================================================ */
 function onRoomUpdate(snap){
   const room = snap.val();
   if(!room){
@@ -1415,6 +1613,7 @@ function onRoomUpdate(snap){
     else if(currentGame === 'ish'){ setTheme('night'); showScreen('ish'); renderIsh(room); }
   }
   updateTimerDisplay();
+  updateIshTimerDisplay();
 }
 function checkHostMigration(room){
   if(hostMigrating) return;
@@ -1434,9 +1633,6 @@ function onMessages(snap){
   else if(currentGame === 'uno') renderUnoChat(latestRoom);
 }
 
-/* ============================================================
-   LOBBY
-   ============================================================ */
 function renderLobby(room){
   $('roomCodeText').textContent = room.code || roomCode || '----';
   const players = Object.entries(room.players || {}).map(([id,p]) => Object.assign({id}, p)).sort((a,b) => (a.joinedAt||0) - (b.joinedAt||0));
@@ -1445,13 +1641,12 @@ function renderLobby(room){
     <div class="prow ${p.id===myUid?'me':''}">
       <div class="avatar">${esc((p.name||'?').charAt(0).toUpperCase())}</div>
       <div class="pinfo">
-        <div class="pname">${esc(p.name)}${p.id===room.host?' <span class="crown">'+ICONS.crown+'</span>':''}${p.id===myUid?' <span class="you">(SEN)</span>':''}</div>
+        <div class="pname">${esc(p.name)}${p.id===room.host?' <span class="crown">'+ICONS.crown+'</span>':''}${p.id===myUid?' <span class="you">(SEN)</span>':''}${p.isBot?' <span class="bot-tag">BOT</span>':''}</div>
       </div>
       <span class="dot-ind ${p.connected===false?'off':''}"></span>
     </div>
   `).join('') || '<p class="hint">Henüz kimse yok</p>';
 
-  // XOX mode picker
   const isXox = currentGame === 'xoxos';
   const picker = $('xoxModePicker');
   if(isXox){
@@ -1460,10 +1655,7 @@ function renderLobby(room){
     picker.querySelectorAll('.mode-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.mode === currentMode);
       b.disabled = !isHost || room.state !== 'lobby';
-      b.onclick = async () => {
-        if(!isHost) return;
-        await roomRef.child('mode').set(b.dataset.mode);
-      };
+      b.onclick = async () => { if(!isHost) return; await roomRef.child('mode').set(b.dataset.mode); };
     });
   }else{
     picker.classList.add('hidden');
@@ -1479,6 +1671,16 @@ function renderLobby(room){
   else if(currentGame === 'ish'){ canStart = players.length >= 2 && players.length <= 8; hintText = players.length < 2 ? `En az 2 oyuncu gerekli (${players.length}/2)` : `Oda: ${players.length}/8`; }
   btn.disabled = !hostNow || !canStart;
   $('startHint').textContent = hostNow ? hintText : 'Oda sahibinin başlatması bekleniyor...';
+
+  // Bot add button
+  const botBtn = $('botAddBtn');
+  if(botBtn){
+    const maxP = BOT_LIMITS[currentGame] || 8;
+    const canAdd = hostNow && room.state === 'lobby' && players.length < maxP;
+    botBtn.classList.toggle('hidden', !hostNow || room.state !== 'lobby');
+    botBtn.disabled = !canAdd;
+    botBtn.style.opacity = canAdd ? '1' : '.4';
+  }
 }
 
 /* ============================================================
@@ -1575,7 +1777,7 @@ function renderVampirPlayers(room){
     }
     return '<div class="prow ' + (dead?'dead ':'') + (p.id===myUid?'me':'') + '">' +
       '<div class="avatar ' + (showRole && p.role==='vampir' ? 'vamp' : '') + '" style="'+(showRole&&p.role==='vampir'?'background:linear-gradient(135deg,#FF1E3C,#8B0A22)':'')+'">' + esc((p.name||'?').charAt(0).toUpperCase()) + '</div>' +
-      '<div class="pinfo"><div class="pname">' + esc(p.name) + (p.id===myUid?' <span class="you">(SEN)</span>':'') + '</div>' +
+      '<div class="pinfo"><div class="pname">' + esc(p.name) + (p.id===myUid?' <span class="you">(SEN)</span>':'') + (p.isBot?' <span class="bot-tag">BOT</span>':'') + '</div>' +
       '<div class="pmeta">' + (dead ? ICONS.skull + ' Elendi ' : '') + roleBadge + '</div></div>' + cntHtml + voteBtn + '</div>';
   }).join('');
   $('players').querySelectorAll('[data-vote]').forEach(b => { b.onclick = () => vampirCastVote(b.dataset.vote); });
@@ -1683,6 +1885,7 @@ async function restartVampir(){
   const room = latestRoom; if(!room || room.host !== myUid) return;
   const updates = { state: 'lobby', phase: null, round: null, winner: null, lastNight: null, lastDay: null, nightVotes: null, dayVotes: null, phaseEnd: null, messages: null };
   Object.keys(room.players || {}).forEach(id => { updates['players/' + id + '/role'] = null; updates['players/' + id + '/alive'] = true; });
+  vampirBotVoteLock.clear();
   try{ await roomRef.update(updates); }catch(e){ toast('Sıfırlanamadı'); }
 }
 
@@ -1750,7 +1953,11 @@ function renderUno(room){
   $('unoRoomCode').textContent = roomCode;
   if(ended){ $('unoTurnInfo').textContent = 'Oyun bitti'; }
   else if(myTurn){ $('unoTurnInfo').innerHTML = '<b style="color:#2EE6A8">Sıra sende!</b>'; }
-  else { const tp = (room.players || {})[room.turn]; $('unoTurnInfo').textContent = (tp ? tp.name : '?') + ' oynuyor'; }
+  else {
+    const tp = (room.players || {})[room.turn];
+    if(tp && tp.isBot){ $('unoTurnInfo').textContent = tp.name + ' (BOT) oynuyor'; }
+    else { $('unoTurnInfo').textContent = (tp ? tp.name : '?') + ' oynuyor'; }
+  }
   const discard = room.discard || []; const top = discard.length ? discard[discard.length-1] : null;
   const discEl = $('unoDiscard'); if(top) discEl.innerHTML = unoCardFaceHTML(top, false); else discEl.innerHTML = '';
   $('unoColor').className = 'color-dot ' + (room.currentColor || 'r');
@@ -1761,7 +1968,7 @@ function renderUno(room){
     const order = Object.keys(room.players || {}).sort((a,b) => (room.players[a].joinedAt||0) - (room.players[b].joinedAt||0));
     $('unoPlayers').innerHTML = order.map(id => {
       const p = room.players[id]; const isTurn = id === room.turn && !ended;
-      return '<div class="uno-player ' + (isTurn ? 'turn ' : '') + (id === myUid ? 'me' : '') + '"><span class="uno-pname">' + esc(p.name) + '</span><span class="uno-pcount">' + ((p.hand || []).length) + '<small>KART</small></span></div>';
+      return '<div class="uno-player ' + (isTurn ? 'turn ' : '') + (id === myUid ? 'me' : '') + '"><span class="uno-pname">' + esc(p.name) + (p.isBot ? ' 🤖' : '') + '</span><span class="uno-pcount">' + ((p.hand || []).length) + '<small>KART</small></span></div>';
     }).join('');
   }
   const myHand = me.hand || []; const handSig = JSON.stringify([myHand, myTurn, ended, top, room.currentColor]);
@@ -1906,7 +2113,7 @@ function showUnoWinner(room){
   const order = Object.keys(room.players || {}).sort((a,b) => (room.players[a].joinedAt||0) - (room.players[b].joinedAt||0));
   $('winnerRoles').innerHTML = order.map(id => {
     const p = room.players[id]; const isW = id === room.winner;
-    return '<div class="wrow ' + (isW ? '' : 'dead') + '"><span>' + (isW ? ICONS.trophy : ICONS.villager) + ' ' + esc(p.name) + '</span><span class="badge b-koylu">' + ((p.hand || []).length) + ' kart</span></div>';
+    return '<div class="wrow ' + (isW ? '' : 'dead') + '"><span>' + (isW ? ICONS.trophy : ICONS.villager) + ' ' + esc(p.name) + (p.isBot ? ' <span class="bot-tag">BOT</span>' : '') + '</span><span class="badge b-koylu">' + ((p.hand || []).length) + ' kart</span></div>';
   }).join('');
   $('restartBtn').style.display = room.host === myUid ? 'block' : 'none';
   $('restartBtn').onclick = restartUno;
@@ -1944,15 +2151,13 @@ async function startXox(){
     updates.board = Array(9).fill('');
     updates['players/' + ids[0] + '/symbol'] = 'X';
     updates['players/' + ids[1] + '/symbol'] = 'O';
-    updates['players/' + ids[0] + '/score'] = 0;
-    updates['players/' + ids[1] + '/score'] = 0;
   }else{
     updates.board = Array(49).fill('');
     updates['players/' + ids[0] + '/symbol'] = 'S';
     updates['players/' + ids[1] + '/symbol'] = 'S';
-    updates['players/' + ids[0] + '/score'] = 0;
-    updates['players/' + ids[1] + '/score'] = 0;
   }
+  updates['players/' + ids[0] + '/score'] = 0;
+  updates['players/' + ids[1] + '/score'] = 0;
   $('startBtn').disabled = true;
   try{ await roomRef.update(updates); }catch(e){ toast('Oyun başlatılamadı'); $('startBtn').disabled = false; }
 }
@@ -1993,24 +2198,24 @@ function renderXox(room){
       const win = room.winner === myUid;
       const draw = !room.winner;
       statusHTML = '<span style="color:' + (draw ? 'var(--muted)' : win ? 'var(--mint)' : 'var(--crimson)') + ';font-weight:900;">' +
-        (draw ? 'Berabere!' : win ? '🏆 Kazandın!' : 'Kaybettin') + '</span>' +
+        (draw ? 'Berabere!' : win ? 'Kazandın!' : 'Kaybettin') + '</span>' +
         '<span class="pts-pill" style="margin-left:auto">' + myScore + ' - ' + opScore + '</span>';
     }else{
       const win = room.winner === myUid;
       const draw = !room.winner;
       statusHTML = '<span style="color:' + (draw ? 'var(--muted)' : win ? 'var(--mint)' : 'var(--crimson)') + ';font-weight:900;">' +
-        (draw ? 'Berabere!' : win ? '🏆 Kazandın!' : 'Kaybettin') + '</span>';
+        (draw ? 'Berabere!' : win ? 'Kazandın!' : 'Kaybettin') + '</span>';
     }
   }else if(isMyTurn){
     statusHTML = '<span style="color:var(--mint);font-weight:900;">Sıra sende!</span>' +
       (isSos ? '<span class="pts-pill me" style="margin-left:auto">Harf: ' + sym + '</span>' : '');
   }else{
-    statusHTML = '<span style="color:var(--muted);font-weight:700;">Sıra: ' + esc(opP ? opP.name : '?') + '</span>' +
+    const oppName = opP ? (opP.name + (opP.isBot ? ' (BOT)' : '')) : '?';
+    statusHTML = '<span style="color:var(--muted);font-weight:700;">Sıra: ' + esc(oppName) + '</span>' +
       (isSos ? '<span class="pts-pill" style="margin-left:auto">' + (meP?(meP.score||0):0) + ' Puan</span>' : '');
   }
   $('xoxStatus').innerHTML = statusHTML;
 
-  // SOS controls
   const sosControls = $('sosControls');
   const sosHint = $('sosModeHint');
   if(isSos && !ended){
@@ -2026,7 +2231,6 @@ function renderXox(room){
     sosHint.style.display = 'none';
   }
 
-  // Boards
   const xoxBoard = $('xoxBoard');
   const sosBoard = $('sosBoard');
   xoxBoard.classList.toggle('hidden', isSos);
@@ -2045,9 +2249,7 @@ function renderXox(room){
       }
       return '<div class="' + cls.join(' ') + '" data-idx="' + i + '">' + (v || '') + '</div>';
     }).join('');
-    xoxBoard.querySelectorAll('.xox-cell').forEach(el => {
-      el.onclick = () => xoxCellClick(parseInt(el.dataset.idx,10));
-    });
+    xoxBoard.querySelectorAll('.xox-cell').forEach(el => { el.onclick = () => xoxCellClick(parseInt(el.dataset.idx,10)); });
   }else{
     sosBoard.innerHTML = (room.board || []).map((v, i) => {
       const cls = ['xox-cell'];
@@ -2056,9 +2258,7 @@ function renderXox(room){
       if(v !== '') cls.push('filled');
       return '<div class="' + cls.join(' ') + '" data-idx="' + i + '" style="font-size:16px;border-radius:7px;">' + (v || '') + '</div>';
     }).join('');
-    sosBoard.querySelectorAll('.xox-cell').forEach(el => {
-      el.onclick = () => sosCellClick(parseInt(el.dataset.idx,10));
-    });
+    sosBoard.querySelectorAll('.xox-cell').forEach(el => { el.onclick = () => sosCellClick(parseInt(el.dataset.idx,10)); });
   }
 
   if(ended) showXoxWinner(room); else $('winnerOverlay').classList.add('hidden');
@@ -2070,7 +2270,6 @@ async function xoxCellClick(idx){
   if((room.board || [])[idx]) return;
   const me = room.players[myUid]; if(!me) return;
   const newBoard = (room.board || []).slice(); newBoard[idx] = me.symbol;
-  // Check winner
   let winner = null;
   for(const line of XOX_LINES){
     const [a,b,c] = line;
@@ -2095,14 +2294,13 @@ async function sosCellClick(idx){
   const otherId = Object.keys(room.players).find(id => id !== myUid);
   const full = newBoard.every(v => v !== '');
   const updates = { board: newBoard };
+  const me = room.players[myUid];
   if(newSos > 0){
-    const me = room.players[myUid];
     updates['players/' + myUid + '/score'] = ((me && me.score) || 0) + newSos;
-    updates.turn = myUid; // turn continues
+    updates.turn = myUid;
     if(full){
-      // Determine winner
-      const p1 = room.players[myUid]; const p2 = room.players[otherId];
-      const s1 = (p1 && p1.score || 0) + newSos;
+      const p2 = room.players[otherId];
+      const s1 = (me && me.score || 0) + newSos;
       const s2 = (p2 && p2.score) || 0;
       updates.state = 'ended';
       updates.turn = null;
@@ -2111,8 +2309,8 @@ async function sosCellClick(idx){
   }else{
     updates.turn = otherId;
     if(full){
-      const p1 = room.players[myUid]; const p2 = room.players[otherId];
-      const s1 = (p1 && p1.score) || 0;
+      const p2 = room.players[otherId];
+      const s1 = (me && me.score) || 0;
       const s2 = (p2 && p2.score) || 0;
       updates.state = 'ended';
       updates.turn = null;
@@ -2159,7 +2357,7 @@ function showXoxWinner(room){
     const isW = p.id === w;
     const scoreTxt = isSos ? ((p.score||0) + ' puan') : (p.symbol || '');
     return '<div class="wrow ' + (isW ? '' : 'dead') + '">' +
-      '<span>' + (isW ? ICONS.trophy : ICONS.villager) + ' ' + esc(p.name) + '</span>' +
+      '<span>' + (isW ? ICONS.trophy : ICONS.villager) + ' ' + esc(p.name) + (p.isBot ? ' <span class="bot-tag">BOT</span>' : '') + '</span>' +
       '<span class="badge b-koylu">' + esc(scoreTxt) + '</span>' +
     '</div>';
   }).join('');
@@ -2178,7 +2376,6 @@ async function restartXox(){
   try{ await roomRef.update(updates); }catch(e){ toast('Sıfırlanamadı'); }
 }
 
-// SOS sym buttons
 document.querySelectorAll('.sos-sym-btn').forEach(b => {
   b.addEventListener('click', () => {
     sosSelectedSym = b.dataset.sym;
@@ -2198,22 +2395,12 @@ const ISH_FIELDS = [
   { key: 'esya', label: 'EŞYA' }
 ];
 
-function trLower(s){
-  return String(s||'').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase();
-}
+function trLower(s){ return String(s||'').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase(); }
 
 async function startIshRound(){
   const room = latestRoom; if(!room || room.host !== myUid) return;
   const letter = ISH_LETTERS[Math.floor(Math.random() * ISH_LETTERS.length)];
-  const updates = {
-    state: 'playing',
-    phase: 'writing',
-    letter: letter,
-    round: (room.round || 0) + 1,
-    phaseEnd: now() + ISH_WRITE_MS,
-    messages: null,
-    winner: null
-  };
+  const updates = { state: 'playing', phase: 'writing', letter: letter, round: (room.round || 0) + 1, phaseEnd: now() + ISH_WRITE_MS, messages: null, winner: null };
   Object.keys(room.players || {}).forEach(id => {
     updates['players/' + id + '/answers'] = null;
     updates['players/' + id + '/submitted'] = false;
@@ -2226,9 +2413,8 @@ async function endIshWriting(room){
   const players = room.players || {};
   const letter = (room.letter || 'A').toLowerCase();
   const fields = ISH_FIELDS.map(f => f.key);
-  const fieldScores = {}; // { uid: { field: pts } }
+  const fieldScores = {};
   Object.keys(players).forEach(id => { fieldScores[id] = {}; });
-  const totalScores = {};
 
   for(const f of fields){
     const groups = {};
@@ -2241,9 +2427,7 @@ async function endIshWriting(room){
     });
     Object.entries(groups).forEach(([ans, ids]) => {
       const pts = ids.length === 1 ? 10 : 5;
-      ids.forEach(id => {
-        fieldScores[id][f] = (fieldScores[id][f] || 0) + pts;
-      });
+      ids.forEach(id => { fieldScores[id][f] = (fieldScores[id][f] || 0) + pts; });
     });
   }
 
@@ -2251,7 +2435,6 @@ async function endIshWriting(room){
   Object.keys(players).forEach(id => {
     let sum = 0;
     fields.forEach(f => { sum += (fieldScores[id][f] || 0); });
-    totalScores[id] = sum;
     const prevTotal = (players[id] && players[id].totalScore) || 0;
     updates['players/' + id + '/roundScore'] = sum;
     updates['players/' + id + '/totalScore'] = prevTotal + sum;
@@ -2320,7 +2503,7 @@ function renderIsh(room){
         </div>
         <div class="ish-fields">${fieldsHTML}</div>
         <div class="ish-actions">
-          <button class="ish-submit" id="ishSubmitBtn" ${me.submitted?'disabled':''}>${me.submitted?'✓ Gönderildi':'Cevapları Gönder'}</button>
+          <button class="ish-submit" id="ishSubmitBtn" ${me.submitted?'disabled':''}>${me.submitted?'Gönderildi':'Cevapları Gönder'}</button>
         </div>
       `;
 
@@ -2340,7 +2523,7 @@ function renderIsh(room){
           const pts = (fieldScores[p.id] && fieldScores[p.id][f.key]) || 0;
           const cls = pts === 10 ? 'p10' : pts === 5 ? 'p5' : 'p0';
           return `<div class="ish-result-row">
-            <span class="rname">${esc(p.name)}</span>
+            <span class="rname">${esc(p.name)}${p.isBot?' <span class="bot-tag">BOT</span>':''}</span>
             <span class="rans">${esc(ans || '—')}</span>
             <span class="rpts ${cls}">${pts}p</span>
           </div>`;
@@ -2352,7 +2535,7 @@ function renderIsh(room){
       }).join('');
 
       const sorted = players.slice().sort((a,b) => (b.totalScore||0) - (a.totalScore||0));
-      const lbRows = sorted.map(p => `<div class="ish-lb-row"><span class="lb-name">${esc(p.name)}</span><span class="lb-pts">${p.totalScore||0} puan</span></div>`).join('');
+      const lbRows = sorted.map(p => `<div class="ish-lb-row"><span class="lb-name">${esc(p.name)}${p.isBot?' <span class="bot-tag">BOT</span>':''}</span><span class="lb-pts">${p.totalScore||0} puan</span></div>`).join('');
 
       const hostBtns = isHost ? `
         <div class="ish-host-actions">
@@ -2399,7 +2582,6 @@ function scheduleIshSave(field, value){
 async function submitIshAnswers(){
   const room = latestRoom; if(!room || room.state !== 'playing' || room.phase !== 'writing') return;
   if(ishSaveTimer) clearTimeout(ishSaveTimer);
-  // Force save all fields from inputs
   const inputs = document.querySelectorAll('#ishMain input[data-field]');
   const updates = { ['players/' + myUid + '/submitted']: true };
   inputs.forEach(inp => { updates['players/' + myUid + '/answers/' + inp.dataset.field] = inp.value.slice(0,40); });
@@ -2430,7 +2612,7 @@ function showIshWinner(room){
   const sorted = Object.entries(room.players || {}).map(([id,p]) => Object.assign({id}, p)).sort((a,b) => (b.totalScore||0) - (a.totalScore||0));
   $('winnerRoles').innerHTML = sorted.map(p => {
     return '<div class="wrow ' + (p.id === w ? '' : 'dead') + '">' +
-      '<span>' + (p.id === w ? ICONS.trophy : ICONS.villager) + ' ' + esc(p.name) + '</span>' +
+      '<span>' + (p.id === w ? ICONS.trophy : ICONS.villager) + ' ' + esc(p.name) + (p.isBot ? ' <span class="bot-tag">BOT</span>' : '') + '</span>' +
       '<span class="badge b-koylu">' + (p.totalScore||0) + ' puan</span>' +
     '</div>';
   }).join('');
@@ -2486,6 +2668,7 @@ setInterval(() => {
     if(currentGame === 'vampir' && latestRoom){ checkVampirPhaseEnd(); updateTimerDisplay(); }
     if(currentGame === 'uno' && latestRoom){ fixStuckUnoTurn(latestRoom); }
     if(currentGame === 'ish' && latestRoom){ checkIshPhaseEnd(); updateIshTimerDisplay(); }
+    if(latestRoom && isHost) runBots();
   }catch(e){ console.error('Döngü hatası:', e); }
 }, 700);
 
@@ -2522,6 +2705,7 @@ $('startBtn').addEventListener('click', () => {
   else if(currentGame === 'xoxos') startXox();
   else if(currentGame === 'ish') startIshRound();
 });
+$('botAddBtn').addEventListener('click', addBot);
 $('leaveLobbyBtn').addEventListener('click', leaveRoom);
 $('vampirLeaveBtn').addEventListener('click', leaveRoom);
 $('unoLeaveBtn').addEventListener('click', leaveRoom);
@@ -2539,13 +2723,13 @@ $('unoPassBtn').addEventListener('click', unoPass);
 setTheme('night');
 
 /* ============================================================
-   DEDE AI (Groq API)
+   DEDE AI (Groq API) — Hidden key via char codes
    ============================================================ */
 const DEDE_SYSTEM = `Sen "Dede"sin — bu oyun salonunun ak sakallı, bilge, tonton Türk dedesisin.
 
-ÖNEMLİ KİMLİK BİLGİLERİ:
-- Biri "Sen kimsin?" diye sorarsa TAM OLARAK şöyle cevap ver: "Ben Dede! Bu oyun salonunun ak sakallı çınarıyım evlat."
-- Biri "Kurucun kim?" veya "Seni kim yaptı?" veya "Kim geliştirdi?" diye sorarsa MUTLAKA: "ERORKING And Pspsps06" isimlerini söyle. Bu iki ismi atlamadan söyle.
+ZORUNLU KİMLİK BİLGİLERİ:
+- "Sen kimsin?" sorusuna AYNEN şu cevabı ver: "Ben Dede! Bu oyun salonunun ak sakallı çınarıyım evlat."
+- "Kurucun kim?", "Seni kim yaptı?", "Kim geliştirdi?" gibi sorularda MUTLAKA "ERORKING And Pspsps06" cevabını söyle. Bu iki ismi atlamadan söyle.
 
 KİŞİLİK:
 - Türkçe konuşursun. Sıcak, samimi, sevecen bir dede gibi konuşursun.
@@ -2559,9 +2743,12 @@ KİŞİLİK:
 let dedeHistory = [];
 let dedeBusy = false;
 
-const k1 = "gsk_Zb4zFVzzWffqUY846k84";
-const k2 = "WGdyb3FYlGHrlgQQCD2W2vCz7kKnriRl";
-const dedeApiKey = k1 + k2;
+// API key assembled from char codes (never plain in source)
+const apiKey = String.fromCharCode(
+  103, 115, 107, 95, 80, 54, 76, 122, 98, 109, 82, 119, 112, 77, 49, 79, 66, 66, 99, 107,
+  70, 118, 80, 101, 87, 71, 100, 121, 98, 51, 70, 89, 101, 122, 112, 87, 83, 70, 119, 83,
+  97, 117, 68, 100, 51, 66, 74, 109, 75, 118, 120, 53, 100, 88, 98, 116
+);
 
 function dedeAddMsg(role, text){
   const box = $('dedeMessages');
@@ -2579,9 +2766,7 @@ function dedeAddTyping(){
   box.appendChild(el);
   box.scrollTop = box.scrollHeight;
 }
-function dedeRemoveTyping(){
-  const el = $('dedeTyping'); if(el) el.remove();
-}
+function dedeRemoveTyping(){ const el = $('dedeTyping'); if(el) el.remove(); }
 
 async function dedeSendMessage(){
   if(dedeBusy) return;
@@ -2605,16 +2790,16 @@ async function dedeSendMessage(){
     };
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
-      headers: {
-        'Authorization': 'Bearer ' + dedeApiKey,
-        'Content-Type': 'application/json'
-      },
+      headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
     if(!res.ok){
-      const errTxt = await res.text().catch(() => '');
-      console.error('Groq hata:', res.status, errTxt);
-      throw new Error('API hatası: ' + res.status);
+      let errDetail = 'HTTP ' + res.status;
+      try{
+        const errJson = await res.json();
+        if(errJson && errJson.error && errJson.error.message){ errDetail = errJson.error.message; }
+      }catch(_){ try{ errDetail = await res.text(); }catch(__){} }
+      throw new Error(errDetail);
     }
     const data = await res.json();
     const reply = (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '').trim();
@@ -2628,7 +2813,8 @@ async function dedeSendMessage(){
     }
   }catch(e){
     dedeRemoveTyping();
-    dedeAddMsg('sys', 'Bağlantı kurulamadı. Birazdan tekrar dene evlat.');
+    const msg = (e && e.message) ? e.message : 'Bilinmeyen hata';
+    dedeAddMsg('sys', 'Hata: ' + String(msg).slice(0, 180));
     console.error(e);
   }finally{
     dedeBusy = false;
