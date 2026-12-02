@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Vampir & Köylü</title>
+<style>
+:root{
+  --bg1:#070a14; --bg2:#111a2e;
+  --card:#131a2b; --card2:#1b2438;
+  --border:#26304a;
+  --text:#e9edf9; --muted:#8b95b3;
+  --accent:#7c5cff; --accent2:#a78bfa;
+  --danger:#ff4d6d; --ok:#2ee6a8;
+  --input:#0d1322;
+  --shadow:0 10px 34px rgba(0,0,0,.45);
+}
+body.day{
+  --bg1:#eef3fc; --bg2:#d6e2f6;
+  --card:#ffffff; --card2:#f2f6fd;
+  --border:#d5deee;
+  --text:#152039; --muted:#5f6b88;
+  --input:#f3f7fd;
+  --shadow:0 10px 34px rgba(40,60,110,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg1);
+  background-image:linear-gradient(180deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;
+  color:var(--text);
+  transition:background-color .5s ease,color .4s ease;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.screen{display:none;height:100dvh;width:100%;overflow:hidden}
+.screen.active{display:flex;flex-direction:column}
+.hidden{display:none!important}
+.grow{flex:1 1 auto}
+button{font-family:inherit}
+
+.btn{
+  display:block;width:100%;padding:15px;border-radius:14px;
+  border:1px solid var(--border);background:var(--card2);color:var(--text);
+  font-size:16px;font-weight:700;cursor:pointer;transition:.15s;letter-spacing:.2px;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{
+  background:linear-gradient(135deg,var(--accent),#5b3df0);
+  border:none;color:#fff;box-shadow:0 8px 24px rgba(124,92,255,.38);
+}
+.btn.primary:disabled{opacity:.35;box-shadow:none;cursor:not-allowed;transform:none}
+.btn.ghost{background:transparent;color:var(--muted);border-color:transparent}
+.btn.small{padding:11px;font-size:14px;width:auto;display:inline-block}
+.inp{
+  width:100%;padding:15px;border-radius:14px;border:1px solid var(--border);
+  background:var(--input);color:var(--text);font-size:16px;outline:none;
+  transition:border-color .15s;
+}
+.inp:focus{border-color:var(--accent)}
+.inp::placeholder{color:var(--muted)}
+.inp:disabled{opacity:.55}
+.lbl{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--muted);margin:2px 0 8px}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:16px;box-shadow:var(--shadow);
+}
+.err{color:var(--danger);font-size:13.5px;margin:10px 0 0;min-height:18px;font-weight:600;text-align:center}
+.hint{color:var(--muted);font-size:12.5px;text-align:center;margin:0}
+
+#screen-login.active{align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.login-wrap{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}
+.logo{
+  font-size:34px;font-weight:900;text-align:center;margin:0;letter-spacing:-1px;
+  background:linear-gradient(135deg,#ff5c7c,#a78bfa 60%,#5b3df0);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.logo span{opacity:.8;margin:0 2px}
+.sub{text-align:center;color:var(--muted);font-size:13.5px;margin:-6px 0 6px;font-weight:600}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:16px 0;font-weight:700}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
+
+#screen-lobby.active{align-items:center;overflow-y:auto}
+.lobby-wrap{
+  display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;
+  padding:16px;flex:1 1 auto;min-height:0;
+}
+.roomcode-card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:16px;text-align:center;box-shadow:var(--shadow);
+}
+.roomcode{
+  font-size:42px;font-weight:900;letter-spacing:12px;color:var(--accent2);
+  margin:2px 0 12px;text-indent:12px;
+}
+.lobby-players{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:46dvh}
+.prow{
+  display:flex;align-items:center;gap:10px;
+  background:var(--card2);border:1px solid var(--border);border-radius:14px;
+  padding:10px 12px;
+}
+.prow.dead{opacity:.5}
+.prow.me{border-color:var(--accent)}
+.avatar{
+  width:38px;height:38px;border-radius:50%;flex:0 0 38px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:15px;color:#fff;
+  background:linear-gradient(135deg,#5b6cff,#8b5cf6);
+}
+.avatar.vamp{background:linear-gradient(135deg,#ff4d6d,#8b1a3a)}
+.pinfo{flex:1 1 auto;min-width:0}
+.pname{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmeta{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.you{color:var(--accent2);font-weight:700;font-size:12px}
+.crown{font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:0 0 9px}
+.dot.off{background:#5a6480}
+
+#screen-game.active{height:100dvh}
+.gbar{
+  display:flex;align-items:center;gap:10px;padding:10px 12px 4px;flex:0 0 auto;
+}
+.iconbtn{
+  width:36px;height:36px;border-radius:12px;border:1px solid var(--border);
+  background:var(--card2);color:var(--muted);font-size:16px;font-weight:800;
+  cursor:pointer;flex:0 0 36px;
+}
+.phase-pill{
+  font-size:13px;font-weight:800;padding:8px 14px;border-radius:20px;
+  background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.4);
+  color:var(--accent2);white-space:nowrap;
+}
+.phase-pill.day{background:rgba(255,192,70,.16);border-color:rgba(255,192,70,.45);color:#c98a00}
+body.day .phase-pill.day{color:#a06800}
+.timer{
+  font-size:22px;font-weight:900;min-width:46px;text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.timer.low{color:var(--danger);animation:pulse .8s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.gsub{
+  font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.6px;
+  padding:0 14px 8px;flex:0 0 auto;
+}
+.rolebar{
+  margin:0 12px 8px;padding:11px 14px;border-radius:14px;font-size:14px;
+  background:var(--card);border:1px solid var(--border);flex:0 0 auto;font-weight:600;
+}
+.rolebar b.r-vamp{color:var(--danger)}
+.rolebar b.r-koylu{color:var(--ok)}
+.dead-tag{
+  float:right;background:rgba(255,77,109,.18);color:var(--danger);
+  padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800;
+}
+.announce{
+  margin:0 12px 8px;border-radius:14px;padding:10px 14px;flex:0 0 auto;
+  background:var(--card);border:1px solid var(--border);font-size:13.5px;
+}
+.a-hint{color:var(--muted);font-weight:700}
+.a-event{margin-top:4px;font-weight:700}
+.a-event:empty{display:none}
+.players{
+  display:flex;flex-direction:column;gap:6px;padding:0 12px 8px;
+  overflow-y:auto;max-height:32dvh;flex:0 1 auto;
+}
+.vcount{
+  min-width:26px;height:26px;border-radius:9px;background:rgba(255,77,109,.2);
+  color:var(--danger);font-weight:900;font-size:13px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.votebtn{
+  padding:8px 14px;border-radius:11px;border:1px solid var(--border);
+  background:var(--card2);color:var(--text);font-weight:800;font-size:13px;
+  cursor:pointer;flex:0 0 auto;
+}
+.votebtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.badge{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:7px;letter-spacing:.3px}
+.b-vamp{background:rgba(255,77,109,.18);color:var(--danger)}
+.b-koylu{background:rgba(46,230,168,.16);color:var(--ok)}
+
+.chat{
+  flex:1 1 auto;min-height:80px;overflow-y:auto;padding:8px 12px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.msg{
+  max-width:86%;padding:9px 13px;border-radius:14px;background:var(--card);
+  font-size:14.5px;line-height:1.35;word-break:break-word;border:1px solid var(--border);
+  align-self:flex-start;
+}
+.msg .who{font-size:11px;color:var(--muted);font-weight:800;display:block;margin-bottom:2px}
+.msg.mine{align-self:flex-end;background:var(--accent);border-color:var(--accent);color:#fff}
+.msg.mine .who{color:rgba(255,255,255,.78)}
+.msg.vamp{background:rgba(255,77,109,.14);border-color:rgba(255,77,109,.4)}
+.msg.sys{align-self:center;background:transparent;border:none;color:var(--muted);font-size:13px;font-style:italic}
+.chatbar{
+  display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--border);background:var(--card);flex:0 0 auto;
+}
+.chatbar .inp{padding:13px 15px;border-radius:13px}
+.sendbtn{
+  width:52px;flex:0 0 52px;border-radius:13px;border:none;
+  background:linear-gradient(135deg,var(--accent),#5b3df0);color:#fff;
+  font-size:18px;font-weight:900;cursor:pointer;
+}
+.sendbtn:disabled{opacity:.35}
+
+.overlay{
+  position:fixed;inset:0;background:rgba(4,6,14,.86);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;
+}
+.overlay-card{
+  width:100%;max-width:420px;background:var(--card);border:1px solid var(--border);
+  border-radius:22px;padding:24px 20px;text-align:center;box-shadow:var(--shadow);
+  max-height:88dvh;overflow-y:auto;
+}
+.win-icon{font-size:52px;line-height:1}
+#winnerTitle{margin:10px 0 4px;font-size:24px;font-weight:900}
+#winnerSub{color:var(--muted);font-size:13px;margin:0 0 16px;font-weight:600}
+.win-roles{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;text-align:left}
+.wrow{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 12px;border-radius:11px;background:var(--card2);
+  border:1px solid var(--border);font-size:14px;font-weight:700;
+}
+.wrow.dead{opacity:.5}
+#restartBtn{margin-bottom:8px}
+
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:rgba(20,26,43,.96);color:#fff;padding:12px 20px;border-radius:14px;
+  font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:99;
+  border:1px solid #2b3550;max-width:88vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body class="night">
+
+<div id="toast"></div>
+
+<!-- ================= LOGIN ================= -->
+<section id="screen-login" class="screen active">
+  <div class="login-wrap">
+    <h1 class="logo">Vampir<span>&</span>Köylü</h1>
+    <p class="sub">Online çok oyunculu gece oyunu</p>
+    <div class="card">
+      <label class="lbl">TAKMA AD</label>
+      <input id="nameInput" class="inp" maxlength="14" placeholder="Adını yaz..." autocomplete="off">
+      <div style="height:14px"></div>
+      <button id="createBtn" class="btn primary">Oda Oluştur</button>
+      <div class="divider"><span>veya</span></div>
+      <label class="lbl">ODA KODU</label>
+      <input id="codeInput" class="inp" inputmode="numeric" maxlength="4" placeholder="4 haneli kod" autocomplete="off">
+      <div style="height:14px"></div>
+      <button id="joinBtn" class="btn">Odaya Katıl</button>
+      <p id="loginErr" class="err"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOBBY ================= -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby-wrap">
+    <div class="roomcode-card">
+      <div class="lbl">ODA KODU</div>
+      <div class="roomcode" id="roomCodeText">----</div>
+      <button id="copyBtn" class="btn small">📋 Kodu Kopyala</button>
+    </div>
+    <div class="card grow" style="display:flex;flex-direction:column;min-height:0">
+      <div class="lbl">OYUNCULAR (<span id="playerCount">0</span>)</div>
+      <div id="lobbyPlayers" class="lobby-players"></div>
+    </div>
+    <button id="startBtn" class="btn primary" disabled>Oyunu Başlat</button>
+    <p id="startHint" class="hint">En az 3 oyuncu gerekli</p>
+    <button id="leaveLobbyBtn" class="btn ghost">Odadan Ayrıl</button>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section id="screen-game" class="screen">
+  <div class="gbar">
+    <button id="leaveGameBtn" class="iconbtn" title="Ayrıl">✕</button>
+    <div class="phase-pill" id="phasePill">🌙 Gece</div>
+    <div class="grow"></div>
+    <div class="timer" id="timer">--</div>
+  </div>
+  <div class="gsub" id="gsub">Tur 1</div>
+  <div class="rolebar" id="roleBar">Rolün: <b>—</b></div>
+  <div class="announce" id="announce">
+    <div class="a-hint"></div>
+    <div class="a-event"></div>
+  </div>
+  <div class="players" id="players"></div>
+  <div class="chat" id="chat"></div>
+  <div class="chatbar">
+    <input id="chatInput" class="inp" placeholder="Mesaj yaz..." maxlength="200" autocomplete="off" disabled>
+    <button id="chatSend" class="sendbtn" disabled>➤</button>
+  </div>
+</section>
+
+<!-- ================= WINNER OVERLAY ================= -->
+<div id="winnerOverlay" class="overlay hidden">
+  <div class="overlay-card">
+    <div id="winnerIcon" class="win-icon">🏆</div>
+    <h2 id="winnerTitle">Köylüler Kazandı</h2>
+    <p id="winnerSub"></p>
+    <div id="winnerRoles" class="win-roles"></div>
+    <button id="restartBtn" class="btn primary">Tekrar Oyna</button>
+    <button id="leaveGameBtn2" class="btn ghost">Odadan Ayrıl</button>
+  </div>
+</div>
+
+<!-- ================= FIREBASE ================= -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* =========================================================
+   AYARLAR
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyAUZNT2n-afCbTHTu2zwY3K3b1to2qC7M8",
+  authDomain: "vampir-koylu-967ed.firebaseapp.com",
+  databaseURL: "https://vampir-koylu-967ed-default-rtdb.firebaseio.com",
+  projectId: "vampir-koylu-967ed",
+  storageBucket: "vampir-koylu-967ed.firebasestorage.app",
+  messagingSenderId: "633995413142",
+  appId: "1:633995413142:web:32c6788df2ea5c8884a4b7"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+const NIGHT_MS = 30000;
+const DAY_MS   = 60000;
+
+/* =========================================================
+   YARDIMCILAR
+   ========================================================= */
+const $ = id => document.getElementById(id);
+
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+
+let toastTimer=null;
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function setTheme(mode){
+  document.body.classList.toggle('day', mode==='day');
+  document.body.classList.toggle('night', mode!=='day');
+}
+
+let serverOffset = 0;
+db.ref('.info/serverTimeOffset').on('value', s => { serverOffset = s.val() || 0; });
+const now = () => Date.now() + serverOffset;
+
+/* Genel hata yakalayıcı */
+window.addEventListener('error', e => console.error('Hata:', e.error));
+window.addEventListener('unhandledrejection', e => console.error('Promise hatası:', e.reason));
+
+/* =========================================================
+   OTURUM / KİMLİK
+   ========================================================= */
+let myUid = sessionStorage.getItem('vk_uid');
+if(!myUid){
+  myUid = 'u' + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-3);
+  sessionStorage.setItem('vk_uid', myUid);
+}
+let myName = sessionStorage.getItem('vk_name') || '';
+
+/* =========================================================
+   DURUM (state)
+   ========================================================= */
+let roomCode = null;
+let roomRef  = null;
+let msgRef   = null;
+let latestRoom = null;
+let isHost = false;
+let currentMessages = {};
+let playersSig = '';
+let chatSig = '';
+let currentScreen = 'login';
+let winnerShown = false;
+
+/* Faz geçişi koruma bayrakları */
+let phaseProcessing = false;
+let phaseLastAttempt = 0;
+
+/* Render koruma */
+let renderingGame = false;
+
+/* Presence */
+let presenceSet = false;
+
+/* =========================================================
+   EKRAN YÖNETİMİ
+   ========================================================= */
+function showScreen(name){
+  if(currentScreen === name) return;
+  currentScreen = name;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = $('screen-' + name);
+  if(el) el.classList.add('active');
+}
+
+/* =========================================================
+   ODA KURMA / KATILMA
+   ========================================================= */
+async function createRoom(name){
+  let code = null;
+  for(let i=0;i<20;i++){
+    const c = String(Math.floor(1000 + Math.random()*9000));
+    const s = await db.ref('rooms/' + c).once('value');
+    if(!s.exists()){ code = c; break; }
+  }
+  if(!code) throw new Error('Oda kodu üretilemedi, tekrar dene.');
+
+  await db.ref('rooms/' + code).set({
+    code: code,
+    host: myUid,
+    state: 'lobby',
+    createdAt: firebase.database.ServerValue.TIMESTAMP
+  });
+  await joinRoom(code, name);
+}
+
+async function joinRoom(code, name){
+  const ref = db.ref('rooms/' + code);
+  const snap = await ref.once('value');
+  if(!snap.exists()) throw new Error('Oda bulunamadı. Kodu kontrol et.');
+  const room = snap.val();
+  const prev = (room.players || {})[myUid];
+
+  if(!prev){
+    if(room.state === 'playing') throw new Error('Bu odada oyun başlamış. Yeni oyuncu alınmıyor.');
+    if(room.state === 'ended')   throw new Error('Bu odada oyun bitmiş.');
+  }
+
+  const meRef = ref.child('players/' + myUid);
+  const upd = {
+    name: name,
+    connected: true,
+    joinedAt: (prev && prev.joinedAt) ? prev.joinedAt : firebase.database.ServerValue.TIMESTAMP
+  };
+  if(!prev){ upd.alive = true; upd.role = null; }
+  await meRef.update(upd);
+
+  sessionStorage.setItem('vk_room', code);
+  sessionStorage.setItem('vk_name', name);
+  myName = name;
+
+  attachRoom(code);
+}
+
+function attachRoom(code){
+  if(roomRef){ roomRef.off(); roomRef = null; }
+  if(msgRef){ msgRef.off(); msgRef = null; }
+
+  roomCode = code;
+  roomRef = db.ref('rooms/' + code);
+
+  /* Presence — sadece katılım sırasında, bir kez */
+  presenceSet = false;
+  try{
+    const pref = roomRef.child('players/' + myUid + '/connected');
+    pref.onDisconnect().set(false);
+    pref.set(true);
+    presenceSet = true;
+  }catch(e){ console.warn('Presence ayarlanamadı', e); }
+
+  roomRef.on('value', onRoomUpdate);
+
+  msgRef = roomRef.child('messages').limitToLast(150);
+  msgRef.on('value', onMessages);
+
+  showScreen('lobby');
+}
+
+function detachRoom(){
+  if(roomRef){ roomRef.off(); roomRef = null; }
+  if(msgRef){ msgRef.off(); msgRef = null; }
+  roomCode = null;
+  latestRoom = null;
+  isHost = false;
+  currentMessages = {};
+  playersSig = '';
+  chatSig = '';
+  winnerShown = false;
+  presenceSet = false;
+  sessionStorage.removeItem('vk_room');
+}
+
+async function leaveRoom(){
+  const ref = roomRef;
+  const room = latestRoom;
+  if(ref){
+    try{ ref.child('players/' + myUid + '/connected').onDisconnect().cancel(); }catch(e){}
+    try{
+      if(room && room.host === myUid){
+        const others = Object.entries(room.players || {})
+          .filter(([id]) => id !== myUid)
+          .sort((a, b) => (a[1].joinedAt||0) - (b[1].joinedAt||0));
+        if(others.length){
+          await ref.child('host').set(others[0][0]);
+          await ref.child('players/' + myUid).remove();
+        }else{
+          await ref.remove();
+        }
+      }else{
+        await ref.child('players/' + myUid).remove();
+      }
+    }catch(e){ console.warn('Ayrılma hatası', e); }
+  }
+  detachRoom();
+  setTheme('night');
+  $('winnerOverlay').classList.add('hidden');
+  $('loginErr').textContent = '';
+  showScreen('login');
+}
+
+/* Reconnect presence — sadece bağlantı yeniden kurulduğunda */
+db.ref('.info/connected').on('value', (snap) => {
+  if(snap.val() === false){ presenceSet = false; return; }
+  if(snap.val() !== true) return;
+  if(!roomRef || presenceSet) return;
+  try{
+    const pref = roomRef.child('players/' + myUid + '/connected');
+    pref.onDisconnect().set(false);
+    pref.set(true);
+    presenceSet = true;
+  }catch(e){}
+});
+
+/* =========================================================
+   ODA GÜNCELLEMELERİ
+   ========================================================= */
+function onRoomUpdate(snap){
+  const room = snap.val();
+  if(!room){
+    const wasIn = !!roomCode;
+    detachRoom();
+    setTheme('night');
+    $('winnerOverlay').classList.add('hidden');
+    showScreen('login');
+    if(wasIn) toast('Oda kapatıldı');
+    return;
+  }
+
+  latestRoom = room;
+  isHost = (room.host === myUid);
+
+  if(room.state === 'lobby'){
+    setTheme('night');
+    showScreen('lobby');
+    winnerShown = false;
+    $('winnerOverlay').classList.add('hidden');
+    renderLobby(room);
+  }else{
+    setTheme(room.phase === 'day' ? 'day' : 'night');
+    showScreen('game');
+    renderGame(room);
+  }
+  updateTimerDisplay();
+}
+
+/* =========================================================
+   LOBİ
+   ========================================================= */
+function renderLobby(room){
+  $('roomCodeText').textContent = room.code || roomCode || '----';
+
+  const players = Object.entries(room.players || {})
+    .map(([id,p]) => Object.assign({id}, p))
+    .sort((a,b) => (a.joinedAt||0) - (b.joinedAt||0));
+
+  $('playerCount').textContent = players.length;
+
+  $('lobbyPlayers').innerHTML = players.map(p => `
+    <div class="prow ${p.id===myUid?'me':''}">
+      <div class="avatar">${esc((p.name||'?').charAt(0).toUpperCase())}</div>
+      <div class="pinfo">
+        <div class="pname">${esc(p.name)}${p.id===room.host?' <span class="crown">👑</span>':''}${p.id===myUid?' <span class="you">(sen)</span>':''}</div>
+      </div>
+      <span class="dot ${p.connected===false?'off':''}"></span>
+    </div>
+  `).join('') || '<p class="hint">Henüz kimse yok</p>';
+
+  const hostNow = room.host === myUid;
+  const btn = $('startBtn');
+  btn.style.display = hostNow ? 'block' : 'none';
+  btn.disabled = !hostNow || players.length < 3;
+  $('startHint').textContent = hostNow
+    ? (players.length < 3 ? `En az 3 oyuncu gerekli (${players.length}/3)` : 'Hazırsın, oyunu başlatabilirsin!')
+    : 'Oda sahibinin oyunu başlatması bekleniyor...';
+}
+
+/* =========================================================
+   OYUN EKRANI
+   ========================================================= */
+function renderGame(room){
+  if(renderingGame) return;
+  renderingGame = true;
+  try{
+    const me = (room.players || {})[myUid] || {};
+    const isNight = room.phase === 'night';
+    const ended = room.state === 'ended';
+
+    const pill = $('phasePill');
+    if(ended){ pill.textContent = '🏁 Oyun Bitti'; pill.className = 'phase-pill'; }
+    else if(isNight){ pill.textContent = '🌙 Gece'; pill.className = 'phase-pill'; }
+    else { pill.textContent = '☀️ Gündüz'; pill.className = 'phase-pill day'; }
+
+    $('gsub').textContent = ended ? ('Oda ' + roomCode) : ('Tur ' + (room.round||1) + ' · Oda ' + roomCode);
+
+    let roleTxt = '—', roleCls = '';
+    if(me.role === 'vampir'){ roleTxt = 'VAMPİR 🧛'; roleCls = 'r-vamp'; }
+    else if(me.role === 'koylu'){ roleTxt = 'KÖYLÜ 🧑‍🌾'; roleCls = 'r-koylu'; }
+    $('roleBar').innerHTML =
+      'Rolün: <b class="'+roleCls+'">'+roleTxt+'</b>' +
+      (me.alive === false ? '<span class="dead-tag">ELENDİN</span>' : '');
+
+    const hintEl = $('announce').querySelector('.a-hint');
+    const evEl   = $('announce').querySelector('.a-event');
+
+    let hint = '';
+    if(ended) hint = 'Oyun sona erdi.';
+    else if(me.alive === false) hint = '👻 İzleyici modundasın — konuşamaz ve oy veremezsin.';
+    else if(isNight) hint = (me.role === 'vampir') ? '🧛 Av zamanı! Diğer vampirlerle konuş ve kurban seç.' : '😴 Uyuyorsun... Vampirler avlanıyor.';
+    else hint = '🗣️ Tartışma zamanı! Şüphelendiğin kişiyi as.';
+    hintEl.textContent = hint;
+
+    let ev = '';
+    if(!ended){
+      if(isNight){
+        if(room.lastDay && room.lastDay.name){
+          ev = '⚖️ ' + room.lastDay.name + ' asıldı — Rolü: ' + (room.lastDay.role === 'vampir' ? 'Vampir 🧛' : 'Köylü 🧑‍🌾');
+        }
+      }else{
+        ev = room.lastNight ? ('🩸 Gece ' + room.lastNight + ' öldürüldü!') : '🌤️ Gece kimse ölmedi.';
+      }
+    }
+    evEl.textContent = ev;
+
+    renderPlayers(room);
+    renderChat(room);
+    updateChatState(room);
+
+    if(ended) showWinner(room);
+    else { winnerShown = false; $('winnerOverlay').classList.add('hidden'); }
+  }finally{
+    renderingGame = false;
+  }
+}
+
+function renderPlayers(room){
+  const sig = JSON.stringify([
+    room.players, room.nightVotes, room.dayVotes,
+    room.phase, room.state, room.winner
+  ]);
+  if(sig === playersSig) return;
+  playersSig = sig;
+
+  const me = (room.players || {})[myUid] || {};
+  const isNight = room.phase === 'night';
+  const amVamp = me.role === 'vampir';
+  const ended = room.state === 'ended';
+
+  const votes = (isNight ? room.nightVotes : room.dayVotes) || {};
+  const counts = {};
+  Object.values(votes).forEach(t => { counts[t] = (counts[t]||0) + 1; });
+  const myVote = votes[myUid] || null;
+  const showCounts = !isNight || amVamp || ended;
+
+  const list = Object.entries(room.players || {})
+    .map(([id,p]) => Object.assign({id}, p))
+    .sort((a,b) => (a.joinedAt||0) - (b.joinedAt||0));
+
+  const canVote = !ended && me.alive !== false && (isNight ? amVamp : true);
+
+  $('players').innerHTML = list.map(p => {
+    const dead = p.alive === false;
+
+    let showRole = false;
+    if(p.id === myUid) showRole = true;
+    else if(dead) showRole = true;
+    else if(ended) showRole = true;
+    else if(amVamp && p.role === 'vampir' && me.alive !== false) showRole = true;
+
+    const roleBadge = (showRole && p.role)
+      ? '<span class="badge ' + (p.role === 'vampir' ? 'b-vamp' : 'b-koylu') + '">' +
+        (p.role === 'vampir' ? 'Vampir' : 'Köylü') + '</span>'
+      : '';
+
+    const cnt = counts[p.id] || 0;
+    const cntHtml = (showCounts && cnt) ? '<div class="vcount">' + cnt + '</div>' : '';
+
+    let voteBtn = '';
+    if(canVote && !dead && p.id !== myUid){
+      const validTarget = isNight ? (p.role !== 'vampir') : true;
+      if(validTarget){
+        voteBtn = '<button class="votebtn ' + (myVote === p.id ? 'active' : '') +
+                  '" data-vote="' + p.id + '">' + (myVote === p.id ? 'Oyun ✓' : 'Oy Ver') + '</button>';
+      }
+    }
+
+    return '<div class="prow ' + (dead?'dead ':'') + (p.id===myUid?'me':'') + '">' +
+      '<div class="avatar ' + (showRole && p.role==='vampir' ? 'vamp' : '') + '">' +
+        esc((p.name||'?').charAt(0).toUpperCase()) + '</div>' +
+      '<div class="pinfo">' +
+        '<div class="pname">' + esc(p.name) + (p.id===myUid?' <span class="you">(sen)</span>':'') + '</div>' +
+        '<div class="pmeta">' + (dead ? '☠️ Elendi ' : '') + roleBadge + '</div>' +
+      '</div>' +
+      cntHtml + voteBtn +
+    '</div>';
+  }).join('');
+
+  $('players').querySelectorAll('[data-vote]').forEach(b => {
+    b.onclick = () => castVote(b.dataset.vote);
+  });
+}
+
+/* =========================================================
+   OY VERME — SADECE KULLANICI TIKLAMASI
+   ========================================================= */
+async function castVote(targetUid){
+  const room = latestRoom;
+  if(!room || room.state !== 'playing') return;
+  const me = (room.players || {})[myUid];
+  if(!me || me.alive === false) return;
+
+  const target = (room.players || {})[targetUid];
+  if(!target || target.alive === false) return;
+
+  if(room.phase === 'night'){
+    if(me.role !== 'vampir') return;
+    if(target.role === 'vampir') return;
+    try{ await roomRef.child('nightVotes/' + myUid).set(targetUid); }catch(e){}
+  }else{
+    if(targetUid === myUid) return;
+    try{ await roomRef.child('dayVotes/' + myUid).set(targetUid); }catch(e){}
+  }
+}
+
+/* =========================================================
+   CHAT
+   ========================================================= */
+function onMessages(snap){
+  currentMessages = snap.val() || {};
+  if(latestRoom) renderChat(latestRoom);
+}
+
+function renderChat(room){
+  const chat = $('chat');
+  if(!chat) return;
+  const me = (room.players || {})[myUid] || {};
+  const amVamp = me.role === 'vampir';
+
+  const arr = Object.entries(currentMessages)
+    .map(([id,m]) => Object.assign({id}, m))
+    .filter(m => m.ch === 'public' || amVamp)
+    .sort((a,b) => (a.ts||0) - (b.ts||0));
+
+  const sig = JSON.stringify(arr.map(m => [m.id, m.uid, m.text, m.ch]));
+  if(sig === chatSig) return;
+  chatSig = sig;
+
+  const nearBottom = (chat.scrollHeight - chat.scrollTop - chat.clientHeight) < 90;
+
+  if(!arr.length){
+    chat.innerHTML = '<div class="msg sys">Henüz mesaj yok...</div>';
+    return;
+  }
+
+  chat.innerHTML = arr.map(m => {
+    const mine = m.uid === myUid;
+    const cls = ['msg'];
+    if(mine) cls.push('mine');
+    if(m.ch === 'vampire') cls.push('vamp');
+    const who = mine ? '' :
+      '<span class="who">' + esc(m.name) + (m.ch === 'vampire' ? ' 🧛' : '') + '</span>';
+    return '<div class="' + cls.join(' ') + '">' + who + esc(m.text) + '</div>';
+  }).join('');
+
+  if(nearBottom) chat.scrollTop = chat.scrollHeight;
+}
+
+function updateChatState(room){
+  const me = (room.players || {})[myUid] || {};
+  const input = $('chatInput');
+  const send  = $('chatSend');
+  let enabled = false;
+  let ph = '...';
+
+  if(room.state === 'playing' && me.alive !== false){
+    if(room.phase === 'night'){
+      if(me.role === 'vampir'){ enabled = true; ph = 'Vampirlere yaz...'; }
+      else { ph = 'Gece uyuyorsun 😴'; }
+    }else{
+      enabled = true; ph = 'Herkesle konuş...';
+    }
+  }else if(room.state === 'ended'){
+    ph = 'Oyun bitti';
+  }else if(me.alive === false){
+    ph = 'Elendin — izleyici modu 👻';
+  }
+
+  input.disabled = !enabled;
+  send.disabled  = !enabled;
+  input.placeholder = ph;
+}
+
+async function sendMessage(){
+  const input = $('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+
+  const room = latestRoom;
+  if(!room || room.state !== 'playing') return;
+  const me = (room.players || {})[myUid];
+  if(!me || me.alive === false) return;
+
+  let ch = 'public';
+  if(room.phase === 'night'){
+    if(me.role !== 'vampir') return;
+    ch = 'vampire';
+  }
+
+  input.value = '';
+  try{
+    await roomRef.child('messages').push({
+      uid: myUid,
+      name: me.name || myName,
+      text: text.slice(0,200),
+      ts: firebase.database.ServerValue.TIMESTAMP,
+      ch: ch
+    });
+  }catch(e){ toast('Mesaj gönderilemedi'); }
+}
+
+/* =========================================================
+   OYUNU BAŞLAT — SADECE HOST BUTONU
+   ========================================================= */
+async function startGame(){
+  const room = latestRoom;
+  if(!room || room.host !== myUid || room.state !== 'lobby') return;
+
+  const ids = Object.keys(room.players || {});
+  if(ids.length < 3) return;
+
+  const vampCount = ids.length >= 6 ? 2 : 1;
+  const order = shuffle(ids.slice());
+
+  const updates = {
+    state: 'playing',
+    phase: 'night',
+    round: 1,
+    winner: null,
+    lastNight: null,
+    lastDay: null,
+    nightVotes: null,
+    dayVotes: null,
+    messages: null,
+    phaseEnd: now() + NIGHT_MS
+  };
+  order.forEach((id, i) => {
+    updates['players/' + id + '/role'] = (i < vampCount) ? 'vampir' : 'koylu';
+    updates['players/' + id + '/alive'] = true;
+  });
+
+  $('startBtn').disabled = true;
+  try{ await roomRef.update(updates); }
+  catch(e){ toast('Oyun başlatılamadı'); $('startBtn').disabled = false; }
+}
+
+/* =========================================================
+   FAZ GEÇİŞLERİ
+   ========================================================= */
+function computeWinner(players){
+  const list = Object.values(players || {}).filter(p => p && p.role);
+  const vamps = list.filter(p => p.role === 'vampir' && p.alive !== false).length;
+  const vills = list.filter(p => p.role === 'koylu'  && p.alive !== false).length;
+  if(vamps === 0) return 'villagers';
+  if(vamps >= vills) return 'vampires';
+  return null;
+}
+
+function pickTop(counts){
+  const entries = Object.entries(counts);
+  if(!entries.length) return null;
+  const max = Math.max.apply(null, entries.map(e => e[1]));
+  const top = entries.filter(e => e[1] === max).map(e => e[0]);
+  return top[Math.floor(Math.random() * top.length)];
+}
+
+function cloneWithDeath(players, deadId){
+  const p = {};
+  Object.keys(players || {}).forEach(id => { p[id] = Object.assign({}, players[id]); });
+  if(deadId && p[deadId]) p[deadId].alive = false;
+  return p;
+}
+
+/* Lider seçimi — deterministik (joinedAt, sonra uid) */
+function isLeader(room){
+  const entries = Object.entries(room.players || {})
+    .filter(([id, p]) => p && p.connected !== false);
+  if(!entries.length) return false;
+  entries.sort((a, b) => {
+    const ta = a[1].joinedAt || 0;
+    const tb = b[1].joinedAt || 0;
+    if(ta !== tb) return ta - tb;
+    return a[0] < b[0] ? -1 : 1;
+  });
+  return entries[0][0] === myUid;
+}
+
+async function endNight(room){
+  const players = room.players || {};
+  const votes = room.nightVotes || {};
+
+  const counts = {};
+  Object.entries(votes).forEach(([voter, target]) => {
+    const v = players[voter], t = players[target];
+    if(!v || !t) return;
+    if(v.role !== 'vampir' || v.alive === false) return;
+    if(t.alive === false || t.role === 'vampir') return;
+    counts[target] = (counts[target] || 0) + 1;
+  });
+
+  const killed = pickTop(counts);
+  const p2 = cloneWithDeath(players, killed);
+  const winner = computeWinner(p2);
+
+  const updates = {
+    nightVotes: null,
+    dayVotes: null,
+    lastDay: null,
+    lastNight: killed ? (players[killed].name || 'Bir oyuncu') : null
+  };
+  if(killed) updates['players/' + killed + '/alive'] = false;
+
+  if(winner){
+    updates.state = 'ended';
+    updates.winner = winner;
+    updates.phase = 'day';
+    updates.phaseEnd = null;
+  }else{
+    updates.phase = 'day';
+    updates.phaseEnd = now() + DAY_MS;
+  }
+
+  await roomRef.update(updates);
+}
+
+async function endDay(room){
+  const players = room.players || {};
+  const votes = room.dayVotes || {};
+
+  const counts = {};
+  Object.entries(votes).forEach(([voter, target]) => {
+    const v = players[voter], t = players[target];
+    if(!v || !t) return;
+    if(v.alive === false || t.alive === false) return;
+    counts[target] = (counts[target] || 0) + 1;
+  });
+
+  const lynched = pickTop(counts);
+  const p2 = cloneWithDeath(players, lynched);
+  const winner = computeWinner(p2);
+
+  const updates = {
+    nightVotes: null,
+    dayVotes: null,
+    lastNight: null,
+    lastDay: lynched
+      ? { name: players[lynched].name || 'Bir oyuncu', role: players[lynched].role || 'koylu' }
+      : null
+  };
+  if(lynched) updates['players/' + lynched + '/alive'] = false;
+
+  if(winner){
+    updates.state = 'ended';
+    updates.winner = winner;
+    updates.phase = 'night';
+    updates.phaseEnd = null;
+  }else{
+    updates.phase = 'night';
+    updates.round = (room.round || 1) + 1;
+    updates.phaseEnd = now() + NIGHT_MS;
+  }
+
+  await roomRef.update(updates);
+}
+
+/* Faz sonu kontrolü — sadece lider, sadece gerektiğinde yazar */
+async function checkPhaseEnd(){
+  if(phaseProcessing) return;
+
+  const room = latestRoom;
+  if(!room || room.state !== 'playing') return;
+  if(!room.phaseEnd || typeof room.phaseEnd !== 'number') return;
+  if(now() < room.phaseEnd) return;
+  if(!isLeader(room)) return;
+  if(now() - phaseLastAttempt < 1500) return;
+
+  phaseLastAttempt = now();
+  phaseProcessing = true;
+
+  try{
+    const target = room.phaseEnd;
+
+    // Kilit: phaseEnd'i 15 sn ileri alan tek kişi olur → çift geçiş engellenir
+    const res = await roomRef.child('phaseEnd').transaction(cur => {
+      if(cur === target) return now() + 15000;
+      return undefined;
+    });
+
+    if(!res.committed) return;
+
+    // Güncel durumu tekrar oku — yarış durumlarına karşı
+    const fresh = (await roomRef.once('value')).val();
+    if(!fresh || fresh.state !== 'playing') return;
+
+    if(fresh.phase === 'night') await endNight(fresh);
+    else await endDay(fresh);
+  }catch(e){
+    console.error('Faz geçiş hatası:', e);
+  }finally{
+    phaseProcessing = false;
+  }
+}
+
+/* =========================================================
+   KAZANAN EKRANI
+   ========================================================= */
+function showWinner(room){
+  const ov = $('winnerOverlay');
+  ov.classList.remove('hidden');
+
+  const v = room.winner;
+  $('winnerIcon').textContent = v === 'villagers' ? '🌞' : '🩸';
+  $('winnerTitle').textContent = v === 'villagers' ? 'Köylüler Kazandı! 🎉' : 'Vampirler Kazandı! 🧛';
+
+  const list = Object.entries(room.players || {})
+    .map(([id,p]) => Object.assign({id}, p))
+    .sort((a,b) => (a.joinedAt||0) - (b.joinedAt||0));
+
+  $('winnerRoles').innerHTML = list.map(p => {
+    const isV = p.role === 'vampir';
+    return '<div class="wrow ' + (p.alive === false ? 'dead' : '') + '">' +
+      '<span>' + esc(p.name) + (p.alive === false ? ' ☠️' : '') + '</span>' +
+      '<span class="badge ' + (isV ? 'b-vamp' : 'b-koylu') + '">' + (isV ? 'Vampir' : 'Köylü') + '</span>' +
+    '</div>';
+  }).join('');
+
+  const hostNow = room.host === myUid;
+  $('restartBtn').style.display = hostNow ? 'block' : 'none';
+  $('winnerSub').textContent = hostNow
+    ? 'Tekrar oynamak için oyunu sıfırla.'
+    : 'Oda sahibi oyunu sıfırlayabilir.';
+}
+
+async function restartGame(){
+  const room = latestRoom;
+  if(!room || room.host !== myUid) return;
+
+  const updates = {
+    state: 'lobby',
+    phase: null,
+    round: null,
+    winner: null,
+    lastNight: null,
+    lastDay: null,
+    nightVotes: null,
+    dayVotes: null,
+    phaseEnd: null,
+    messages: null
+  };
+  Object.keys(room.players || {}).forEach(id => {
+    updates['players/' + id + '/role'] = null;
+    updates['players/' + id + '/alive'] = true;
+  });
+
+  const btn = $('restartBtn');
+  btn.disabled = true;
+  try{ await roomRef.update(updates); }
+  catch(e){ toast('Sıfırlanamadı'); }
+  finally{ btn.disabled = false; }
+}
+
+/* =========================================================
+   ZAMANLAYICILAR
+   ========================================================= */
+let lastTimerText = '';
+function updateTimerDisplay(){
+  const room = latestRoom;
+  const t = $('timer');
+  if(!t) return;
+
+  let text = '--';
+  let low = false;
+
+  if(room && room.state === 'playing' && room.phaseEnd){
+    const left = Math.max(0, Math.ceil((room.phaseEnd - now()) / 1000));
+    text = String(left);
+    low = left <= 5;
+  }else if(room && room.state === 'ended'){
+    text = '—';
+  }
+
+  if(text !== lastTimerText){
+    t.textContent = text;
+    lastTimerText = text;
+  }
+  t.classList.toggle('low', low);
+}
+
+/* Ana döngü: her 500 ms'de bir faz sonunu kontrol et + timer güncelle */
+setInterval(() => {
+  checkPhaseEnd();
+  updateTimerDisplay();
+}, 500);
+
+/* =========================================================
+   OLAY DİNLEYİCİLERİ
+   ========================================================= */
+$('createBtn').addEventListener('click', async () => {
+  const name = $('nameInput').value.trim();
+  $('loginErr').textContent = '';
+  if(name.length < 2){ $('loginErr').textContent = 'En az 2 karakterli bir ad gir.'; return; }
+  $('createBtn').disabled = true;
+  try{ await createRoom(name); }
+  catch(e){ $('loginErr').textContent = e.message || 'Oda oluşturulamadı.'; }
+  finally{ $('createBtn').disabled = false; }
+});
+
+$('joinBtn').addEventListener('click', async () => {
+  const name = $('nameInput').value.trim();
+  const code = $('codeInput').value.trim();
+  $('loginErr').textContent = '';
+  if(name.length < 2){ $('loginErr').textContent = 'En az 2 karakterli bir ad gir.'; return; }
+  if(!/^\d{4}$/.test(code)){ $('loginErr').textContent = 'Oda kodu 4 haneli olmalı.'; return; }
+  $('joinBtn').disabled = true;
+  try{ await joinRoom(code, name); }
+  catch(e){ $('loginErr').textContent = e.message || 'Odaya katılınamadı.'; }
+  finally{ $('joinBtn').disabled = false; }
+});
+
+$('codeInput').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0,4);
+});
+
+$('copyBtn').addEventListener('click', async () => {
+  const code = $('roomCodeText').textContent;
+  if(!code || code === '----') return;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(code);
+    }else{
+      const ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    toast('Kod kopyalandı: ' + code);
+  }catch(e){ toast('Kopyalanamadı: ' + code); }
+});
+
+$('startBtn').addEventListener('click', startGame);
+$('leaveLobbyBtn').addEventListener('click', leaveRoom);
+$('leaveGameBtn').addEventListener('click', leaveRoom);
+$('leaveGameBtn2').addEventListener('click', leaveRoom);
+$('restartBtn').addEventListener('click', restartGame);
+
+$('chatSend').addEventListener('click', sendMessage);
+$('chatInput').addEventListener('keydown', e => {
+  if(e.key === 'Enter'){ e.preventDefault(); sendMessage(); }
+});
+
+/* Login ekranı için başlangıç teması */
+setTheme('night');
+</script>
+</body>
+</html>
