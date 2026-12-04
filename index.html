@@ -1274,6 +1274,111 @@ header {
   color: #000;
 }
 .badge-banned { background: #ff2d55; color: #fff; }
+/* ===== LIVE PLAYER BADGE (glassmorphism) ===== */
+.game-card { position: relative; }
+.live-badge {
+  position: absolute; top: 10px; right: 10px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.22);
+  font-size: 11px; font-weight: 800; color: #eafff4; letter-spacing: .4px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+}
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ff88; animation: livePulse 1.6s ease-in-out infinite; flex-shrink: 0; }
+@keyframes livePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(0,255,136,.55);} 50% { box-shadow: 0 0 0 6px rgba(0,255,136,0);} }
+
+/* ===== ROOM LOBBY ===== */
+.room-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+  background: rgba(5,12,35,.72); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 12px; margin: 10px 0;
+}
+.room-code-input {
+  width: 110px; text-transform: uppercase; letter-spacing: 4px; text-align: center;
+  background: rgba(0,0,0,.5); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--gold); font-weight: 900; font-size: 15px; padding: 8px; font-family: inherit;
+}
+.room-btn {
+  padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 800; font-size: 12px;
+  border: 1px solid var(--border); background: rgba(77,201,255,.12); color: var(--blue);
+  transition: .3s; font-family: inherit; letter-spacing: .5px;
+}
+.room-btn:hover { transform: translateY(-1px); }
+.room-btn.gold { border-color: rgba(255,215,0,.5); background: rgba(255,215,0,.14); color: var(--gold); }
+.room-info { font-size: 12px; color: #bcd; min-width: 120px; text-align: center; }
+.room-info b { color: var(--success); letter-spacing: 2px; }
+
+/* ===== UNO EXTRAS ===== */
+.uno-scene { position: relative; border-radius: 18px; overflow: hidden; padding: 10px 0 14px; }
+.uno-scene svg.uno-sunset { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.uno-table { border: 10px solid #8a1c1c !important; box-shadow: 0 0 0 4px #5c1010, 0 0 40px rgba(0,0,0,.6), inset 0 0 60px rgba(0,0,0,.45) !important; }
+.uno-dir-arrow { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 4; width: 190px; pointer-events: none; filter: drop-shadow(0 0 8px rgba(255,215,0,.5)); }
+.uno-big-banner {
+  position: relative; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin: 12px auto 2px; width: fit-content; max-width: 96%;
+  background: linear-gradient(180deg, #1a1a22, #0c0c12); border: 4px solid #ffd700; border-radius: 14px;
+  padding: 10px 22px; font-size: 24px; font-weight: 900; letter-spacing: 2px; color: #fff;
+  box-shadow: 0 8px 0 #000, 0 0 30px rgba(255,215,0,.35);
+}
+.uno-big-banner .swatch { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 12px rgba(255,255,255,.4); flex-shrink: 0; }
+.uno-opp-slot { position: absolute; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.uno-opp-slot .mini-cards { display: flex; }
+.uno-opp-slot .mini-cards .card { width: 26px; height: 38px; margin-left: -12px; border-radius: 5px; }
+.uno-opp-slot .mini-cards .card:first-child { margin-left: 0; }
+.uno-opp-name { font-size: 10px; font-weight: 800; color: #ffe9a8; letter-spacing: 1px; text-shadow: 0 1px 3px #000; }
+.uno-call-btn {
+  display: block; margin: 10px auto 0; padding: 12px 46px; border-radius: 999px; cursor: pointer;
+  font-family: inherit; font-size: 26px; font-weight: 900; letter-spacing: 3px; color: #fff;
+  background: radial-gradient(circle at 30% 30%, #ff5a3c, #d21f1f 60%, #8a0f0f);
+  border: 4px solid #ffd700; box-shadow: 0 6px 0 #5c0a0a, 0 0 26px rgba(255,60,40,.6);
+  transition: .15s; text-shadow: 0 2px 0 #7a0f0f;
+}
+.uno-call-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #5c0a0a; }
+.uno-call-btn.flash { animation: unoFlash .5s ease 3; }
+@keyframes unoFlash { 50% { filter: brightness(1.8); transform: scale(1.06); } }
+.uno-chat-drawer { position: absolute; top: 0; right: 0; bottom: 0; width: 230px; z-index: 8;
+  background: rgba(6,10,26,.94); border-left: 1px solid var(--border); display: none; flex-direction: column; }
+.uno-chat-drawer.open { display: flex; }
+.uno-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.uno-chat-head span { font-size: 11px; font-weight: 900; letter-spacing: 2px; color: var(--gold); }
+.uno-chat-toggle {
+  position: absolute; top: 8px; right: 8px; z-index: 9; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(10,20,50,.85); border: 1px solid var(--border); color: var(--blue); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; padding: 0;
+}
+.uno-chat-list { flex: 1; overflow-y: auto; padding: 8px; font-size: 12px; }
+.uno-chat-list .m { margin-bottom: 6px; } .uno-chat-list .m b { color: var(--blue); }
+.uno-chat-row { display: flex; gap: 4px; padding: 6px; border-top: 1px solid var(--border); }
+.uno-chat-row input { flex: 1; background: rgba(0,0,0,.5); border: 1px solid var(--border); border-radius: 6px; color: #fff; padding: 6px 8px; font-size: 12px; font-family: inherit; }
+.uno-chat-row button { background: rgba(255,215,0,.16); border: 1px solid rgba(255,215,0,.4); color: var(--gold); border-radius: 6px; padding: 0 10px; cursor: pointer; font-weight: 800; font-family: inherit; }
+
+/* ===== ISH RESULTS UPGRADE ===== */
+.ish-results th, .ish-results td { font-size: 18px; color: #ffffff; }
+.ish-results .point { background: transparent !important; color: #fff !important; }
+.score-pill { display: inline-block; min-width: 34px; padding: 3px 10px; border-radius: 999px; font-size: 15px; font-weight: 900; text-align: center; }
+.sp-green { background: #0a7d3c; color: #eafff2; box-shadow: 0 0 10px rgba(0,255,136,.35); }
+.sp-yellow { background: #8a6d00; color: #fff8dc; box-shadow: 0 0 10px rgba(255,215,0,.3); }
+.sp-red { background: #8a1420; color: #ffe5ea; box-shadow: 0 0 10px rgba(255,45,85,.35); }
+.ish-total-line { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 10px; font-size: 16px; font-weight: 800; color: #fff; }
+
+/* ===== VK CHAT ===== */
+.vk-chat { height: 170px; overflow-y: auto; background: rgba(0,0,0,.45); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 10px; margin: 10px 0; font-size: 13px; }
+.vk-chat .vm { margin-bottom: 5px; color: #dfe6ff; } .vk-chat .vm b { color: var(--gold); }
+.vk-chat .vm.sys b { color: var(--blue); }
+
+/* ===== ZEUS FRAME ARCS ===== */
+.avatar-wrap.frame-zeus, .profile-avatar.frame-zeus { overflow: visible; }
+.zeus-arcs { position: absolute; inset: -7px; pointer-events: none; z-index: 4; animation: zeusArcSpin 2.6s linear infinite; }
+@keyframes zeusArcSpin { to { transform: rotate(360deg); } }
+
+@media (max-width: 820px) {
+  .uno-big-banner { font-size: 17px; padding: 8px 12px; }
+  .room-bar { gap: 6px; }
+}
+
 
 @media (max-width: 820px) {
   .main-content { flex-direction: column; }
@@ -1792,6 +1897,9 @@ function doRegister() {
     createdAt: Date.now()
   };
   DB.set('users', users);
+  var idxR = DB.get('userIds', {});
+  idxR[id] = un;
+  DB.set('userIds', idxR);
   DB.set('friends_' + un, []);
   DB.set('friendreq_' + un, []);
   sfxNotify();
@@ -1817,6 +1925,17 @@ function loginSuccess(username) {
   localStorage.setItem('zb_session', username);
   var users = DB.get('users', {});
   var u = users[username];
+  // Eski hesabin 11 haneli ID'si yoksa simdi uret ve kalici kaydet (users/{ad}/id + userIds/{id})
+  if (!u.id || String(u.id).length !== 11) {
+    var newId = genId();
+    while (DB.get('userIds', {})[newId]) newId = genId();
+    u.id = newId;
+    users[username] = u;
+    DB.set('users', users);
+    var idxFix = DB.get('userIds', {});
+    idxFix[newId] = username;
+    DB.set('userIds', idxFix);
+  }
   isAdmin = !!u.admin;
   document.getElementById('auth-screen').classList.remove('active');
   document.getElementById('main-app').classList.add('active');
@@ -1842,12 +1961,19 @@ function logout() {
 function updateHeader() {
   var users = DB.get('users', {});
   var u = users[currentUser] || {};
-  document.getElementById('header-username').textContent = currentUser;
+  document.getElementById('header-username').innerHTML = escapeHtml(currentUser) +
+    (u.admin ? ' <span class="badge badge-admin">KURUCU</span>' : '');
   document.getElementById('header-pid').textContent = u.id || '—';
   var wrap = document.getElementById('header-avatar-wrap');
   wrap.className = 'avatar-wrap frame-' + (u.frame || 'zeus');
+  var arc = wrap.querySelector('.zeus-arcs');
+  if ((u.frame || 'zeus') === 'zeus') {
+    if (!arc) { wrap.insertAdjacentHTML('afterbegin', zeusArcsSVG()); }
+  } else if (arc) { arc.remove(); }
   var img = document.getElementById('header-avatar');
   img.src = u.photo || defaultAvatarSVG(currentUser);
+  var lb = document.getElementById('logout-btn');
+  lb.title = 'Hesap Değiştir / Çıkış Yap';
 }
 
 function defaultAvatarSVG(name) {
@@ -1877,6 +2003,10 @@ function openProfile() {
   var u = users[currentUser] || {};
   document.getElementById('profile-avatar-img').src = u.photo || defaultAvatarSVG(currentUser);
   document.getElementById('profile-avatar-img').className = 'profile-avatar avatar-wrap frame-' + (u.frame || 'zeus');
+  var pWrap = document.getElementById('profile-avatar-img').parentNode;
+  var pArc = pWrap.querySelector('.zeus-arcs');
+  if (pArc) pArc.remove();
+  if ((u.frame || 'zeus') === 'zeus') pWrap.insertAdjacentHTML('afterbegin', zeusArcsSVG());
   document.getElementById('profile-id-text').textContent = 'ID: ' + (u.id || '—');
   renderFrameGrid();
   document.getElementById('profile-modal').classList.add('active');
@@ -1914,10 +2044,22 @@ function addFriend() {
   if (!val) return;
   var users = DB.get('users', {});
   var target = null;
+  var lower = val.toLowerCase();
   if (users[val]) target = val;
   else {
+    // Tum users dugumunu tara: buyuk/kucuk harf duyarsiz isim + 11 haneli ID
     for (var n in users) {
-      if (users[n].id === val) { target = n; break; }
+      if (n.toLowerCase() === lower) { target = n; break; }
+    }
+    if (!target) {
+      for (var n2 in users) {
+        var uid = String(users[n2].id || '');
+        if (uid && uid === val) { target = n2; break; }
+      }
+    }
+    if (!target) {
+      var idx = DB.get('userIds', {});
+      if (idx[val]) target = idx[val];
     }
   }
   if (!target) { alert('Kullanıcı bulunamadı!'); return; }
@@ -2019,7 +2161,14 @@ function renderDM() {
     var m = msgs[i];
     var d = document.createElement('div');
     d.className = 'chat-msg';
-    d.innerHTML = '<div class="author">' + escapeHtml(m.from) + '</div><div class="text">' + escapeHtml(m.text) + '</div>';
+    var nm = m.sender || m.from;
+    var av = m.avatar || defaultAvatarSVG(nm);
+    var fr = m.frame || 'silver';
+    var crown = m.isAdmin ? crownBadgeSVG() : '';
+    d.innerHTML = '<div class="author" style="display:flex;align-items:center;gap:6px">' +
+      '<img src="' + av + '" style="width:20px;height:20px;border-radius:50%;object-fit:cover;border:1.5px solid ' + frameColor(fr) + '">' +
+      '<span style="color:' + (m.color || '#4dc9ff') + ';font-weight:800">' + escapeHtml(nm) + '</span>' + crown + '</div>' +
+      '<div class="text">' + escapeHtml(m.text) + '</div>';
     box.appendChild(d);
   }
   box.scrollTop = box.scrollHeight;
@@ -2052,7 +2201,14 @@ function renderGlobalChat() {
     var m = msgs[i];
     var d = document.createElement('div');
     d.className = 'chat-msg';
-    d.innerHTML = '<div class="author">' + escapeHtml(m.from) + '</div><div class="text">' + escapeHtml(m.text) + '</div>';
+    var nm = m.sender || m.from;
+    var av = m.avatar || defaultAvatarSVG(nm);
+    var fr = m.frame || 'silver';
+    var crown = m.isAdmin ? crownBadgeSVG() : '';
+    d.innerHTML = '<div class="author" style="display:flex;align-items:center;gap:6px">' +
+      '<img src="' + av + '" style="width:20px;height:20px;border-radius:50%;object-fit:cover;border:1.5px solid ' + frameColor(fr) + '">' +
+      '<span style="color:' + (m.color || '#4dc9ff') + ';font-weight:800">' + escapeHtml(nm) + '</span>' + crown + '</div>' +
+      '<div class="text">' + escapeHtml(m.text) + '</div>';
     box.appendChild(d);
   }
   box.scrollTop = box.scrollHeight;
@@ -2062,8 +2218,11 @@ function sendGlobal() {
   var inp = document.getElementById('global-input');
   var text = inp.value.trim();
   if (!text) return;
+  var usersG = DB.get('users', {});
+  var meG = usersG[currentUser] || {};
   var msgs = DB.get('globalChat', []);
-  msgs.push({ from: currentUser, text: text, ts: Date.now() });
+  msgs.push({ sender: currentUser, text: text, avatar: meG.photo || defaultAvatarSVG(currentUser),
+    frame: meG.frame || 'zeus', color: '#4dc9ff', isAdmin: !!meG.admin, timestamp: Date.now(), ts: Date.now() });
   DB.set('globalChat', msgs.slice(-300));
   inp.value = '';
   renderGlobalChat();
@@ -2203,7 +2362,7 @@ function showAnnouncement(text) {
   if (old) old.remove();
   var b = document.createElement('div');
   b.className = 'announce-banner';
-  b.textContent = '📢 ' + text;
+  b.innerHTML = announceIconSVG() + '<span>' + escapeHtml(text) + '</span>';
   document.body.appendChild(b);
   sfxNotify();
   setTimeout(function() { b.remove(); }, 8000);
@@ -2228,7 +2387,8 @@ function renderGames() {
     (function(g) {
       var d = document.createElement('div');
       d.className = 'game-card';
-      d.innerHTML = '<div class="icon">' + g.icon() + '</div><h3>' + g.name + '</h3><p>' + g.desc + '</p>';
+      d.innerHTML = '<div class="live-badge"><span class="live-dot"></span><span class="lc">0</span> Kişi</div>' +
+        '<div class="icon">' + g.icon() + '</div><h3>' + g.name + '</h3><p>' + g.desc + '</p>';
       d.onclick = function() { sfxClick(); openGame(g.id); };
       grid.appendChild(d);
     })(GAMES[i]);
@@ -2330,7 +2490,7 @@ function renderXox(c) {
     if (w) {
       gameOver = true;
       var status = document.getElementById('xox-status');
-      if (w === 'X') { status.textContent = '🎉 Kazandın!'; sfxWin(); }
+      if (w === 'X') { status.textContent = 'Kazandın!'; sfxWin(); }
       else if (w === 'O') { status.textContent = 'Bot kazandı!'; sfxCard(); }
       else { status.textContent = 'Berabere!'; sfxCard(); }
       var wins = winningLines();
@@ -2603,7 +2763,7 @@ function buildDeck() {
 
 function cardHTML(card, faceDown) {
   if (faceDown) {
-    return '<div class="card back"><div class="center-sym">★</div></div>';
+    return '<div class="card back">' + cardBackStarSVG() + '</div>';
   }
   var colorClass = (card.suit === 'h' || card.suit === 'd') ? 'red' : 'blue';
   var sym = card.suit === 'h' ? '♥' : card.suit === 'd' ? '♦' : card.suit === 's' ? '♠' : '♣';
@@ -2657,7 +2817,7 @@ function renderPisti(c) {
       ' — Sıra: ' + (myTurn ? 'Sen' : 'Bot') + (lastAction ? ' | ' + lastAction : '');
     var stat = document.getElementById('pisti-status');
     if (gameOver) {
-      if (myPile.length > botPile.length) { stat.textContent = '🎉 Kazandın! ' + myPile.length + ' - ' + botPile.length; sfxWin(); }
+      if (myPile.length > botPile.length) { stat.textContent = 'Kazandın! ' + myPile.length + ' - ' + botPile.length; sfxWin(); }
       else if (myPile.length < botPile.length) { stat.textContent = 'Bot kazandı! ' + myPile.length + ' - ' + botPile.length; sfxCard(); }
       else { stat.textContent = 'Berabere! ' + myPile.length + ' - ' + botPile.length; sfxCard(); }
     } else {
@@ -2695,7 +2855,7 @@ function renderPisti(c) {
       for (var b = 0; b < 5 && deck.length; b++) {
         cardsToAdd.push(deck.shift());
       }
-      lastAction = 'PİŞTİ! +5 bonus';
+      lastAction = 'PİŞTİ! +5 BONUS KART';
       sfxWin();
     } else if (isPisti) {
       lastAction = 'PİŞTİ + J!';
@@ -2835,6 +2995,125 @@ function renderPisti(c) {
 /* ================================================================
    GAME: UNO
    ================================================================ */
+var unoChatMsgs = [];
+var botMissedUno = false;
+
+function pushUnoChat(who, text, sys) {
+  unoChatMsgs.push({ who: who, text: text, sys: !!sys });
+  if (unoChatMsgs.length > 50) unoChatMsgs = unoChatMsgs.slice(-50);
+  renderUnoChat();
+}
+
+function renderUnoChat() {
+  var lb = document.getElementById('uno-chat-list');
+  if (!lb) return;
+  var h = '';
+  for (var i = 0; i < unoChatMsgs.length; i++) {
+    var m = unoChatMsgs[i];
+    h += '<div class="m"><b' + (m.sys ? ' style="color:#ffd700"' : '') + '>' + escapeHtml(m.who) + ':</b> ' + escapeHtml(m.text) + '</div>';
+  }
+  lb.innerHTML = h;
+  lb.scrollTop = lb.scrollHeight;
+}
+
+function unoHintHTML(colText, rankText) {
+  var colMap = { 'KIRMIZI': '#ff2d55', 'BLUE': '#4dc9ff', 'GREEN': '#00ff88', 'YELLOW': '#ffd700' };
+  var c = colMap[colText] || '#ffffff';
+  var sw = colText === 'HERHANGİ RENK' || colText === 'RENK SEÇİL' ? '' :
+    '<span class="swatch" style="background:' + c + '"></span>';
+  return sw + '<span>' + escapeHtml(colText) + ' VEYA ' + escapeHtml(rankText) + '</span>';
+}
+
+function unoSunsetSVG() {
+  return '<svg class="uno-sunset" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs>' +
+    '<linearGradient id="unosg" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0%" stop-color="#2b0a4a"/><stop offset="35%" stop-color="#8a1e5c"/>' +
+    '<stop offset="62%" stop-color="#e0512f"/><stop offset="82%" stop-color="#ffb347"/><stop offset="100%" stop-color="#ffd97a"/>' +
+    '</linearGradient>' +
+    '<radialGradient id="unosun" cx="50%" cy="50%" r="50%">' +
+    '<stop offset="0%" stop-color="#fff6c8"/><stop offset="55%" stop-color="#ffcf5e"/><stop offset="100%" stop-color="#ff8c42" stop-opacity="0"/>' +
+    '</radialGradient>' +
+    '</defs>' +
+    '<rect width="800" height="480" fill="url(#unosg)"/>' +
+    '<circle cx="400" cy="300" r="130" fill="url(#unosun)"/>' +
+    '<circle cx="400" cy="300" r="62" fill="#ffe08a" opacity="0.95"/>' +
+    '<g stroke="#ffd97a" stroke-width="5" opacity="0.5">' +
+    '<line x1="290" y1="318" x2="510" y2="318"/><line x1="305" y1="342" x2="495" y2="342"/>' +
+    '<line x1="322" y1="366" x2="478" y2="366"/></g>' +
+    '<path d="M0 400 Q120 340 240 400 T480 400 T720 400 L800 400 L800 480 L0 480 Z" fill="#1b0630" opacity="0.85"/>' +
+    '<path d="M0 440 Q160 396 320 440 T640 440 L800 436 L800 480 L0 480 Z" fill="#12041f"/>' +
+    '<g fill="#1b0630"><ellipse cx="120" cy="300" rx="14" ry="52"/><path d="M120 250 l-16 -26 M120 250 l16 -26 M120 254 l-24 -8 M120 254 l24 -8" stroke="#1b0630" stroke-width="7" fill="none"/></g>' +
+    '<g fill="#1b0630"><ellipse cx="690" cy="316" rx="12" ry="44"/><path d="M690 274 l-13 -22 M690 274 l13 -22 M690 278 l-20 -7 M690 278 l20 -7" stroke="#1b0630" stroke-width="6" fill="none"/></g>' +
+    '<g fill="#ffe9b0" opacity="0.8"><circle cx="90" cy="70" r="2"/><circle cx="220" cy="46" r="1.6"/><circle cx="560" cy="60" r="2"/><circle cx="700" cy="90" r="1.5"/><circle cx="380" cy="34" r="1.7"/></g>' +
+    '</svg>';
+}
+
+function unoBackLogoSVG() {
+  return '<svg viewBox="0 0 66 96" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">' +
+    '<ellipse cx="33" cy="48" rx="26" ry="34" fill="none" stroke="#ffd700" stroke-width="2.5" transform="rotate(-24 33 48)"/>' +
+    '<text x="33" y="55" font-family="Arial Black,Arial" font-size="19" font-weight="900" fill="#ffd700" text-anchor="middle" transform="rotate(-24 33 48)" style="paint-order:stroke;stroke:#5c0a0a;stroke-width:3">UNO</text>' +
+    '</svg>';
+}
+
+function unoDirectionArrowsSVG(fwd) {
+  var a = fwd ? 'M186 26 L170 12 M186 26 L170 40 M186 26 L148 26' : 'M14 26 L30 12 M14 26 L30 40 M14 26 L52 26';
+  return '<svg viewBox="0 0 200 52" xmlns="http://www.w3.org/2000/svg" style="width:100%">' +
+    '<g stroke="#ffd700" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M20 26 H80"/>' + a +
+    '<path d="M120 26 H180" opacity="0.35"/></g>' +
+    '<polygon points="100,10 112,26 100,42 88,26" fill="#4dc9ff" stroke="#fff" stroke-width="2">' +
+    '<animate attributeName="opacity" values="1;0.4;1" dur="1.6s" repeatCount="indefinite"/></polygon>' +
+    '</svg>';
+}
+
+function chatBubbleIconSVG() {
+  return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+}
+
+function crownBadgeSVG(size) {
+  var sz = size || 14;
+  return '<svg viewBox="0 0 24 24" width="' + sz + '" height="' + sz + '" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-2px">' +
+    '<defs><linearGradient id="cwG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe98a"/><stop offset="100%" stop-color="#c98f00"/></linearGradient></defs>' +
+    '<path d="M3 8 L7.5 12 L12 5 L16.5 12 L21 8 L19.5 17 L4.5 17 Z" fill="url(#cwG)" stroke="#7a5200" stroke-width="1"/>' +
+    '<rect x="4.5" y="17.6" width="15" height="2.6" rx="1" fill="url(#cwG)" stroke="#7a5200" stroke-width="0.8"/></svg>';
+}
+
+function announceIconSVG() {
+  return '<svg viewBox="0 0 24 24" width="16" height="16" fill="#ffd700" xmlns="http://www.w3.org/2000/svg" style="margin-right:6px;vertical-align:-2px">' +
+    '<path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z"/>' +
+    '<path d="M15 8.5a4 4 0 0 1 0 7" stroke="#ffd700" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+    '<path d="M17.5 6a7 7 0 0 1 0 12" stroke="#ffd700" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+}
+
+function cardBackStarSVG() {
+  return '<svg viewBox="0 0 40 56" xmlns="http://www.w3.org/2000/svg" style="width:70%;height:70%">' +
+    '<path d="M20 6 L23.5 15.5 L33.5 16.5 L25.8 23 L28.4 33 L20 27.4 L11.6 33 L14.2 23 L6.5 16.5 L16.5 15.5 Z" fill="rgba(255,215,0,0.85)"/>' +
+    '<circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/></svg>';
+}
+
+function zeusArcsSVG() {
+  return '<svg class="zeus-arcs" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<g stroke="#4de1ff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.95">' +
+    '<path d="M50 4 L44 14 L52 16 L46 26"/>' +
+    '<path d="M96 50 L86 44 L84 52 L74 46"/>' +
+    '<path d="M50 96 L56 86 L48 84 L54 74"/>' +
+    '<path d="M4 50 L14 56 L16 48 L26 54"/></g>' +
+    '<g stroke="#ffd700" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.9">' +
+    '<path d="M84 16 L76 22 L82 27 L74 33"/>' +
+    '<path d="M84 84 L78 76 L73 82 L67 74"/>' +
+    '<path d="M16 84 L22 78 L17 73 L25 67"/>' +
+    '<path d="M16 16 L24 24 L18 28 L26 34"/></g>' +
+    '<circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,215,0,0.5)" stroke-width="1.5" stroke-dasharray="6 10"/>' +
+    '</svg>';
+}
+
+function frameColor(fid) {
+  var map = { zeus: '#4de1ff', gold: '#ffd700', red: '#ff2d55', emerald: '#00ff88', ice: '#9fdcff', purple: '#b06bff', silver: '#c8c8d8', fire: '#ff7b2d' };
+  return map[fid] || '#4de1ff';
+}
+
 function buildUnoDeck() {
   var colors = ['red', 'blue', 'green', 'yellow'];
   var ranks = ['0','1','2','3','4','5','6','7','8','9','Skip','Reverse','Draw2'];
@@ -2888,18 +3167,24 @@ function renderUno(c) {
     '<button class="diff-btn" data-d="hard">ZOR</button>' +
     '</div>' +
     '<div class="game-status" id="uno-status">Sıra: Sen</div>' +
-    '<div class="uno-table">' +
-    '  <div class="uno-arrow" style="top:12px;left:14px">↻</div>' +
-    '  <div class="uno-arrow" style="bottom:12px;right:14px">↺</div>' +
-    '  <div style="color:#ffd700;font-weight:800;letter-spacing:2px">BOT</div>' +
+    '<div class="uno-scene">' +
+    unoSunsetSVG() +
+    '<button class="uno-chat-toggle" id="uno-chat-toggle" title="Mini Sohbet">' + chatBubbleIconSVG() + '</button>' +
+    '<div class="uno-chat-drawer" id="uno-chat-drawer">' +
+    '  <div class="uno-chat-head"><span>MAİSOH BET</span><button class="uno-chat-close" id="uno-chat-close">×</button></div>' +
+    '  <div class="uno-chat-list" id="uno-chat-list"></div>' +
+    '  <div class="uno-chat-row"><input id="uno-chat-input" placeholder="Mesaj..."><button id="uno-chat-send">GÖNDER</button></div>' +
+    '</div>' +
     '  <div class="uno-opp" id="uno-bot-hand"></div>' +
-    '  <div class="uno-hint" id="uno-hint">KIRMIZI VEYA SAYI</div>' +
     '  <div class="uno-piles">' +
-    '    <div class="card back" style="width:66px;height:96px"><div class="center-sym">UNO</div></div>' +
+    '    <div class="card back" style="width:66px;height:96px">' + unoBackLogoSVG() + '</div>' +
     '    <div id="uno-discard"></div>' +
     '  </div>' +
+    '  <div class="uno-dir-arrow" id="uno-dir-arrow">' + unoDirectionArrowsSVG() + '</div>' +
     '  <div class="uno-hand" id="uno-my-hand"></div>' +
     '</div>' +
+    '<div class="uno-big-banner" id="uno-hint"><span class="swatch" style="background:#ff2d55"></span><span>KIRMIZI VEYA SAYI</span></div>' +
+    '<button class="uno-call-btn" id="uno-call">UNO!</button>' +
     '<div class="game-status" id="uno-action"></div>' +
     '<div class="flex-row mt-16">' +
     '<button class="btn btn-primary" id="uno-draw">KART ÇEK</button>' +
@@ -2925,11 +3210,17 @@ function renderUno(c) {
     var t = top();
     var colText = t.col === 'wild' ? 'HERHANGİ RENK' : t.col.toUpperCase();
     var rankText = t.col === 'wild' ? 'RENK SEÇ' : t.rank;
-    document.getElementById('uno-hint').textContent = '🎯 ' + colText + ' VEYA ' + rankText;
+    document.getElementById('uno-hint').innerHTML = unoHintHTML(colText, rankText);
     document.getElementById('uno-status').textContent = gameOver ?
-      (myHand.length === 0 ? '🎉 Kazandın!' : 'Bot kazandı!') :
+      (myHand.length === 0 ? 'Kazandın!' : 'Bot kazandı!') :
       (myTurn ? 'Sıra: Sen' : 'Sıra: Bot');
     document.getElementById('uno-action').textContent = lastAction;
+    var dirBox = document.getElementById('uno-dir-arrow');
+    if (dirBox) dirBox.innerHTML = unoDirectionArrowsSVG(direction > 0);
+    var callBtn = document.getElementById('uno-call');
+    if (callBtn) {
+      callBtn.style.display = (!gameOver && myHand.length === 2) ? 'block' : 'none';
+    }
     if (gameOver) {
       if (myHand.length === 0) sfxWin();
       else sfxCard();
@@ -3083,8 +3374,48 @@ function renderUno(c) {
     discard = [deck.shift()];
     while (discard[0].col === 'wild') discard = [deck.shift()];
     myTurn = true; gameOver = false; forcedColor = null; direction = 1; lastAction = '';
+    unoChatMsgs = [];
+    renderUnoChat();
     render();
   };
+
+  // Dev UNO! butonu
+  document.getElementById('uno-call').onclick = function() {
+    if (myHand.length === 2 && !gameOver) {
+      this.classList.add('flash');
+      var self = this;
+      setTimeout(function(){ self.classList.remove('flash'); }, 1600);
+      sfxWin();
+      pushUnoChat('Sistem', currentUser + ' BAĞIRDI: UNO!', true);
+      botMissedUno = false;
+    }
+  };
+
+  // Mini sohbet çekmecesi
+  var drawer = document.getElementById('uno-chat-drawer');
+  document.getElementById('uno-chat-toggle').onclick = function() {
+    drawer.classList.toggle('open');
+    var lb = document.getElementById('uno-chat-list');
+    if (lb) lb.scrollTop = lb.scrollHeight;
+  };
+  document.getElementById('uno-chat-close').onclick = function() { drawer.classList.remove('open'); };
+  document.getElementById('uno-chat-send').onclick = function() {
+    var inp = document.getElementById('uno-chat-input');
+    var t = inp.value.trim();
+    if (!t) return;
+    pushUnoChat(currentUser, t, false);
+    inp.value = '';
+    if (difficulty !== 'easy') {
+      var replies = ['İyi hamle!', 'Bunu beklemiyordum', 'Sıra bende, hazır ol', 'Hmm...', '+2 geliyor!'];
+      setTimeout(function() {
+        pushUnoChat('Bot', replies[Math.floor(Math.random() * replies.length)], false);
+      }, 900);
+    }
+  };
+  document.getElementById('uno-chat-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') document.getElementById('uno-chat-send').click();
+  });
+  renderUnoChat();
 
   render();
 }
@@ -3092,6 +3423,12 @@ function renderUno(c) {
 /* ================================================================
    GAME: İSİM-ŞEHİR-HAYVAN
    ================================================================ */
+function pillClass(pts) {
+  if (pts >= 10) return 'sp-green';
+  if (pts >= 5) return 'sp-yellow';
+  return 'sp-red';
+}
+
 function renderIsh(c) {
   var letters = 'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ';
   var currentLetter = letters[Math.floor(Math.random() * letters.length)];
@@ -3099,6 +3436,7 @@ function renderIsh(c) {
   var botWords = { isim: '', sehir: '', hayvan: '', bitki: '', esya: '' };
   var round = 1;
   var playerTotal = 0, botTotal = 0;
+  var ishFocusedField = null;
 
   var botPool = {
     'A': { isim: ['Ayşe', 'Ali', 'Ahmet'], sehir: ['Adana', 'Ankara', 'Antalya'], hayvan: ['Aslan', 'At', 'Ayı'], bitki: ['Armut', 'Ayna çiçeği'], esya: ['Ayna', 'Araba'] },
@@ -3142,6 +3480,9 @@ function renderIsh(c) {
       inp.addEventListener('input', function() {
         playerWords[field] = inp.value;
       });
+      // Input odak koruması: oyun render edilirken odak kaybolmasın
+      inp.addEventListener('focus', function() { ishFocusedField = field; });
+      inp.addEventListener('blur', function() { if (ishFocusedField === field) ishFocusedField = null; });
     })(fieldKeys[f]);
   }
 
@@ -3178,16 +3519,26 @@ function renderIsh(c) {
       var bs = score(bot, my);
       myRound += ms;
       botRound += bs;
-      rows += '<tr><td>' + labels[k] + '</td><td>' + escapeHtml(my) + '</td><td>' + escapeHtml(bot) + '</td><td class="point">' + ms + ' / ' + bs + '</td></tr>';
+      rows += '<tr><td>' + labels[k] + '</td><td>' + escapeHtml(my || '—') + '</td><td>' + escapeHtml(bot || '—') + '</td><td class="point">' +
+        '<span class="score-pill ' + pillClass(ms) + '">' + ms + '</span> / <span class="score-pill ' + pillClass(bs) + '">' + bs + '</span></td></tr>';
     }
     playerTotal += myRound;
     botTotal += botRound;
     document.getElementById('ish-results-area').innerHTML =
       '<table class="ish-results"><thead><tr><th>Kategori</th><th>Sen</th><th>Bot</th><th>Puan</th></tr></thead><tbody>' + rows + '</tbody></table>';
-    document.getElementById('ish-total').textContent = 'Sen: ' + playerTotal + ' — Bot: ' + botTotal + ' — Tur: ' + round;
+    document.getElementById('ish-total').innerHTML =
+      '<div class="ish-total-line"><span>Toplam Sen: <span class="score-pill sp-green">' + playerTotal + '</span></span>' +
+      '<span>Toplam Bot: <span class="score-pill sp-red">' + botTotal + '</span></span>' +
+      '<span>Tur: <span class="score-pill sp-yellow">' + round + '</span></span></div>';
     if (myRound > botRound) sfxWin();
     else sfxCard();
     round++;
+    // Odak koruması: TAMAMLA'ya basınca yazı odası kaybolmasın
+    setTimeout(function() {
+      var f = ishFocusedField || 'isim';
+      var el = document.getElementById('ish-' + f);
+      if (el) el.focus();
+    }, 0);
   }
 
   document.getElementById('ish-submit').onclick = submit;
@@ -3225,10 +3576,51 @@ function renderVk(c) {
   var phase = 'day';
   var round = 1;
   var gameOver = false;
+  var vkDiff = 'normal';
+  var vkChatLog = [];
+
+  function vkMsg(who, text, sys) {
+    vkChatLog.push({ who: who, text: text, sys: !!sys });
+    if (vkChatLog.length > 60) vkChatLog = vkChatLog.slice(-60);
+    var box = document.getElementById('vk-chat');
+    if (!box) return;
+    var h = '';
+    for (var q = 0; q < vkChatLog.length; q++) {
+      var mm = vkChatLog[q];
+      h += '<div class="vm' + (mm.sys ? ' sys' : '') + '"><b>' + escapeHtml(mm.who) + ':</b> ' + escapeHtml(mm.text) + '</div>';
+    }
+    box.innerHTML = h;
+    box.scrollTop = box.scrollHeight;
+  }
+
+  var vkSuspects = {};
+  function botDiscuss() {
+    var alive = players.filter(function(p) { return p.alive && !p.isMe; });
+    var n = vkDiff === 'easy' ? 1 : (vkDiff === 'normal' ? 2 : 3);
+    for (var i = 0; i < n && alive.length > 1; i++) {
+      var b = alive[Math.floor(Math.random() * alive.length)];
+      var others = alive.filter(function(p) { return p !== b; });
+      var pick = others[Math.floor(Math.random() * others.length)];
+      if (vkDiff === 'hard' && Math.random() < 0.45) {
+        var vamps = others.filter(function(p) { return p.role === 'vampire'; });
+        if (vamps.length) pick = vamps[0];
+      }
+      vkSuspects[pick.name] = (vkSuspects[pick.name] || 0) + 1;
+      var lines = ['Bence ' + pick.name + ' şüpheli', pick.name + ' dün gece çok tuhaftı',
+        'Oyumu ' + pick.name + ' yönünde kullanacağım', pick.name + ' hakkında kötü hissediyorum'];
+      vkMsg(b.name, lines[Math.floor(Math.random() * lines.length)]);
+    }
+  }
 
   c.innerHTML = '<div class="modal-title">VAMPİR-KÖYLÜ</div>' +
+    '<div class="diff-selector">' +
+    '<button class="diff-btn" data-d="easy">KOLAY</button>' +
+    '<button class="diff-btn active" data-d="normal">NORMAL</button>' +
+    '<button class="diff-btn" data-d="hard">ZOR</button>' +
+    '</div>' +
     '<div class="vk-phase" id="vk-phase"></div>' +
     '<div class="game-status" id="vk-status"></div>' +
+    '<div class="vk-chat" id="vk-chat"></div>' +
     '<div class="vk-players" id="vk-players"></div>' +
     '<div class="flex-row mt-16"><button class="btn btn-primary" id="vk-reset">YENİ OYUN</button></div>';
   document.getElementById('game-modal').classList.add('active');
@@ -3328,10 +3720,25 @@ function renderVk(c) {
     if (checkEnd()) { render(); return; }
     round++;
     phase = 'day';
+    vkMsg('Sistem', 'Güneş doğdu. Tartışma zamanı!', true);
+    botDiscuss();
     render();
   }
 
+  var vkDiffBtns = c.querySelectorAll('.diff-btn');
+  for (var vd = 0; vd < vkDiffBtns.length; vd++) {
+    (function(btn) {
+      btn.onclick = function() {
+        vkDiff = btn.dataset.d;
+        for (var k = 0; k < vkDiffBtns.length; k++) vkDiffBtns[k].classList.remove('active');
+        btn.classList.add('active');
+      };
+    })(vkDiffBtns[vd]);
+  }
+
   document.getElementById('vk-reset').onclick = function() { renderVk(c); };
+  vkMsg('Sistem', 'Tartışma başladı. Vampiri bulun!', true);
+  botDiscuss();
   render();
 }
 
@@ -3495,7 +3902,7 @@ document.getElementById('auth-password').addEventListener('keydown', function(e)
 });
 document.getElementById('logout-btn').onclick = function() {
   sfxClick();
-  if (confirm('Çıkış yapılsın mı?')) logout();
+  if (confirm('Hesap değiştirmek için çıkış yapılsın mı?')) logout();
 };
 document.getElementById('profile-trigger').onclick = function() { sfxClick(); openProfile(); };
 document.getElementById('sound-toggle').onclick = function() {
