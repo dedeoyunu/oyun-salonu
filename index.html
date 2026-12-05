@@ -17,7 +17,7 @@
   --gold:#FFB800;--gold-glow:rgba(255,184,0,0.5);
   --electric:#2E8BFF;--electric-glow:rgba(46,139,255,0.5);
   --mint:#2EE6A8;--mint-glow:rgba(46,230,168,0.5);
-  --violet:#8B5CF6;
+  --violet:#8B5CF6;--blurple:#5865F2;
   --shadow-sm:0 2px 8px rgba(0,0,0,0.4);
   --shadow-md:0 8px 28px rgba(0,0,0,0.55);
   --shadow-lg:0 20px 60px rgba(0,0,0,0.7);
@@ -45,6 +45,8 @@ input,textarea{font-family:inherit}
 .screen.active{display:flex;flex-direction:column}
 .hidden{display:none!important}
 .grow{flex:1 1 auto}
+
+/* Buttons */
 .btn{
   display:block;width:100%;padding:16px 18px;border-radius:var(--radius-md);
   border:1px solid var(--line-2);
@@ -64,9 +66,7 @@ input,textarea{font-family:inherit}
 .btn.ghost:active{background:rgba(255,255,255,0.04)}
 .btn.small{padding:12px 18px;font-size:13px;width:auto;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .btn.bot-add{
-  background:rgba(46,139,255,0.08);
-  border-color:rgba(46,139,255,0.4);
-  color:var(--electric);
+  background:rgba(46,139,255,0.08);border-color:rgba(46,139,255,0.4);color:var(--electric);
   box-shadow:0 4px 14px rgba(46,139,255,0.12);
   display:flex;align-items:center;justify-content:center;gap:8px;
 }
@@ -74,8 +74,7 @@ input,textarea{font-family:inherit}
 .bot-tag{
   font-size:9px;font-weight:900;padding:2px 6px;border-radius:5px;
   background:rgba(46,139,255,0.15);color:var(--electric);
-  border:1px solid rgba(46,139,255,0.35);
-  letter-spacing:.6px;text-transform:uppercase;line-height:1;
+  border:1px solid rgba(46,139,255,0.35);letter-spacing:.6px;text-transform:uppercase;line-height:1;
   display:inline-flex;align-items:center;
 }
 .inp{
@@ -103,8 +102,246 @@ input,textarea{font-family:inherit}
 .diff-btn[data-diff="hard"].active{background:linear-gradient(135deg,#FF1E3C,#8B0A22);box-shadow:0 4px 14px rgba(255,30,60,0.35)}
 .diff-btn:disabled{opacity:.45;cursor:not-allowed}
 
-#screen-menu.active{padding:20px 18px;align-items:center;justify-content:center;overflow-y:auto}
-.menu-wrap{width:100%;max-width:640px;display:flex;flex-direction:column;gap:22px;padding:16px 0}
+/* ============= AUTH SCREEN ============= */
+#screen-auth.active{align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.auth-wrap{
+  width:100%;max-width:420px;display:flex;flex-direction:column;gap:16px;padding:16px 0;
+}
+.auth-header{text-align:center;margin-bottom:8px}
+.auth-logo{
+  font-size:clamp(28px,8vw,40px);font-weight:900;margin:0 0 8px;
+  letter-spacing:-1.2px;line-height:1;
+  background:linear-gradient(135deg,#FF5C7C 0%,#FFB800 50%,#2E8BFF 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 20px rgba(255,184,0,0.25));
+}
+.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin:0;font-weight:600}
+.auth-card{
+  background:rgba(15,17,24,0.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--line-2);border-radius:var(--radius-lg);
+  padding:20px;box-shadow:var(--shadow-md);overflow:hidden;
+}
+.auth-tabs{
+  display:flex;gap:6px;margin-bottom:18px;padding:5px;
+  background:rgba(0,0,0,0.3);border-radius:12px;border:1px solid var(--line);
+}
+.auth-tab{
+  flex:1;padding:11px 8px;border-radius:9px;font-weight:900;font-size:13px;
+  color:var(--muted);letter-spacing:.3px;transition:all .2s;
+}
+.auth-tab.active{
+  background:linear-gradient(135deg,var(--crimson),#C81032);color:#fff;
+  box-shadow:0 4px 14px var(--crimson-glow);
+}
+.auth-pane{display:none}
+.auth-pane.active{display:block}
+
+/* ============= MENU TOPBAR ============= */
+.menu-topbar{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;flex:0 0 auto;
+  background:rgba(15,17,24,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line-2);z-index:5;
+}
+.menu-profile-btn{
+  display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;
+  border-radius:24px;background:rgba(255,255,255,0.04);
+  border:1px solid var(--line-2);transition:all .15s;min-width:0;max-width:60%;
+}
+.menu-profile-btn:active{transform:scale(.97);background:rgba(255,255,255,0.08)}
+.menu-avatar{
+  width:36px;height:36px;border-radius:50%;flex:0 0 36px;overflow:hidden;
+  background:linear-gradient(135deg,#5B6CFF,#8B5CF6);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:15px;color:#fff;
+  box-shadow:0 2px 10px rgba(91,108,255,0.4);
+}
+.menu-avatar img{width:100%;height:100%;object-fit:cover}
+.menu-pname{font-size:13px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.menu-online-badge{
+  display:flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:var(--mint);
+}
+.menu-online-badge::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 6px var(--mint);
+}
+.topbar-spacer{flex:1 1 auto}
+.topbar-btn{
+  position:relative;width:42px;height:42px;border-radius:12px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,0.04);
+  color:var(--text-soft);display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.topbar-btn:active{transform:scale(.92);background:rgba(255,255,255,0.1)}
+.topbar-btn svg{width:20px;height:20px}
+.topbar-badge{
+  position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;
+  background:var(--crimson);color:#fff;font-size:10px;font-weight:900;
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px var(--crimson-glow);border:1.5px solid var(--bg-0);
+}
+
+/* ============= NOTIFICATIONS ============= */
+#notifContainer{
+  position:fixed;top:74px;right:12px;z-index:150;
+  display:flex;flex-direction:column;gap:8px;
+  max-width:min(340px,calc(100vw - 24px));
+  pointer-events:none;
+}
+.notif-card{
+  pointer-events:auto;
+  background:rgba(15,17,24,0.98);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1.5px solid var(--mint);
+  border-radius:14px;padding:12px;
+  display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 8px 30px rgba(46,230,168,0.25),0 0 0 1px rgba(46,230,168,0.1);
+  animation:notifSlideIn .4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.notif-card.invite{
+  border-color:var(--gold);
+  box-shadow:0 8px 30px rgba(255,184,0,0.3),0 0 0 1px rgba(255,184,0,0.15);
+}
+.notif-card.removing{animation:notifSlideOut .3s ease-in forwards}
+@keyframes notifSlideIn{
+  from{transform:translateX(120%);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+@keyframes notifSlideOut{
+  to{transform:translateX(120%);opacity:0}
+}
+.notif-head{display:flex;gap:10px;align-items:flex-start}
+.notif-avatar{
+  width:38px;height:38px;border-radius:50%;flex:0 0 38px;overflow:hidden;
+  background:linear-gradient(135deg,#5B6CFF,#8B5CF6);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:15px;color:#fff;
+}
+.notif-avatar img{width:100%;height:100%;object-fit:cover}
+.notif-text{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--text-soft);line-height:1.35}
+.notif-text b{color:var(--text);font-weight:900}
+.notif-actions{display:flex;gap:6px}
+.notif-btn{
+  flex:1;padding:9px 10px;border-radius:9px;font-size:11.5px;font-weight:900;
+  letter-spacing:.3px;transition:all .15s;
+}
+.notif-btn.accept{
+  background:linear-gradient(135deg,var(--mint),#0A7A3E);color:#042418;
+  box-shadow:0 4px 12px rgba(46,230,168,0.35);
+}
+.notif-btn.reject{background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--line-2)}
+.notif-btn.go{
+  background:linear-gradient(135deg,var(--gold),#C98800);color:#2B1E00;
+  box-shadow:0 4px 12px rgba(255,184,0,0.35);
+}
+.notif-btn:active{transform:scale(.96)}
+
+/* ============= PROFILE MODAL ============= */
+.profile-avatar-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:16px 0;border-bottom:1px solid var(--line);
+}
+.profile-avatar-big{
+  width:100px;height:100px;border-radius:50%;overflow:hidden;
+  background:linear-gradient(135deg,#5B6CFF,#8B5CF6);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:40px;color:#fff;
+  box-shadow:0 0 0 3px var(--bg-0),0 0 0 4px rgba(255,255,255,0.1),0 8px 30px rgba(91,108,255,0.4);
+  position:relative;
+}
+.profile-avatar-big img{width:100%;height:100%;object-fit:cover}
+.profile-avatar-upload{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:9px 16px;border-radius:10px;
+  background:rgba(46,139,255,0.15);border:1px solid rgba(46,139,255,0.4);
+  color:var(--electric);font-weight:900;font-size:12px;letter-spacing:.3px;
+  cursor:pointer;transition:all .15s;
+}
+.profile-avatar-upload:active{transform:scale(.96);background:rgba(46,139,255,0.25)}
+.profile-avatar-upload input{display:none}
+.profile-username{font-size:18px;font-weight:900;color:var(--text);margin:0}
+.profile-joined{font-size:11px;color:var(--muted);font-weight:700;margin:0}
+.profile-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.profile-stat{
+  background:rgba(255,255,255,0.03);border:1px solid var(--line);
+  border-radius:10px;padding:10px;text-align:center;
+}
+.profile-stat .num{font-size:20px;font-weight:900;color:var(--gold);display:block;line-height:1}
+.profile-stat .lbl2{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.8px;margin-top:4px;text-transform:uppercase}
+.profile-actions{padding-top:14px;display:flex;flex-direction:column;gap:8px}
+
+/* ============= FRIENDS MODAL ============= */
+.friends-tabs{
+  display:flex;gap:6px;margin-bottom:14px;padding:5px;
+  background:rgba(0,0,0,0.3);border-radius:12px;border:1px solid var(--line);
+}
+.friends-tab{
+  flex:1;padding:11px 8px;border-radius:9px;font-weight:900;font-size:12.5px;
+  color:var(--muted);letter-spacing:.3px;transition:all .2s;
+}
+.friends-tab.active{
+  background:linear-gradient(135deg,var(--violet),var(--electric));color:#fff;
+  box-shadow:0 4px 14px rgba(139,92,246,0.35);
+}
+.friends-pane{display:none}
+.friends-pane.active{display:block}
+.friends-search{
+  width:100%;padding:11px 14px;border-radius:11px;
+  border:1px solid var(--line-2);background:var(--bg-1);color:var(--text);
+  font-size:13.5px;font-weight:600;outline:none;margin-bottom:12px;
+}
+.friends-search:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,0.15)}
+.friends-list{
+  display:flex;flex-direction:column;gap:8px;
+  max-height:50dvh;overflow-y:auto;padding-right:2px;
+}
+.friend-row{
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface-2);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;
+}
+.friend-avatar{
+  width:38px;height:38px;border-radius:50%;flex:0 0 38px;overflow:hidden;
+  background:linear-gradient(135deg,#5B6CFF,#8B5CF6);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:15px;color:#fff;position:relative;
+}
+.friend-avatar img{width:100%;height:100%;object-fit:cover}
+.friend-status-dot{
+  position:absolute;bottom:-2px;right:-2px;width:12px;height:12px;
+  border-radius:50%;border:2px solid var(--bg-0);
+  background:var(--muted-2);
+}
+.friend-status-dot.online{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.friend-info{flex:1 1 auto;min-width:0}
+.friend-name{font-size:13px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.friend-sub{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.friend-sub.online{color:var(--mint)}
+.friend-action{
+  padding:8px 12px;border-radius:9px;font-size:11px;font-weight:900;
+  letter-spacing:.2px;flex:0 0 auto;transition:all .15s;
+}
+.friend-action.add{
+  background:linear-gradient(135deg,var(--mint),#0A7A3E);color:#042418;
+  box-shadow:0 3px 10px rgba(46,230,168,0.3);
+}
+.friend-action.invite{
+  background:linear-gradient(135deg,var(--gold),#C98800);color:#2B1E00;
+  box-shadow:0 3px 10px rgba(255,184,0,0.3);
+}
+.friend-action.done{
+  background:rgba(255,255,255,0.05);color:var(--muted);cursor:default;
+  border:1px solid var(--line-2);
+}
+.friend-action:active:not(.done){transform:scale(.95)}
+.friends-empty{
+  text-align:center;padding:30px 16px;color:var(--muted);
+  font-size:12.5px;font-weight:600;
+}
+
+/* ============= MENU ============= */
+#screen-menu.active{align-items:stretch;overflow-y:auto}
+.menu-wrap{width:100%;max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:20px;padding:20px 18px 30px}
 .menu-header{text-align:center;margin-bottom:4px}
 .menu-eyebrow{
   font-size:11px;font-weight:800;letter-spacing:3px;color:var(--gold);
@@ -112,13 +349,13 @@ input,textarea{font-family:inherit}
   display:flex;align-items:center;justify-content:center;gap:8px;
 }
 .menu-title{
-  font-size:clamp(28px,8vw,40px);font-weight:900;margin:0 0 8px;
-  letter-spacing:-1.2px;line-height:1;
+  font-size:clamp(26px,7vw,36px);font-weight:900;margin:0 0 6px;
+  letter-spacing:-1px;line-height:1;
   background:linear-gradient(135deg,#FF5C7C 0%,#FFB800 50%,#2E8BFF 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 4px 20px rgba(255,184,0,0.25));
 }
-.menu-sub{text-align:center;color:var(--muted);font-size:13px;margin:0;font-weight:600;letter-spacing:.3px}
+.menu-sub{text-align:center;color:var(--muted);font-size:12.5px;margin:0;font-weight:600}
 .game-grid{display:flex;flex-direction:column;gap:14px;width:100%}
 .game-card{
   position:relative;background:var(--surface);border:1px solid var(--line-2);
@@ -164,6 +401,7 @@ input,textarea{font-family:inherit}
 .gc-title{font-size:20px;font-weight:900;margin:0;letter-spacing:-.4px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,0.8)}
 .gc-desc{font-size:12px;color:var(--text-soft);margin:0;font-weight:600;line-height:1.45;letter-spacing:.1px}
 
+/* ============= GAME SELECT (was login) ============= */
 #screen-login.active{padding:20px;align-items:center;justify-content:center;overflow-y:auto}
 .login-wrap{width:100%;max-width:420px;display:flex;flex-direction:column;gap:16px;padding:16px 0;position:relative}
 .back{
@@ -182,9 +420,23 @@ input,textarea{font-family:inherit}
   border:1px solid var(--line-2);border-radius:var(--radius-lg);padding:22px 20px;
   box-shadow:var(--shadow-md);overflow:hidden;
 }
+.player-info-card{
+  display:flex;align-items:center;gap:12px;padding:12px;
+  background:rgba(46,139,255,0.08);border:1px solid rgba(46,139,255,0.25);
+  border-radius:12px;margin-bottom:16px;
+}
+.player-info-avatar{
+  width:44px;height:44px;border-radius:50%;flex:0 0 44px;overflow:hidden;
+  background:linear-gradient(135deg,#5B6CFF,#8B5CF6);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:17px;color:#fff;
+}
+.player-info-avatar img{width:100%;height:100%;object-fit:cover}
+.player-info-text{flex:1 1 auto;min-width:0}
+.player-info-name{font-size:14px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-info-sub{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:2px}
 .divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.4px;margin:18px 0;text-transform:uppercase}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(to right,transparent,var(--line-2),transparent)}
-
 .solo-panel{
   background:linear-gradient(135deg,rgba(46,139,255,0.08),rgba(139,92,246,0.06));
   border:1px solid rgba(46,139,255,0.3);
@@ -193,8 +445,7 @@ input,textarea{font-family:inherit}
 }
 .solo-title{
   font-size:12.5px;font-weight:900;color:var(--electric);
-  letter-spacing:.4px;margin:0 0 12px;
-  display:flex;align-items:center;gap:8px;
+  letter-spacing:.4px;margin:0 0 12px;display:flex;align-items:center;gap:8px;
 }
 .solo-title svg{width:16px;height:16px;flex:0 0 16px}
 .btn.solo-start{
@@ -203,6 +454,7 @@ input,textarea{font-family:inherit}
   box-shadow:0 8px 24px rgba(46,139,255,0.35);
 }
 
+/* ============= LOBBY ============= */
 #screen-lobby.active{align-items:center;overflow-y:auto}
 .lobby-wrap{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;padding:18px 16px;flex:1 1 auto;min-height:0}
 .roomcode-card{
@@ -216,7 +468,7 @@ input,textarea{font-family:inherit}
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 4px 20px rgba(255,184,0,0.3));
 }
-.lobby-players{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:38dvh;flex:1 1 auto;min-height:0;padding-right:2px}
+.lobby-players{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:34dvh;flex:1 1 auto;min-height:0;padding-right:2px}
 .prow{
   display:flex;align-items:center;gap:12px;background:var(--surface-2);
   border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 14px;
@@ -230,6 +482,7 @@ input,textarea{font-family:inherit}
   background:linear-gradient(135deg,#5B6CFF,#8B5CF6);
   box-shadow:0 4px 12px rgba(91,108,255,0.3);overflow:hidden;
 }
+.avatar img{width:100%;height:100%;object-fit:cover}
 .pinfo{flex:1 1 auto;min-width:0;overflow:hidden}
 .pname{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
 .you{color:var(--gold);font-weight:800;font-size:11px;letter-spacing:.5px}
@@ -250,11 +503,11 @@ input,textarea{font-family:inherit}
 }
 .mode-btn.active{
   background:linear-gradient(135deg,var(--violet),var(--crimson));
-  border-color:transparent;color:#fff;
-  box-shadow:0 8px 24px rgba(139,92,246,0.35);
+  border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(139,92,246,0.35);
 }
 .mode-btn:disabled{opacity:.5;cursor:not-allowed}
 
+/* ============= GAME COMMON ============= */
 .gbar{display:flex;align-items:center;gap:10px;padding:12px 14px 6px;flex:0 0 auto}
 .iconbtn{
   width:38px;height:38px;border-radius:12px;border:1px solid var(--line-2);
@@ -283,6 +536,7 @@ input,textarea{font-family:inherit}
 @keyframes pulse{50%{opacity:.4}}
 .gsub{font-size:10.5px;color:var(--muted);font-weight:800;letter-spacing:1.4px;padding:0 16px 10px;flex:0 0 auto;text-transform:uppercase}
 
+/* ============= VAMPİR ============= */
 .rolebar{
   margin:0 14px 10px;padding:13px 16px;border-radius:var(--radius-md);
   font-size:13.5px;font-weight:700;
@@ -314,8 +568,8 @@ input,textarea{font-family:inherit}
 }
 .a-event svg{width:15px;height:15px;flex:0 0 15px;margin-top:2px}
 .a-event:empty{display:none}
-.players{display:flex;flex-direction:column;gap:7px;padding:0 14px 10px;overflow-y:auto;max-height:34dvh;flex:0 1 auto;padding-right:16px}
-.prow.dead{opacity:.45;filter:grayscale(.6)}
+.players{display:flex;flex-direction:column;gap:7px;padding:0 14px 10px;overflow-y:auto;max-height:32dvh;flex:0 1 auto;padding-right:16px}
+.players .prow.dead{opacity:.45;filter:grayscale(.6)}
 .vcount{
   min-width:28px;height:28px;border-radius:10px;
   background:linear-gradient(135deg,rgba(255,30,60,0.25),rgba(255,30,60,0.12));
@@ -339,6 +593,7 @@ input,textarea{font-family:inherit}
 .pmeta{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;color:var(--muted);font-weight:700}
 .pmeta svg{width:11px;height:11px}
 
+/* ============= CHAT ============= */
 .chat{flex:1 1 auto;min-height:80px;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:7px}
 .msg{
   max-width:85%;padding:10px 14px;border-radius:14px;background:var(--surface-2);
@@ -365,160 +620,260 @@ input,textarea{font-family:inherit}
 .sendbtn:active{transform:scale(.94)}
 .sendbtn:disabled{opacity:.35;box-shadow:none;transform:none}
 
-#screen-uno.active{height:100dvh;display:flex;flex-direction:column}
+/* ============= DISCORD-STYLE UNO ============= */
+#screen-uno.active{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at center top,rgba(88,101,242,0.15),transparent 70%)}
+.uno-header{display:flex;align-items:center;gap:10px;padding:10px 14px 4px;flex:0 0 auto}
+.uno-title{font-size:11.5px;font-weight:900;letter-spacing:1px;color:var(--text-soft);text-transform:uppercase;display:flex;align-items:center;gap:6px;overflow:hidden}
+.uno-title span{color:var(--gold)}
+.uno-turn-pill{
+  font-size:11.5px;font-weight:900;color:#fff;margin-left:auto;text-align:right;
+  padding:8px 14px;border-radius:20px;background:linear-gradient(135deg,var(--blurple),#3B44B8);
+  border:1px solid rgba(88,101,242,0.6);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:55%;letter-spacing:.3px;
+  box-shadow:0 4px 16px rgba(88,101,242,0.4);
+}
+.uno-turn-pill.waiting{
+  background:rgba(255,255,255,0.06);border-color:var(--line-2);
+  color:var(--muted);box-shadow:none;
+}
+.uno-turn-pill.ended{
+  background:linear-gradient(135deg,var(--crimson),#8B0A22);
+  border-color:rgba(255,30,60,0.5);box-shadow:0 4px 16px var(--crimson-glow);
+}
 
-.uno-turn-banner{
-  margin:6px 14px 8px;padding:12px 16px;border-radius:var(--radius-md);
-  background:linear-gradient(135deg,rgba(46,230,168,0.15),rgba(46,139,255,0.1));
-  border:1.5px solid rgba(46,230,168,0.5);
-  color:var(--mint);font-weight:900;font-size:13px;
-  display:flex;align-items:center;gap:10px;
-  box-shadow:0 4px 20px rgba(46,230,168,0.2),inset 0 1px 0 rgba(255,255,255,0.1);
-  flex:0 0 auto;overflow:hidden;
+/* Arena */
+.uno-arena{
+  position:relative;flex:1 1 auto;min-height:250px;
+  padding:0 8px;margin:4px 0;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
 }
-.uno-turn-banner.waiting{
-  background:linear-gradient(135deg,rgba(255,184,0,0.12),rgba(139,92,246,0.08));
-  border-color:rgba(255,184,0,0.4);color:var(--gold);
-  box-shadow:0 4px 20px rgba(255,184,0,0.15);
-}
-.uno-turn-banner.bot{
-  background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(46,139,255,0.08));
-  border-color:rgba(139,92,246,0.4);color:#B8A7FF;
-  box-shadow:0 4px 20px rgba(139,92,246,0.2);
-}
-.uno-turn-banner.ended{
-  background:linear-gradient(135deg,rgba(255,30,60,0.15),rgba(255,184,0,0.1));
-  border-color:rgba(255,30,60,0.4);color:var(--crimson);
-}
-.uno-turn-banner .tb-icon{
-  width:32px;height:32px;border-radius:50%;flex:0 0 32px;
-  background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;
-}
-.uno-turn-banner .tb-icon svg{width:18px;height:18px}
-.uno-turn-banner .tb-text{flex:1 1 auto;min-width:0;line-height:1.35;}
-.uno-turn-banner .tb-name{
-  display:block;font-size:14px;font-weight:900;letter-spacing:-.2px;margin-bottom:2px;
-}
-.uno-turn-banner .tb-sub{
-  display:block;font-size:11px;font-weight:700;opacity:.85;letter-spacing:.2px;
-}
-.uno-turn-banner .tb-dots{
-  display:inline-flex;gap:3px;margin-left:4px;
-}
-.uno-turn-banner .tb-dots span{
-  width:4px;height:4px;border-radius:50%;background:currentColor;
-  animation:tbDots 1.2s infinite;
-}
-.uno-turn-banner .tb-dots span:nth-child(2){animation-delay:.2s}
-.uno-turn-banner .tb-dots span:nth-child(3){animation-delay:.4s}
-@keyframes tbDots{0%,60%,100%{opacity:.3}30%{opacity:1}}
 
-.uno-mid{
-  display:flex;align-items:center;justify-content:center;gap:16px;
-  padding:10px 14px;flex:0 0 auto;
+/* Opponents container (absolute positioned) */
+#unoOpponents{
+  position:absolute;inset:0;pointer-events:none;z-index:3;
 }
-.uno-mid-area{display:flex;align-items:flex-start;gap:16px;}
-.uno-area{
-  display:flex;flex-direction:column;align-items:center;gap:6px;min-width:88px;
+.uno-opp{
+  position:absolute;pointer-events:auto;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  transform:translate(-50%,-50%);
+  transition:transform .3s;
 }
-.uno-area .area-lbl{
-  font-size:9.5px;font-weight:900;letter-spacing:1.2px;
-  color:var(--muted);text-transform:uppercase;white-space:nowrap;text-align:center;
+.uno-opp.turn{transform:translate(-50%,-50%) scale(1.08)}
+.uno-opp-avatar-wrap{
+  position:relative;width:48px;height:48px;
 }
-.uno-deck-big{
-  width:80px;height:118px;border-radius:11px;
-  border:3px dashed rgba(255,255,255,0.3);
-  background:linear-gradient(135deg,rgba(46,139,255,0.18),rgba(139,92,246,0.12));
-  color:#B8A7FF;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  font-size:9.5px;font-weight:900;letter-spacing:.5px;
-  transition:all .15s;overflow:hidden;position:relative;
-  box-shadow:0 4px 20px rgba(46,139,255,0.25),inset 0 1px 0 rgba(255,255,255,0.1);
+.uno-opp-avatar{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  background:linear-gradient(135deg,#5B6CFF,#8B5CF6);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:17px;color:#fff;
+  border:2.5px solid var(--bg-0);
+  box-shadow:0 4px 14px rgba(0,0,0,0.4);
+  transition:all .3s;
 }
-.uno-deck-big::before{
-  content:"";position:absolute;inset:6px;border-radius:6px;
-  border:1.5px solid rgba(255,255,255,0.1);pointer-events:none;
+.uno-opp-avatar img{width:100%;height:100%;object-fit:cover}
+.uno-opp.turn .uno-opp-avatar{
+  border-color:var(--mint);
+  box-shadow:0 0 0 3px rgba(46,230,168,0.4),0 0 25px var(--mint-glow);
+  animation:turnRing 1.6s ease-in-out infinite;
 }
-.uno-deck-big svg{width:28px;height:28px;opacity:.7}
-.uno-deck-big small{font-size:8px;opacity:.75;font-weight:700}
-.uno-deck-big:active:not(:disabled){
-  transform:scale(.95);border-color:var(--mint);
-  background:rgba(46,230,168,0.12);color:var(--mint);
-  box-shadow:0 4px 22px rgba(46,230,168,0.4);
+@keyframes turnRing{
+  0%,100%{box-shadow:0 0 0 3px rgba(46,230,168,0.4),0 0 25px var(--mint-glow)}
+  50%{box-shadow:0 0 0 5px rgba(46,230,168,0.6),0 0 40px var(--mint-glow)}
 }
-.uno-deck-big:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.uno-opp-name{
+  font-size:9.5px;font-weight:900;color:var(--text-soft);
+  text-transform:uppercase;letter-spacing:.2px;white-space:nowrap;
+  max-width:80px;overflow:hidden;text-overflow:ellipsis;
+  padding:2px 8px;border-radius:8px;
+  background:rgba(9,10,15,0.7);border:1px solid var(--line);
+}
+.uno-opp.turn .uno-opp-name{color:var(--mint);border-color:rgba(46,230,168,0.4)}
+.uno-opp-cards{
+  display:flex;height:16px;align-items:center;justify-content:center;
+  position:relative;margin-top:-2px;
+}
+.uno-mini{
+  width:10px;height:15px;border-radius:2px;
+  border:1px solid rgba(255,255,255,0.4);
+  margin-left:-7px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.5);
+}
+.uno-mini:first-child{margin-left:0}
+.uno-mini.r{background:linear-gradient(135deg,#FF4757,#B01830)}
+.uno-mini.y{background:linear-gradient(135deg,#FFD93D,#B88600)}
+.uno-mini.g{background:linear-gradient(135deg,#2ED573,#0A7A3E)}
+.uno-mini.b{background:linear-gradient(135deg,#3742FA,#161C8A)}
+.uno-mini.back{background:linear-gradient(135deg,#1a1a2e,#0a0a15);border-color:rgba(255,255,255,0.3)}
+.uno-opp-count{
+  font-size:9.5px;font-weight:900;color:var(--gold);
+  background:rgba(255,184,0,0.15);border:1px solid rgba(255,184,0,0.4);
+  padding:1px 7px;border-radius:8px;line-height:1.3;
+}
 
-.uno-color-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:8px 14px;border-radius:20px;
-  background:rgba(0,0,0,0.4);border:2px solid var(--line-2);
-  font-size:11px;font-weight:900;letter-spacing:.5px;
-  white-space:nowrap;color:#fff;
+/* Central oval table */
+.uno-table{
+  position:relative;width:100%;max-width:280px;aspect-ratio:1.3;
+  background:
+    radial-gradient(ellipse at center,rgba(88,101,242,0.25) 0%,rgba(30,34,48,0.9) 50%,rgba(9,10,15,0.95) 100%);
+  border-radius:50%;
+  border:2px solid rgba(88,101,242,0.5);
+  box-shadow:
+    0 0 50px rgba(88,101,242,0.35),
+    0 0 100px rgba(88,101,242,0.15),
+    inset 0 0 60px rgba(88,101,242,0.12),
+    inset 0 0 20px rgba(0,0,0,0.6);
+  display:flex;align-items:center;justify-content:center;
+  gap:14px;
+  padding:20px;
 }
-.uno-color-badge .cb-dot{
-  width:12px;height:12px;border-radius:50%;flex:0 0 12px;
-  border:2px solid rgba(255,255,255,0.5);
+.uno-table::before{
+  content:"";position:absolute;inset:10px;border-radius:50%;
+  border:1px dashed rgba(88,101,242,0.2);
+  pointer-events:none;
 }
-.uno-color-badge.r{border-color:rgba(255,71,87,0.7);color:#FF9AA8;box-shadow:0 0 14px rgba(255,71,87,0.3)}
-.uno-color-badge.r .cb-dot{background:#FF4757;box-shadow:0 0 8px #FF4757}
-.uno-color-badge.y{border-color:rgba(255,217,61,0.7);color:#FFE66D;box-shadow:0 0 14px rgba(255,217,61,0.3)}
-.uno-color-badge.y .cb-dot{background:#FFD93D;box-shadow:0 0 8px #FFD93D}
-.uno-color-badge.g{border-color:rgba(46,213,115,0.7);color:#5FFFAF;box-shadow:0 0 14px rgba(46,213,115,0.3)}
-.uno-color-badge.g .cb-dot{background:#2ED573;box-shadow:0 0 8px #2ED573}
-.uno-color-badge.b{border-color:rgba(55,66,250,0.7);color:#8FA0FF;box-shadow:0 0 14px rgba(55,66,250,0.3)}
-.uno-color-badge.b .cb-dot{background:#3742FA;box-shadow:0 0 8px #3742FA}
 
-.uno-players{
-  display:flex;gap:8px;padding:6px 14px 10px;overflow-x:auto;flex:0 0 auto;scrollbar-width:none;
+/* Direction ring (rotating) */
+.uno-direction-ring{
+  position:absolute;inset:4%;pointer-events:none;z-index:1;
+  display:flex;align-items:center;justify-content:center;
 }
-.uno-players::-webkit-scrollbar{display:none}
-.uno-player{
-  background:rgba(15,17,24,0.7);border:1px solid var(--line);border-radius:12px;
-  padding:8px 12px;display:flex;flex-direction:column;align-items:center;
-  min-width:76px;max-width:100px;flex:0 0 auto;transition:all .25s;overflow:hidden;
-  position:relative;
+.uno-direction-ring svg{
+  width:100%;height:100%;
+  opacity:0.55;
+  animation:ringSpin 10s linear infinite;
 }
-.uno-player.turn{
-  border-color:rgba(46,230,168,0.7);
-  background:linear-gradient(180deg,rgba(46,230,168,0.15),rgba(15,17,24,0.7));
-  box-shadow:0 0 18px rgba(46,230,168,0.4);transform:translateY(-2px);
-}
-.uno-player.turn::before{
-  content:"";position:absolute;top:-2px;left:50%;transform:translateX(-50%);
-  width:24px;height:3px;border-radius:2px;
-  background:var(--mint);box-shadow:0 0 8px var(--mint);
-}
-.uno-player.me .uno-pname{color:var(--gold)}
-.uno-pname{font-size:11px;font-weight:900;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:var(--text-soft);text-transform:uppercase}
-.uno-pcount{font-size:15px;font-weight:900;color:var(--gold);margin-top:3px;letter-spacing:-.3px;display:flex;align-items:baseline;gap:3px}
-.uno-pcount small{font-size:8.5px;font-weight:700;opacity:.6;letter-spacing:.5px}
+.uno-direction-ring.ccw svg{animation-direction:reverse}
+@keyframes ringSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 
+/* Deck + Discard */
+.uno-deck-area,.uno-discard-area{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+}
+.uno-deck-stack{
+  position:relative;width:56px;height:82px;
+  cursor:pointer;transition:transform .15s;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.uno-deck-stack:active:not(:disabled){transform:scale(.94)}
+.uno-deck-stack:disabled{cursor:not-allowed;opacity:.5}
+.uno-deck-card{
+  position:absolute;inset:0;border-radius:8px;
+  border:2px solid #fff;
+  box-shadow:0 2px 8px rgba(0,0,0,0.55);
+}
+.uno-deck-card:nth-child(1){transform:translate(-3px,-3px) rotate(-4deg);background:linear-gradient(135deg,#1a1a2e,#0a0a15)}
+.uno-deck-card:nth-child(2){transform:translate(-1px,-1px) rotate(-2deg);background:linear-gradient(135deg,#1a1a2e,#0a0a15)}
+.uno-deck-card:nth-child(3){
+  background:radial-gradient(circle at 30% 30%,#FF4757,#FFD93D 40%,#2ED573 70%,#3742FA);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;color:#fff;font-size:14px;letter-spacing:-.5px;
+  text-shadow:0 1px 3px rgba(0,0,0,0.7);
+}
+.uno-deck-label{
+  position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);
+  font-size:9px;font-weight:900;color:var(--electric);
+  letter-spacing:.6px;white-space:nowrap;
+  padding:2px 8px;border-radius:8px;
+  background:rgba(46,139,255,0.15);border:1px solid rgba(46,139,255,0.4);
+}
+.uno-deck-stack:not(:disabled) .uno-deck-label{
+  color:var(--mint);background:rgba(46,230,168,0.15);border-color:rgba(46,230,168,0.4);
+  animation:deckPulse 1.8s ease-in-out infinite;
+}
+@keyframes deckPulse{0%,100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}50%{box-shadow:0 0 0 3px rgba(46,230,168,0.3)}}
+.uno-discard-stack{
+  position:relative;width:56px;height:82px;
+}
+.uno-discard-stack .uno-card{
+  width:56px;height:82px;position:absolute;inset:0;
+  border-radius:8px;border:2px solid #fff;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:24px;color:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,0.55);
+}
+.uno-discard-stack .uno-card.rot1{transform:rotate(-8deg) translate(-2px,2px)}
+.uno-discard-stack .uno-card.rot2{transform:rotate(5deg) translate(2px,-1px)}
+.uno-discard-stack .uno-card.top{z-index:2;transform:rotate(-3deg)}
+
+/* Color indicator around table */
+.uno-color-ind{
+  position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:20px;
+  background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-size:10px;font-weight:900;letter-spacing:.5px;white-space:nowrap;
+  border:2px solid var(--line-2);z-index:5;
+}
+.uno-color-ind .ci-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.5);flex:0 0 10px}
+.uno-color-ind.r{border-color:rgba(255,71,87,0.7);color:#FF9AA8}
+.uno-color-ind.r .ci-dot{background:#FF4757;box-shadow:0 0 8px #FF4757}
+.uno-color-ind.y{border-color:rgba(255,217,61,0.7);color:#FFE66D}
+.uno-color-ind.y .ci-dot{background:#FFD93D;box-shadow:0 0 8px #FFD93D}
+.uno-color-ind.g{border-color:rgba(46,213,115,0.7);color:#5FFFAF}
+.uno-color-ind.g .ci-dot{background:#2ED573;box-shadow:0 0 8px #2ED573}
+.uno-color-ind.b{border-color:rgba(55,66,250,0.7);color:#8FA0FF}
+.uno-color-ind.b .ci-dot{background:#3742FA;box-shadow:0 0 8px #3742FA}
+
+/* Chat (compact) */
 .uno-chat{
-  flex:0 0 auto;max-height:64px;overflow-y:auto;padding:6px 14px;
-  display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);
+  flex:0 0 auto;max-height:56px;overflow-y:auto;padding:6px 14px;
+  display:flex;flex-direction:column;gap:4px;
+  border-top:1px solid var(--line);
   background:rgba(9,10,15,0.4);
+  scrollbar-width:thin;
 }
-.uno-chat .msg{font-size:11.5px;padding:5px 10px;max-width:90%;border-radius:10px}
-.uno-chat .msg .who{font-size:9px;margin-bottom:1px}
+.uno-chat .msg{font-size:11px;padding:5px 10px;max-width:90%;border-radius:9px}
+.uno-chat .msg .who{font-size:8.5px;margin-bottom:1px}
 .uno-chatbar{
-  display:flex;gap:8px;padding:8px 14px;background:rgba(15,17,24,0.9);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  display:flex;gap:8px;padding:6px 14px;
+  background:rgba(15,17,24,0.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-top:1px solid var(--line);flex:0 0 auto;
 }
-.uno-chatbar .inp{padding:10px 14px;font-size:13px;border-radius:11px}
-.uno-chatbar .sendbtn{width:44px;flex:0 0 44px;border-radius:11px}
+.uno-chatbar .inp{padding:9px 12px;font-size:12.5px;border-radius:10px}
+.uno-chatbar .sendbtn{width:40px;flex:0 0 40px;border-radius:10px}
 
-.uno-hand-wrap{
-  flex:0 0 auto;overflow-x:auto;overflow-y:hidden;padding:18px 14px calc(14px + env(safe-area-inset-bottom));
+/* Player hand - Fan layout */
+.uno-hand-area{
+  flex:0 0 auto;overflow-x:auto;overflow-y:hidden;
+  padding:16px 14px calc(12px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,rgba(15,17,24,0.95),rgba(9,10,15,0.98));
-  border-top:1px solid var(--line);-webkit-overflow-scrolling:touch;min-height:130px;
+  border-top:1px solid rgba(88,101,242,0.3);
+  min-height:120px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
 }
-.uno-hand-wrap::-webkit-scrollbar{display:none}
-.uno-hand{display:flex;gap:8px;min-height:110px;align-items:flex-end;padding:8px 4px 4px}
-.uno-card-wrap{flex:0 0 auto;transition:transform .2s cubic-bezier(.4,0,.2,1)}
+.uno-hand-area::-webkit-scrollbar{display:none}
+.uno-hand{
+  display:flex;align-items:flex-end;justify-content:center;
+  min-height:100px;padding-top:14px;
+  transition:gap .2s;
+}
+.uno-hand .uno-card-wrap{
+  flex:0 0 auto;
+  margin-left:-16px;
+  transition:transform .2s cubic-bezier(.4,0,.2,1),margin .2s;
+  cursor:pointer;
+  position:relative;
+}
+.uno-hand .uno-card-wrap:first-child{margin-left:0}
+.uno-hand .uno-card-wrap.playable:hover,
+.uno-hand .uno-card-wrap.playable:active{
+  transform:translateY(-18px) scale(1.08);
+  margin-left:0;margin-right:0;
+  z-index:20;
+}
+.uno-hand .uno-card-wrap:not(.playable):hover{
+  transform:translateY(-6px);
+  z-index:15;
+}
 
+/* Card */
 .uno-card{
-  position:relative;width:70px;height:104px;border-radius:11px;border:3px solid #fff;overflow:hidden;
+  position:relative;width:62px;height:92px;border-radius:10px;border:3px solid #fff;overflow:hidden;
   box-shadow:0 4px 14px rgba(0,0,0,0.6),0 1px 3px rgba(0,0,0,0.4),inset 0 2px 0 rgba(255,255,255,0.35),inset 0 -3px 0 rgba(0,0,0,0.25);
   transition:all .2s;flex:0 0 auto;
   filter:brightness(0.55) saturate(0.7);
@@ -532,14 +887,13 @@ input,textarea{font-family:inherit}
     0 8px 22px rgba(0,0,0,0.5),
     inset 0 2px 0 rgba(255,255,255,0.5),
     inset 0 -3px 0 rgba(0,0,0,0.25);
-  transform:translateY(-10px);
+  transform:translateY(-8px);
   animation:playablePulse 1.6s ease-in-out infinite;
 }
 @keyframes playablePulse{
   0%,100%{box-shadow:0 0 0 2.5px #FFD966,0 0 20px rgba(255,217,61,0.65),0 0 40px rgba(255,217,61,0.25),0 8px 22px rgba(0,0,0,0.5),inset 0 2px 0 rgba(255,255,255,0.5),inset 0 -3px 0 rgba(0,0,0,0.25)}
   50%{box-shadow:0 0 0 3px #FFD966,0 0 28px rgba(255,217,61,0.85),0 0 55px rgba(255,217,61,0.35),0 8px 22px rgba(0,0,0,0.5),inset 0 2px 0 rgba(255,255,255,0.5),inset 0 -3px 0 rgba(0,0,0,0.25)}
 }
-.uno-card-wrap:active .uno-card.playable{transform:translateY(-14px) scale(1.02);}
 .uno-card.r{background:linear-gradient(135deg,#FF4757 0%,#B01830 100%)}
 .uno-card.y{background:linear-gradient(135deg,#FFD93D 0%,#B88600 100%)}
 .uno-card.g{background:linear-gradient(135deg,#2ED573 0%,#0A7A3E 100%)}
@@ -554,44 +908,46 @@ input,textarea{font-family:inherit}
   box-shadow:inset 0 0 8px rgba(0,0,0,0.15);
 }
 .uno-center-text{
-  font-family:'Montserrat',sans-serif;font-size:34px;font-weight:900;
+  font-family:'Montserrat',sans-serif;font-size:30px;font-weight:900;
   transform:rotate(25deg);line-height:1;letter-spacing:-1px;
 }
-.uno-center-text.color-r{color:#B01830}.uno-center-text.color-y{color:#B88600}
-.uno-center-text.color-g{color:#0A7A3E}.uno-center-text.color-b{color:#161C8A}
+.uno-center-text.color-r{color:#B01830}
+.uno-center-text.color-y{color:#B88600}
+.uno-center-text.color-g{color:#0A7A3E}
+.uno-center-text.color-b{color:#161C8A}
 .uno-center-svg{width:64%;height:64%}
 .uno-center-stack{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .uno-center-stack .uno-center-svg{width:72%;height:72%}
 .uno-center-overlay{
-  position:absolute;font-family:'Montserrat',sans-serif;
-  font-size:20px;font-weight:900;color:#fff;
-  transform:rotate(25deg);
-  text-shadow:0 2px 4px rgba(0,0,0,0.8);line-height:1;
+  position:absolute;font-family:'Montserrat',sans-serif;font-size:18px;font-weight:900;color:#fff;
+  transform:rotate(25deg);text-shadow:0 2px 4px rgba(0,0,0,0.8);line-height:1;
 }
 .uno-corner{
-  position:absolute;font-family:'Montserrat',sans-serif;
-  font-size:13px;font-weight:900;color:#fff;
+  position:absolute;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:900;color:#fff;
   text-shadow:0 1px 3px rgba(0,0,0,0.6);line-height:1;letter-spacing:-.3px;
 }
-.uno-corner.tl{top:5px;left:8px}
-.uno-corner.br{bottom:5px;right:8px;transform:rotate(180deg)}
+.uno-corner.tl{top:4px;left:6px}
+.uno-corner.br{bottom:4px;right:6px;transform:rotate(180deg)}
 
+/* UNO / Pass buttons */
 .uno-unobtn{
-  position:fixed;bottom:170px;right:16px;width:88px;height:88px;border-radius:50%;
+  position:fixed;bottom:160px;right:16px;width:80px;height:80px;border-radius:50%;
   background:radial-gradient(circle at 30% 30%,#FF5C7C,#C81032 70%);color:#fff;
-  font-weight:900;font-size:19px;letter-spacing:.5px;border:4px solid #fff;
+  font-weight:900;font-size:17px;letter-spacing:.5px;border:4px solid #fff;
   box-shadow:0 8px 28px rgba(255,30,60,0.7),0 0 0 4px rgba(255,30,60,0.25);
-  animation:unoPulse 1s infinite;z-index:20;display:flex;align-items:center;justify-content:center;
+  animation:unoPulse 1s infinite;z-index:20;
+  display:flex;align-items:center;justify-content:center;
 }
 @keyframes unoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .uno-passbtn{
-  position:fixed;bottom:170px;right:16px;padding:16px 28px;border-radius:50px;
+  position:fixed;bottom:160px;right:16px;padding:14px 24px;border-radius:50px;
   background:linear-gradient(135deg,var(--surface-3),var(--surface-2));
-  color:var(--text);font-weight:900;font-size:15px;letter-spacing:.5px;
+  color:var(--text);font-weight:900;font-size:14px;letter-spacing:.5px;
   border:2px solid var(--line-2);z-index:20;box-shadow:var(--shadow-md);
   display:flex;align-items:center;gap:8px;
 }
 
+/* ============= XOX & SOS ============= */
 #screen-xoxos.active{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .xox-main{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;padding:8px 14px 12px;overflow-y:auto;gap:12px}
 .xox-status{
@@ -637,6 +993,7 @@ input,textarea{font-family:inherit}
 .sos-sym-btn:disabled{opacity:.4;cursor:not-allowed}
 .sos-mode-hint{color:var(--muted);font-size:11.5px;font-weight:700;text-align:center;padding:0 8px}
 
+/* ============= İSİM ŞEHİR HAYVAN ============= */
 #screen-ish.active{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .ish-main{flex:1 1 auto;overflow-y:auto;padding:10px 14px 12px;display:flex;flex-direction:column;gap:10px}
 .ish-letter-card{
@@ -719,6 +1076,7 @@ input,textarea{font-family:inherit}
 .ish-host-btn.secondary{background:var(--surface-3);color:var(--text-soft);box-shadow:none;border:1px solid var(--line-2)}
 .ish-host-btn:active{transform:scale(.97)}
 
+/* ============= COLOR PICKER ============= */
 .color-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
 .color-btn{padding:26px 16px;border-radius:14px;color:#fff;font-weight:900;font-size:16px;letter-spacing:.6px;transition:transform .15s;position:relative;overflow:hidden}
 .color-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0.25),transparent 50%);pointer-events:none}
@@ -728,8 +1086,9 @@ input,textarea{font-family:inherit}
 .color-btn.g{background:linear-gradient(135deg,#2ED573,#0A7A3E);box-shadow:0 6px 20px rgba(46,213,115,0.5)}
 .color-btn.b{background:linear-gradient(135deg,#3742FA,#161C8A);box-shadow:0 6px 20px rgba(55,66,250,0.5)}
 
+/* ============= OVERLAYS ============= */
 .overlay{
-  position:fixed;inset:0;background:rgba(4,5,9,0.88);
+  position:fixed;inset:0;background:rgba(4,5,9,0.9);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;
   animation:fadeIn .25s ease-out;
@@ -739,7 +1098,7 @@ input,textarea{font-family:inherit}
   width:100%;max-width:420px;
   background:linear-gradient(180deg,var(--surface-2),var(--surface));
   border:1px solid var(--line-2);border-radius:var(--radius-xl);
-  padding:28px 22px;text-align:center;box-shadow:var(--shadow-lg);
+  padding:24px 20px;text-align:center;box-shadow:var(--shadow-lg);
   max-height:88dvh;overflow-y:auto;position:relative;
 }
 .overlay-card::before{
@@ -748,7 +1107,14 @@ input,textarea{font-family:inherit}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
 }
-.overlay-card h3{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.3px}
+.overlay-card h3{margin:0 0 10px;font-size:20px;font-weight:900;letter-spacing:-.3px}
+.overlay-close{
+  position:absolute;top:10px;right:10px;width:32px;height:32px;
+  border-radius:9px;background:rgba(255,255,255,0.06);border:1px solid var(--line-2);
+  color:var(--text-soft);display:flex;align-items:center;justify-content:center;
+  z-index:2;
+}
+.overlay-close:active{transform:scale(.92)}
 .win-icon{font-size:56px;line-height:1;display:flex;justify-content:center}
 .win-icon svg{width:56px;height:56px;filter:drop-shadow(0 4px 20px rgba(255,184,0,0.6))}
 #winnerTitle{margin:14px 0 6px;font-size:24px;font-weight:900;letter-spacing:-.6px;color:#fff}
@@ -764,6 +1130,7 @@ input,textarea{font-family:inherit}
 .wrow svg{width:15px;height:15px;flex:0 0 15px}
 #restartBtn{margin-bottom:10px}
 
+/* ============= TOAST ============= */
 #toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
   background:rgba(15,17,24,0.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -774,6 +1141,7 @@ input,textarea{font-family:inherit}
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ============= DEDE AI ============= */
 #dedeBtn{
   position:fixed;bottom:20px;left:16px;width:60px;height:60px;border-radius:50%;
   background:radial-gradient(circle at 30% 30%,#FF5C7C 0%,#C81032 60%,#8B0A22 100%);
@@ -842,26 +1210,90 @@ input,textarea{font-family:inherit}
 
 @media (min-width:600px){
   .game-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .game-card::after{background:linear-gradient(to top,rgba(9,10,15,0.98) 0%,rgba(9,10,15,0.75) 35%,rgba(9,10,15,0.1) 65%,transparent 100%)}
   .gc-content{padding:52px 20px 20px}
   .gc-title{font-size:19px}
+  .uno-table{max-width:340px}
+  .uno-card{width:68px;height:100px}
+  .uno-opp-avatar-wrap{width:56px;height:56px}
 }
 @media (max-height:640px){
   .gc-content{padding-top:44px}
   .players{max-height:28dvh}
   .chat{min-height:60px}
-  .uno-mid{padding:6px 14px}
-  .uno-deck-big{width:70px;height:104px}
-  .uno-card{width:62px;height:92px}
+  .uno-arena{min-height:200px}
+  .uno-table{max-width:230px}
+  .uno-opp-avatar-wrap{width:38px;height:38px}
+  .uno-card{width:52px;height:78px}
+  .uno-hand .uno-card-wrap{margin-left:-14px}
+  .uno-opp-cards{display:none}
 }
 </style>
 </head>
 <body>
 
 <div id="toast"></div>
+<div id="notifContainer"></div>
+
+<!-- ================= AUTH ================= -->
+<section id="screen-auth" class="screen active">
+  <div class="auth-wrap">
+    <div class="auth-header">
+      <h1 class="auth-logo">OYUN SALONU</h1>
+      <p class="auth-sub">Premium Multiplayer Experience</p>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Giriş Yap</button>
+        <button class="auth-tab" data-tab="register">Kayıt Ol</button>
+      </div>
+
+      <!-- Login pane -->
+      <div class="auth-pane active" id="authPaneLogin">
+        <label class="lbl">KULLANICI ADI</label>
+        <input id="loginUsername" class="inp" maxlength="14" placeholder="Kullanıcı adın" autocomplete="username">
+        <div style="height:10px"></div>
+        <label class="lbl">PAROLA</label>
+        <input id="loginPassword" class="inp" type="password" placeholder="••••••" autocomplete="current-password">
+        <div style="height:14px"></div>
+        <button id="loginBtn" class="btn primary">Giriş Yap</button>
+        <p id="loginAuthErr" class="err"></p>
+      </div>
+
+      <!-- Register pane -->
+      <div class="auth-pane" id="authPaneRegister">
+        <label class="lbl">KULLANICI ADI</label>
+        <input id="regUsername" class="inp" maxlength="14" placeholder="3-14 karakter" autocomplete="username">
+        <div style="height:10px"></div>
+        <label class="lbl">PAROLA</label>
+        <input id="regPassword" class="inp" type="password" placeholder="En az 4 karakter" autocomplete="new-password">
+        <div style="height:10px"></div>
+        <label class="lbl">PAROLA (TEKRAR)</label>
+        <input id="regPassword2" class="inp" type="password" placeholder="••••••" autocomplete="new-password">
+        <div style="height:14px"></div>
+        <button id="registerBtn" class="btn primary">Hesap Oluştur</button>
+        <p id="regAuthErr" class="err"></p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ================= MENU ================= -->
-<section id="screen-menu" class="screen active">
+<section id="screen-menu" class="screen">
+  <div class="menu-topbar">
+    <button class="menu-profile-btn" id="menuProfileBtn">
+      <div class="menu-avatar" id="menuAvatarEl"><span id="menuAvatarInitial">?</span></div>
+      <div style="min-width:0">
+        <div class="menu-pname" id="menuPname">Kullanıcı</div>
+        <div class="menu-online-badge">Çevrimiçi</div>
+      </div>
+    </button>
+    <div class="topbar-spacer"></div>
+    <button class="topbar-btn" id="friendsBtn" title="Arkadaşlar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="topbar-badge hidden" id="friendsBadge">0</span>
+    </button>
+  </div>
+
   <div class="menu-wrap">
     <div class="menu-header">
       <p class="menu-eyebrow">
@@ -869,12 +1301,12 @@ input,textarea{font-family:inherit}
         PREMIUM GAME LOUNGE
         <svg viewBox="0 0 24 24" width="12" height="12" fill="#FFB800"><path d="M12 2l3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9z"/></svg>
       </p>
-      <h1 class="menu-title">OYUN SALONU</h1>
-      <p class="menu-sub">Arkadaşlarınla oyna · Tek tıkla başla</p>
+      <h1 class="menu-title">OYUNLAR</h1>
+      <p class="menu-sub">Bir oyun seç ve başla</p>
     </div>
 
     <div class="game-grid">
-
+      <!-- Vampir -->
       <div class="game-card vampir" data-game="vampir">
         <svg class="gc-art" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -904,6 +1336,7 @@ input,textarea{font-family:inherit}
         </div>
       </div>
 
+      <!-- Uno -->
       <div class="game-card uno" data-game="uno">
         <svg class="gc-art" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -914,20 +1347,17 @@ input,textarea{font-family:inherit}
             <linearGradient id="u-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5D6BFF"/><stop offset="100%" stop-color="#161C8A"/></linearGradient>
             <radialGradient id="uno-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2E8BFF" stop-opacity="0.3"/><stop offset="100%" stop-color="#2E8BFF" stop-opacity="0"/></radialGradient>
             <filter id="uno-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.65"/></filter>
-            <filter id="uno-blur"><feGaussianBlur stdDeviation="14"/></filter>
             <clipPath id="wild-clip2"><rect x="-42" y="-62" width="84" height="124" rx="9"/></clipPath>
           </defs>
           <rect width="600" height="320" fill="url(#uno-sky)"/>
           <ellipse cx="300" cy="160" rx="260" ry="130" fill="url(#uno-glow)"/>
-          <g fill="#fff" opacity="0.4"><circle cx="60" cy="50" r="1"/><circle cx="540" cy="70" r="1.2"/><circle cx="90" cy="240" r="0.8"/><circle cx="520" cy="250" r="1"/><circle cx="300" cy="40" r="0.9"/></g>
           <g filter="url(#uno-shadow)">
             <g transform="translate(170, 175) rotate(-26)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-red)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#B01830" text-anchor="middle">7</text></g>
             <g transform="translate(232, 165) rotate(-13)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-yellow)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#B88600" text-anchor="middle">3</text></g>
             <g transform="translate(300, 158) rotate(0)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-green)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="30" fill="#0A7A3E" text-anchor="middle">9</text></g>
             <g transform="translate(368, 165) rotate(13)"><rect x="-42" y="-62" width="84" height="124" rx="9" fill="url(#u-blue)" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)"/><text x="0" y="10" font-family="Montserrat" font-weight="900" font-size="26" fill="#161C8A" text-anchor="middle">+2</text></g>
-            <g transform="translate(430, 175) rotate(26)"><g clip-path="url(#wild-clip2)"><rect x="-42" y="-62" width="42" height="62" fill="url(#u-red)"/><rect x="0" y="-62" width="42" height="62" fill="url(#u-yellow)"/><rect x="-42" y="0" width="42" height="62" fill="url(#u-green)"/><rect x="0" y="0" width="42" height="62" fill="url(#u-blue)"/></g><rect x="-42" y="-62" width="84" height="124" rx="9" fill="none" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)" opacity="0.96"/><g transform="translate(0,0) rotate(-28)"><polygon points="0,-30 26,0 0,30 -26,0" fill="url(#u-red)"/><polygon points="0,-30 26,0 0,0" fill="url(#u-yellow)"/><polygon points="26,0 0,30 0,0" fill="url(#u-green)"/><polygon points="0,30 -26,0 0,0" fill="url(#u-blue)"/></g></g>
+            <g transform="translate(430, 175) rotate(26)"><g clip-path="url(#wild-clip2)"><rect x="-42" y="-62" width="42" height="62" fill="url(#u-red)"/><rect x="0" y="-62" width="42" height="62" fill="url(#u-yellow)"/><rect x="-42" y="0" width="42" height="62" fill="url(#u-green)"/><rect x="0" y="0" width="42" height="62" fill="url(#u-blue)"/></g><rect x="-42" y="-62" width="84" height="124" rx="9" fill="none" stroke="#fff" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="30" ry="46" fill="#fff" transform="rotate(-28)" opacity="0.96"/></g>
           </g>
-          <ellipse cx="300" cy="285" rx="180" ry="14" fill="#2E8BFF" opacity="0.15" filter="url(#uno-blur)"/>
         </svg>
         <span class="gc-badge"><span class="live-dot"></span><span id="count-uno">0</span><span>Kişi</span></span>
         <div class="gc-content">
@@ -936,6 +1366,7 @@ input,textarea{font-family:inherit}
         </div>
       </div>
 
+      <!-- XOX & SOS -->
       <div class="game-card xoxos" data-game="xoxos">
         <svg class="gc-art" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -968,6 +1399,7 @@ input,textarea{font-family:inherit}
         </div>
       </div>
 
+      <!-- İSH -->
       <div class="game-card ish" data-game="ish">
         <svg class="gc-art" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -990,7 +1422,6 @@ input,textarea{font-family:inherit}
             <g transform="translate(330, 85)"><rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile4)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/><text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff" text-anchor="middle">B</text></g>
             <g transform="translate(400, 100)"><rect x="0" y="0" width="60" height="70" rx="8" fill="url(#ish-tile5)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/><text x="30" y="48" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff" text-anchor="middle">E</text></g>
           </g>
-          <ellipse cx="300" cy="290" rx="200" ry="12" fill="#FFB800" opacity="0.12" filter="url(#ish-blur)"/>
         </svg>
         <span class="gc-badge"><span class="live-dot"></span><span id="count-ish">0</span><span>Kişi</span></span>
         <div class="gc-content">
@@ -998,12 +1429,67 @@ input,textarea{font-family:inherit}
           <p class="gc-desc">Harf gelir, yaz! 45 saniyede en çok puanı topla</p>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- ================= LOGIN ================= -->
+<!-- ================= PROFILE MODAL ================= -->
+<div id="profileModal" class="overlay hidden">
+  <div class="overlay-card">
+    <button class="overlay-close" id="profileCloseBtn">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 style="text-align:left">Profil</h3>
+    <div class="profile-avatar-wrap">
+      <div class="profile-avatar-big" id="profileAvatarEl"><span id="profileAvatarInitial">?</span></div>
+      <label class="profile-avatar-upload">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Fotoğraf Yükle
+        <input type="file" id="avatarUploadInput" accept="image/*">
+      </label>
+      <p class="profile-username" id="profileUsernameEl">—</p>
+      <p class="profile-joined" id="profileJoinedEl">—</p>
+    </div>
+    <div class="profile-stats">
+      <div class="profile-stat">
+        <span class="num" id="profileFriendsCount">0</span>
+        <div class="lbl2">Arkadaş</div>
+      </div>
+      <div class="profile-stat">
+        <span class="num" id="profileRequestsCount">0</span>
+        <div class="lbl2">İstek</div>
+      </div>
+    </div>
+    <div class="profile-actions">
+      <button id="logoutBtn" class="btn" style="background:rgba(255,30,60,0.1);border-color:rgba(255,30,60,0.4);color:var(--crimson)">Çıkış Yap</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FRIENDS MODAL ================= -->
+<div id="friendsModal" class="overlay hidden">
+  <div class="overlay-card">
+    <button class="overlay-close" id="friendsCloseBtn">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 style="text-align:left">Arkadaşlar</h3>
+    <div class="friends-tabs">
+      <button class="friends-tab active" data-tab="list">Arkadaşlarım</button>
+      <button class="friends-tab" data-tab="discover">Oyuncuları Keşfet</button>
+    </div>
+
+    <div class="friends-pane active" id="friendsPaneList">
+      <div class="friends-list" id="friendsListEl"></div>
+    </div>
+
+    <div class="friends-pane" id="friendsPaneDiscover">
+      <input type="text" class="friends-search" id="discoverSearch" placeholder="Oyuncu ara...">
+      <div class="friends-list" id="discoverListEl"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= GAME SELECT ================= -->
 <section id="screen-login" class="screen">
   <div class="login-wrap">
     <button class="back" id="backToMenu" aria-label="Geri">
@@ -1011,10 +1497,14 @@ input,textarea{font-family:inherit}
     </button>
     <h1 class="game-title" id="gameTitle">VAMPİR – KÖYLÜ</h1>
     <div class="login-card">
-      <label class="lbl">TAKMA AD</label>
-      <input id="nameInput" class="inp" maxlength="14" placeholder="Adını yaz..." autocomplete="off">
+      <div class="player-info-card">
+        <div class="player-info-avatar" id="gameSelectAvatar"><span id="gameSelectAvatarInit">?</span></div>
+        <div class="player-info-text">
+          <div class="player-info-name" id="gameSelectName">—</div>
+          <div class="player-info-sub">Olarak oynuyorsun</div>
+        </div>
+      </div>
 
-      <div style="height:16px"></div>
       <div class="solo-panel">
         <div class="solo-title">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 0 0-2 2v1H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3V4a2 2 0 0 0-2-2zm-3 8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-6 6v-1h6v1h-6z"/></svg>
@@ -1060,8 +1550,14 @@ input,textarea{font-family:inherit}
       </div>
     </div>
 
-    <div class="card grow" style="display:flex;flex-direction:column;min-height:0;background:rgba(15,17,24,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-2);border-radius:var(--radius-lg);padding:18px;overflow:hidden">
-      <div class="lbl">OYUNCULAR (<span id="playerCount">0</span>)</div>
+    <div class="card grow" style="display:flex;flex-direction:column;min-height:0;background:rgba(15,17,24,0.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-2);border-radius:var(--radius-lg);padding:16px;overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px">
+        <div class="lbl" style="margin:0">OYUNCULAR (<span id="playerCount">0</span>)</div>
+        <button id="inviteFriendsBtn" class="btn small" style="padding:7px 12px;font-size:11px;background:rgba(46,139,255,0.12);border-color:rgba(46,139,255,0.35);color:var(--electric);display:inline-flex;width:auto">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Davet
+        </button>
+      </div>
       <div id="lobbyPlayers" class="lobby-players"></div>
     </div>
 
@@ -1084,7 +1580,7 @@ input,textarea{font-family:inherit}
   </div>
 </section>
 
-<!-- ================= VAMPIR ================= -->
+<!-- ================= VAMPİR ================= -->
 <section id="screen-vampir" class="screen">
   <div class="gbar">
     <button id="vampirLeaveBtn" class="iconbtn" title="Ayrıl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -1103,50 +1599,54 @@ input,textarea{font-family:inherit}
   </div>
 </section>
 
-<!-- ================= UNO ================= -->
+<!-- ================= UNO (Discord-style) ================= -->
 <section id="screen-uno" class="screen">
-  <div class="uno-header" style="padding:10px 14px 2px">
+  <div class="uno-header">
     <button id="unoLeaveBtn" class="iconbtn" title="Ayrıl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-    <div class="uno-title" style="font-size:13px">UNO · ODA <span id="unoRoomCode">----</span></div>
+    <div class="uno-title">UNO · ODA <span id="unoRoomCode">----</span></div>
+    <div class="uno-turn-pill waiting" id="unoTurnPill">Sıra bekleniyor...</div>
   </div>
 
-  <div class="uno-turn-banner" id="unoTurnBanner">
-    <div class="tb-icon" id="unoTurnIcon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-    </div>
-    <div class="tb-text">
-      <span class="tb-name" id="unoTurnName">Sıra bekleniyor...</span>
-      <span class="tb-sub" id="unoTurnSub">Kartlar dağıtılıyor</span>
-    </div>
-  </div>
-
-  <div class="uno-mid">
-    <div class="uno-mid-area">
-      <div class="uno-area">
-        <div class="area-lbl">DESTEDEN ÇEK</div>
-        <button class="uno-deck-big" id="unoDeckBtn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v10h10V7H7z"/></svg>
-          <small>KART ÇEK</small>
+  <div class="uno-arena">
+    <div id="unoOpponents"></div>
+    <div class="uno-table">
+      <div class="uno-direction-ring" id="unoDirRing">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(88,101,242,0.35)" stroke-width="0.6" stroke-dasharray="3,2"/>
+          <polygon points="50,6 54,14 46,14" fill="rgba(88,101,242,0.9)"/>
+          <polygon points="94,50 86,46 86,54" fill="rgba(88,101,242,0.9)"/>
+          <polygon points="50,94 46,86 54,86" fill="rgba(88,101,242,0.9)"/>
+          <polygon points="6,50 14,54 14,46" fill="rgba(88,101,242,0.9)"/>
+        </svg>
+      </div>
+      <div class="uno-deck-area">
+        <button class="uno-deck-stack" id="unoDeckBtn">
+          <div class="uno-deck-card"></div>
+          <div class="uno-deck-card"></div>
+          <div class="uno-deck-card">UNO</div>
+          <span class="uno-deck-label">KART ÇEK</span>
         </button>
       </div>
-      <div class="uno-area">
-        <div class="area-lbl">ORTADAKİ KART</div>
-        <div class="uno-discard" id="unoDiscard"></div>
-        <div class="uno-color-badge r" id="unoColorBadge">
-          <span class="cb-dot"></span>
-          <span id="unoColorTxt">AKTİF RENK</span>
-        </div>
+      <div class="uno-discard-area">
+        <div class="uno-discard-stack" id="unoDiscard"></div>
+      </div>
+      <div class="uno-color-ind r" id="unoColorInd">
+        <span class="ci-dot"></span>
+        <span id="unoColorTxt">KIRMIZI</span>
       </div>
     </div>
   </div>
 
-  <div class="uno-players" id="unoPlayers"></div>
   <div class="uno-chat" id="unoChat"></div>
   <div class="uno-chatbar">
     <input id="unoChatInput" class="inp" maxlength="100" placeholder="Mesaj..." autocomplete="off">
     <button id="unoChatSend" class="sendbtn" aria-label="Gönder"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg></button>
   </div>
-  <div class="uno-hand-wrap"><div class="uno-hand" id="unoHand"></div></div>
+
+  <div class="uno-hand-area">
+    <div class="uno-hand" id="unoHand"></div>
+  </div>
+
   <button id="unoUnoBtn" class="uno-unobtn hidden">UNO!</button>
   <button id="unoPassBtn" class="uno-passbtn hidden">Pas Geç<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
 </section>
@@ -1174,7 +1674,7 @@ input,textarea{font-family:inherit}
   </div>
 </section>
 
-<!-- ================= İSİM ŞEHİR HAYVAN ================= -->
+<!-- ================= İSH ================= -->
 <section id="screen-ish" class="screen">
   <div class="gbar">
     <button id="ishLeaveBtn" class="iconbtn" title="Ayrıl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -1216,19 +1716,12 @@ input,textarea{font-family:inherit}
 <button id="dedeBtn" aria-label="Dede AI">
   <span class="dede-pulse"></span>
   <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="db-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE0C8"/><stop offset="100%" stop-color="#F0BFA0"/></linearGradient>
-      <linearGradient id="db-beard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F5F0E8"/><stop offset="100%" stop-color="#D0C5B5"/></linearGradient>
-    </defs>
-    <ellipse cx="16" cy="18" rx="9" ry="10" fill="url(#db-skin)"/>
-    <ellipse cx="16" cy="24" rx="7" ry="6" fill="url(#db-beard)"/>
+    <ellipse cx="16" cy="18" rx="9" ry="10" fill="#FFE0C8"/>
+    <ellipse cx="16" cy="24" rx="7" ry="6" fill="#F5F0E8"/>
     <path d="M 8 12 Q 8 5 16 4 Q 24 5 24 12 Q 24 9 20 8 Q 16 6 12 8 Q 8 9 8 12 Z" fill="#E8E0D0"/>
     <circle cx="12.5" cy="16" r="1.2" fill="#2B1810"/>
     <circle cx="19.5" cy="16" r="1.2" fill="#2B1810"/>
     <ellipse cx="16" cy="20" rx="1.3" ry="1.8" fill="#C88A70"/>
-    <path d="M 12 22 Q 16 25 20 22" stroke="#8B5A3C" stroke-width="0.8" fill="none" stroke-linecap="round"/>
-    <circle cx="10" cy="13" r="1.2" fill="#F0C8B0" opacity="0.6"/>
-    <circle cx="22" cy="13" r="1.2" fill="#F0C8B0" opacity="0.6"/>
   </svg>
 </button>
 
@@ -1260,7 +1753,7 @@ input,textarea{font-family:inherit}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 /* ============================================================
-   FIREBASE INIT
+   FIREBASE
    ============================================================ */
 const firebaseConfig = {
   apiKey: "AIzaSyAUZNT2n-afCbTHTu2zwY3K3b1to2qC7M8",
@@ -1275,7 +1768,7 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 
 const NIGHT_MS = 30000;
-const DAY_MS   = 60000;
+const DAY_MS = 60000;
 const ISH_WRITE_MS = 45000;
 const BOT_THINK_MS = 1200;
 
@@ -1311,33 +1804,688 @@ let serverOffset = 0;
 db.ref('.info/serverTimeOffset').on('value', s => { serverOffset = s.val() || 0; });
 const now = () => Date.now() + serverOffset;
 
-let myUid = sessionStorage.getItem('vs_uid');
-if(!myUid){ myUid = 'u' + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-3); sessionStorage.setItem('vs_uid', myUid); }
-let myName = sessionStorage.getItem('vs_name') || '';
+/* ============================================================
+   SESSION STATE
+   ============================================================ */
+let myUid = null;
+let myName = '';
+let myAvatar = null;
+let currentUser = null;
+let allUsers = {};
+let pendingFriendNotifs = {}; // uid -> notification element
 
 let soloDiff = 'normal';
 let lobbyDiff = 'normal';
 
 /* ============================================================
-   BOT SYSTEM
+   SHA-256 HELPER
    ============================================================ */
+async function sha256(str){
+  const buf = new TextEncoder().encode(str);
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* ============================================================
+   IMAGE COMPRESS HELPER
+   ============================================================ */
+function compressImage(file, size = 128){
+  return new Promise((resolve, reject) => {
+    if(!file || !file.type.startsWith('image/')){ reject(new Error('Geçersiz dosya')); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        try{
+          const canvas = document.createElement('canvas');
+          canvas.width = size; canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minDim = Math.min(img.width, img.height);
+          const sx = (img.width - minDim) / 2;
+          const sy = (img.height - minDim) / 2;
+          ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+          resolve(canvas.toDataURL('image/jpeg', 0.75));
+        }catch(err){ reject(err); }
+      };
+      img.onerror = () => reject(new Error('Resim yüklenemedi'));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error('Dosya okunamadı'));
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ============================================================
+   AVATAR RENDER HELPER
+   ============================================================ */
+function renderAvatarHTML(avatar, initial, size = 'auto'){
+  if(avatar){
+    return `<img src="${avatar}" alt="${esc(initial || '')}" loading="lazy">`;
+  }
+  return `<span>${esc((initial || '?').charAt(0).toUpperCase())}</span>`;
+}
+
+/* ============================================================
+   SCREEN NAV
+   ============================================================ */
+let currentScreen = 'auth';
+function showScreen(name){
+  if(currentScreen === name) return;
+  currentScreen = name;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = $('screen-' + name);
+  if(el) el.classList.add('active');
+}
+
+/* ============================================================
+   AUTH FLOW
+   ============================================================ */
+document.querySelectorAll('.auth-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t === tab));
+    document.querySelectorAll('.auth-pane').forEach(p => p.classList.remove('active'));
+    const pane = $('authPane' + tab.dataset.tab.charAt(0).toUpperCase() + tab.dataset.tab.slice(1));
+    if(pane) pane.classList.add('active');
+  });
+});
+
+async function registerUser(username, password, password2){
+  if(password !== password2) throw new Error('Parolalar eşleşmiyor.');
+  const uname = username.trim();
+  if(!/^[a-zA-Z0-9_]{3,14}$/.test(uname)) throw new Error('Kullanıcı adı 3-14 karakter, sadece harf/rakam/alt çizgi olmalı.');
+  if(password.length < 4) throw new Error('Parola en az 4 karakter olmalı.');
+
+  const uid = uname.toLowerCase();
+  const userRef = db.ref('users/' + uid);
+  const snap = await userRef.once('value');
+  if(snap.exists()) throw new Error('Bu kullanıcı adı zaten alınmış!');
+
+  const passwordHash = await sha256(password);
+  await userRef.set({
+    uid,
+    username: uname,
+    passwordHash,
+    avatarBase64: null,
+    online: true,
+    lastSeen: firebase.database.ServerValue.TIMESTAMP,
+    friends: {},
+    friendRequests: {},
+    gameInvites: {},
+    createdAt: firebase.database.ServerValue.TIMESTAMP
+  });
+
+  myUid = uid;
+  myName = uname;
+  myAvatar = null;
+  currentUser = { uid, username: uname, avatarBase64: null };
+  localStorage.setItem('vs_uid', uid);
+  localStorage.setItem('vs_name', uname);
+
+  await setupPresence();
+  await setupUserListeners();
+  goToMenu();
+}
+
+async function loginUser(username, password){
+  const uname = username.trim();
+  if(!uname) throw new Error('Kullanıcı adı boş olamaz.');
+  const uid = uname.toLowerCase();
+  const snap = await db.ref('users/' + uid).once('value');
+  if(!snap.exists()) throw new Error('Kullanıcı bulunamadı.');
+  const user = snap.val();
+  const passwordHash = await sha256(password);
+  if(user.passwordHash !== passwordHash) throw new Error('Parola yanlış.');
+
+  myUid = uid;
+  myName = user.username;
+  myAvatar = user.avatarBase64 || null;
+  currentUser = user;
+  localStorage.setItem('vs_uid', uid);
+  localStorage.setItem('vs_name', user.username);
+
+  await setupPresence();
+  await setupUserListeners();
+  goToMenu();
+}
+
+$('registerBtn').addEventListener('click', async () => {
+  $('regAuthErr').textContent = '';
+  const btn = $('registerBtn'); btn.disabled = true;
+  try{
+    await registerUser($('regUsername').value, $('regPassword').value, $('regPassword2').value);
+  }catch(e){ $('regAuthErr').textContent = e.message; }
+  finally{ btn.disabled = false; }
+});
+$('loginBtn').addEventListener('click', async () => {
+  $('loginAuthErr').textContent = '';
+  const btn = $('loginBtn'); btn.disabled = true;
+  try{
+    await loginUser($('loginUsername').value, $('loginPassword').value);
+  }catch(e){ $('loginAuthErr').textContent = e.message; }
+  finally{ btn.disabled = false; }
+});
+
+/* Enter key submit */
+$('loginPassword').addEventListener('keydown', e => { if(e.key === 'Enter') $('loginBtn').click(); });
+$('regPassword2').addEventListener('keydown', e => { if(e.key === 'Enter') $('registerBtn').click(); });
+
+/* ============================================================
+   PRESENCE
+   ============================================================ */
+async function setupPresence(){
+  if(!myUid) return;
+  const userRef = db.ref('users/' + myUid);
+  try{
+    await userRef.child('online').onDisconnect().set(false);
+    await userRef.child('lastSeen').onDisconnect().set(firebase.database.ServerValue.TIMESTAMP);
+    await userRef.child('online').set(true);
+  }catch(e){ console.warn('Presence error', e); }
+}
+
+/* ============================================================
+   USER LISTENERS (friend requests, invites, own profile)
+   ============================================================ */
+let userListenersRefs = [];
+function clearUserListeners(){
+  userListenersRefs.forEach(ref => ref.off());
+  userListenersRefs = [];
+}
+
+async function setupUserListeners(){
+  clearUserListeners();
+  if(!myUid) return;
+
+  // Own user data (avatar updates, etc.)
+  const selfRef = db.ref('users/' + myUid);
+  selfRef.on('value', snap => {
+    if(!snap.exists()) return;
+    const u = snap.val();
+    currentUser = u;
+    myName = u.username;
+    myAvatar = u.avatarBase64 || null;
+    updateMenuTopbar();
+    updateProfileUI();
+  });
+  userListenersRefs.push(selfRef);
+
+  // Friend requests
+  const reqRef = db.ref('users/' + myUid + '/friendRequests');
+  reqRef.on('child_added', snap => {
+    if(snap.key === myUid) return;
+    showFriendRequestNotif(snap.key, snap.val());
+  });
+  reqRef.on('child_removed', snap => {
+    removeFriendRequestNotif(snap.key);
+  });
+  userListenersRefs.push(reqRef);
+
+  // Game invites
+  const invRef = db.ref('users/' + myUid + '/gameInvites');
+  invRef.on('child_added', snap => {
+    showGameInviteNotif(snap.key, snap.val());
+  });
+  invRef.on('child_removed', snap => {
+    removeGameInviteNotif(snap.key);
+  });
+  userListenersRefs.push(invRef);
+
+  // Friends list changes
+  const friendsRef = db.ref('users/' + myUid + '/friends');
+  friendsRef.on('value', () => {
+    renderFriendsList();
+    updateFriendsBadge();
+  });
+  userListenersRefs.push(friendsRef);
+
+  // All users for discovery
+  const usersRef = db.ref('users');
+  usersRef.on('value', snap => {
+    allUsers = snap.val() || {};
+    renderDiscoverList();
+    renderFriendsList();
+    updateFriendsBadge();
+  });
+  userListenersRefs.push(usersRef);
+}
+
+function goToMenu(){
+  showScreen('menu');
+  updateMenuTopbar();
+  updateFriendsBadge();
+  renderFriendsList();
+  renderDiscoverList();
+}
+
+/* ============================================================
+   MENU TOPBAR
+   ============================================================ */
+function updateMenuTopbar(){
+  if(!currentUser) return;
+  const avEl = $('menuAvatarEl');
+  if(avEl){
+    avEl.innerHTML = renderAvatarHTML(currentUser.avatarBase64, currentUser.username, 36);
+  }
+  $('menuPname').textContent = currentUser.username || 'Kullanıcı';
+
+  const avSelect = $('gameSelectAvatar');
+  if(avSelect) avSelect.innerHTML = renderAvatarHTML(currentUser.avatarBase64, currentUser.username, 44);
+  const nameSelect = $('gameSelectName');
+  if(nameSelect) nameSelect.textContent = '@' + (currentUser.username || '');
+}
+
+/* ============================================================
+   PROFILE MODAL
+   ============================================================ */
+$('menuProfileBtn').addEventListener('click', () => {
+  $('profileModal').classList.remove('hidden');
+  updateProfileUI();
+});
+$('profileCloseBtn').addEventListener('click', () => $('profileModal').classList.add('hidden'));
+
+function updateProfileUI(){
+  if(!currentUser) return;
+  $('profileAvatarEl').innerHTML = renderAvatarHTML(currentUser.avatarBase64, currentUser.username, 100);
+  $('profileUsernameEl').textContent = '@' + currentUser.username;
+  const joined = currentUser.createdAt ? new Date(currentUser.createdAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+  $('profileJoinedEl').textContent = 'Katılım: ' + joined;
+  const friendsCount = Object.keys(currentUser.friends || {}).length;
+  $('profileFriendsCount').textContent = friendsCount;
+  const reqCount = Object.keys(currentUser.friendRequests || {}).length;
+  $('profileRequestsCount').textContent = reqCount;
+}
+
+$('avatarUploadInput').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  try{
+    toast('Fotoğraf işleniyor...');
+    const base64 = await compressImage(file, 128);
+    await db.ref('users/' + myUid).update({ avatarBase64: base64 });
+    myAvatar = base64;
+    // Also update in active room
+    if(latestRoom && roomRef){
+      try{ await roomRef.child('players/' + myUid + '/avatarBase64').set(base64); }catch(_){}
+    }
+    toast('Profil fotoğrafı güncellendi!');
+    updateMenuTopbar();
+    updateProfileUI();
+  }catch(err){
+    toast('Hata: ' + err.message);
+  }finally{
+    e.target.value = '';
+  }
+});
+
+$('logoutBtn').addEventListener('click', async () => {
+  if(!confirm('Çıkış yapmak istediğine emin misin?')) return;
+  // Leave active room
+  if(roomRef){
+    try{ await leaveRoom(); }catch(_){}
+  }
+  // Go offline
+  try{
+    await db.ref('users/' + myUid + '/online').set(false);
+    await db.ref('users/' + myUid + '/lastSeen').set(firebase.database.ServerValue.TIMESTAMP);
+  }catch(_){}
+  clearUserListeners();
+  clearPresence();
+  detachRoom();
+  myUid = null;
+  myName = '';
+  myAvatar = null;
+  currentUser = null;
+  allUsers = {};
+  localStorage.removeItem('vs_uid');
+  localStorage.removeItem('vs_name');
+  $('profileModal').classList.add('hidden');
+  $('friendsModal').classList.add('hidden');
+  $('notifContainer').innerHTML = '';
+  pendingFriendNotifs = {};
+  showScreen('auth');
+});
+
+/* ============================================================
+   FRIENDS MODAL
+   ============================================================ */
+$('friendsBtn').addEventListener('click', () => {
+  $('friendsModal').classList.remove('hidden');
+  renderFriendsList();
+  renderDiscoverList();
+  updateFriendsBadge();
+});
+$('friendsCloseBtn').addEventListener('click', () => $('friendsModal').classList.add('hidden'));
+
+document.querySelectorAll('.friends-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.friends-tab').forEach(t => t.classList.toggle('active', t === tab));
+    document.querySelectorAll('.friends-pane').forEach(p => p.classList.remove('active'));
+    const pane = $('friendsPane' + tab.dataset.tab.charAt(0).toUpperCase() + tab.dataset.tab.slice(1));
+    if(pane) pane.classList.add('active');
+  });
+});
+
+$('discoverSearch').addEventListener('input', () => renderDiscoverList());
+
+function renderFriendsList(){
+  if(!currentUser) return;
+  const container = $('friendsListEl');
+  if(!container) return;
+  const friendUids = Object.keys(currentUser.friends || {});
+  if(!friendUids.length){
+    container.innerHTML = '<div class="friends-empty">Henüz arkadaşın yok.<br>Oyuncuları Keşfet sekmesinden arkadaş ekle!</div>';
+    return;
+  }
+  const sorted = friendUids.map(uid => ({ uid, user: allUsers[uid] }))
+    .filter(x => x.user)
+    .sort((a, b) => {
+      const aOn = a.user.online ? 1 : 0;
+      const bOn = b.user.online ? 1 : 0;
+      if(aOn !== bOn) return bOn - aOn;
+      return (a.user.username || '').localeCompare(b.user.username || '');
+    });
+
+  container.innerHTML = sorted.map(({ uid, user }) => {
+    const avHTML = user.avatarBase64
+      ? `<img src="${user.avatarBase64}" alt="">`
+      : `<span>${esc((user.username || '?').charAt(0).toUpperCase())}</span>`;
+    const isOnline = user.online === true;
+    const statusTxt = isOnline ? 'Çevrimiçi' : (user.lastSeen ? 'Son görülme: ' + formatLastSeen(user.lastSeen) : 'Çevrimdışı');
+    const inviteBtn = (isOnline && latestRoom) ? `<button class="friend-action invite" data-invite="${uid}">Davet Et</button>` : '';
+    return `<div class="friend-row">
+      <div class="friend-avatar">${avHTML}<span class="friend-status-dot ${isOnline ? 'online' : ''}"></span></div>
+      <div class="friend-info">
+        <div class="friend-name">@${esc(user.username)}</div>
+        <div class="friend-sub ${isOnline ? 'online' : ''}">${statusTxt}</div>
+      </div>
+      ${inviteBtn}
+    </div>`;
+  }).join('');
+
+  container.querySelectorAll('[data-invite]').forEach(btn => {
+    btn.addEventListener('click', () => inviteFriendToRoom(btn.dataset.invite));
+  });
+}
+
+function formatLastSeen(ts){
+  if(!ts) return '—';
+  const diff = Math.floor((Date.now() - ts) / 60000);
+  if(diff < 1) return 'Az önce';
+  if(diff < 60) return diff + ' dk önce';
+  if(diff < 1440) return Math.floor(diff / 60) + ' sa önce';
+  return Math.floor(diff / 1440) + ' gün önce';
+}
+
+function renderDiscoverList(){
+  if(!currentUser) return;
+  const container = $('discoverListEl');
+  if(!container) return;
+  const q = ($('discoverSearch').value || '').toLowerCase().trim();
+  const myFriends = currentUser.friends || {};
+  const myReqs = currentUser.friendRequests || {};
+  const incoming = Object.keys(myReqs); // who sent to me
+  // Also check users who I've sent to (need to look at their friendRequests)
+  const sentTo = [];
+  Object.entries(allUsers).forEach(([uid, u]) => {
+    if(u.friendRequests && u.friendRequests[myUid]) sentTo.push(uid);
+  });
+
+  const list = Object.entries(allUsers)
+    .filter(([uid]) => uid !== myUid)
+    .filter(([uid, u]) => !q || (u.username || '').toLowerCase().includes(q))
+    .sort((a, b) => {
+      const aOn = a[1].online ? 1 : 0;
+      const bOn = b[1].online ? 1 : 0;
+      if(aOn !== bOn) return bOn - aOn;
+      return (a[1].username || '').localeCompare(b[1].username || '');
+    });
+
+  if(!list.length){
+    container.innerHTML = '<div class="friends-empty">' + (q ? 'Arama sonucu bulunamadı.' : 'Henüz başka oyuncu yok.') + '</div>';
+    return;
+  }
+
+  container.innerHTML = list.map(([uid, u]) => {
+    const avHTML = u.avatarBase64
+      ? `<img src="${u.avatarBase64}" alt="">`
+      : `<span>${esc((u.username || '?').charAt(0).toUpperCase())}</span>`;
+    const isOnline = u.online === true;
+    let actionHTML = '';
+    if(myFriends[uid]){
+      actionHTML = '<button class="friend-action done" disabled>Arkadaşsın ✓</button>';
+    }else if(sentTo.includes(uid)){
+      actionHTML = '<button class="friend-action done" disabled>İstek Gönderildi</button>';
+    }else if(incoming.includes(uid)){
+      actionHTML = '<button class="friend-action add" data-accept-from-list="' + uid + '">İsteği Kabul Et</button>';
+    }else{
+      actionHTML = '<button class="friend-action add" data-add="' + uid + '">+ Arkadaş Ekle</button>';
+    }
+    return `<div class="friend-row">
+      <div class="friend-avatar">${avHTML}<span class="friend-status-dot ${isOnline ? 'online' : ''}"></span></div>
+      <div class="friend-info">
+        <div class="friend-name">@${esc(u.username)}</div>
+        <div class="friend-sub ${isOnline ? 'online' : ''}">${isOnline ? 'Çevrimiçi' : 'Çevrimdışı'}</div>
+      </div>
+      ${actionHTML}
+    </div>`;
+  }).join('');
+
+  container.querySelectorAll('[data-add]').forEach(btn => {
+    btn.addEventListener('click', () => sendFriendRequest(btn.dataset.add));
+  });
+  container.querySelectorAll('[data-accept-from-list]').forEach(btn => {
+    btn.addEventListener('click', () => acceptFriendRequest(btn.dataset.acceptFromList));
+  });
+}
+
+async function sendFriendRequest(targetUid){
+  if(!myUid || targetUid === myUid) return;
+  try{
+    await db.ref('users/' + targetUid + '/friendRequests/' + myUid).set({
+      fromUid: myUid,
+      fromName: currentUser.username,
+      fromAvatar: currentUser.avatarBase64 || null,
+      ts: firebase.database.ServerValue.TIMESTAMP
+    });
+    toast('Arkadaşlık isteği gönderildi');
+    renderDiscoverList();
+  }catch(e){ toast('İstek gönderilemedi'); }
+}
+
+async function acceptFriendRequest(senderUid){
+  if(!myUid) return;
+  try{
+    await db.ref().update({
+      ['users/' + myUid + '/friends/' + senderUid]: true,
+      ['users/' + senderUid + '/friends/' + myUid]: true,
+      ['users/' + myUid + '/friendRequests/' + senderUid]: null
+    });
+    toast('Arkadaş eklendi!');
+    renderFriendsList();
+    renderDiscoverList();
+    updateFriendsBadge();
+  }catch(e){ toast('Kabul edilemedi'); }
+}
+
+async function rejectFriendRequest(senderUid){
+  if(!myUid) return;
+  try{
+    await db.ref('users/' + myUid + '/friendRequests/' + senderUid).remove();
+  }catch(e){}
+}
+
+function updateFriendsBadge(){
+  if(!currentUser) return;
+  const n = Object.keys(currentUser.friendRequests || {}).length;
+  const el = $('friendsBadge');
+  if(!el) return;
+  if(n > 0){ el.textContent = n; el.classList.remove('hidden'); }
+  else el.classList.add('hidden');
+}
+
+/* ============================================================
+   NOTIFICATIONS
+   ============================================================ */
+function showFriendRequestNotif(fromUid, data){
+  if(!fromUid || fromUid === myUid) return;
+  if(pendingFriendNotifs[fromUid]) return; // already shown
+  const avHTML = data.fromAvatar
+    ? `<img src="${data.fromAvatar}" alt="">`
+    : `<span>${esc((data.fromName || '?').charAt(0).toUpperCase())}</span>`;
+  const card = document.createElement('div');
+  card.className = 'notif-card';
+  card.dataset.fromUid = fromUid;
+  card.innerHTML = `
+    <div class="notif-head">
+      <div class="notif-avatar">${avHTML}</div>
+      <div class="notif-text"><b>@${esc(data.fromName)}</b> sana arkadaşlık isteği gönderdi!</div>
+    </div>
+    <div class="notif-actions">
+      <button class="notif-btn accept" data-accept="${fromUid}">✓ Kabul Et</button>
+      <button class="notif-btn reject" data-reject="${fromUid}">✕ Reddet</button>
+    </div>
+  `;
+  $('notifContainer').appendChild(card);
+  pendingFriendNotifs[fromUid] = card;
+
+  card.querySelector('[data-accept]').addEventListener('click', async () => {
+    await acceptFriendRequest(fromUid);
+    removeFriendRequestNotif(fromUid);
+  });
+  card.querySelector('[data-reject]').addEventListener('click', async () => {
+    await rejectFriendRequest(fromUid);
+    removeFriendRequestNotif(fromUid);
+  });
+
+  setTimeout(() => { if(pendingFriendNotifs[fromUid]) removeFriendRequestNotif(fromUid); }, 30000);
+}
+
+function removeFriendRequestNotif(fromUid){
+  const card = pendingFriendNotifs[fromUid];
+  if(!card) return;
+  delete pendingFriendNotifs[fromUid];
+  card.classList.add('removing');
+  setTimeout(() => card.remove(), 300);
+}
+
+const pendingInviteNotifs = {};
+function showGameInviteNotif(inviteId, data){
+  if(!data || !data.fromUid) return;
+  const gameNames = { vampir: 'Vampir-Köylü', uno: 'UNO', xoxos: 'XOX & SOS', ish: 'İsim-Şehir-Hayvan' };
+  const gameName = gameNames[data.game] || data.game;
+  const avHTML = data.fromAvatar
+    ? `<img src="${data.fromAvatar}" alt="">`
+    : `<span>${esc((data.fromName || '?').charAt(0).toUpperCase())}</span>`;
+  const card = document.createElement('div');
+  card.className = 'notif-card invite';
+  card.dataset.inviteId = inviteId;
+  card.innerHTML = `
+    <div class="notif-head">
+      <div class="notif-avatar">${avHTML}</div>
+      <div class="notif-text"><b>@${esc(data.fromName)}</b> seni <b>${esc(gameName)}</b> odasına davet etti!</div>
+    </div>
+    <div class="notif-actions">
+      <button class="notif-btn go" data-join="${inviteId}">Odaya Katıl</button>
+      <button class="notif-btn reject" data-dismiss="${inviteId}">Kapat</button>
+    </div>
+  `;
+  $('notifContainer').appendChild(card);
+  pendingInviteNotifs[inviteId] = card;
+
+  card.querySelector('[data-join]').addEventListener('click', async () => {
+    try{
+      await db.ref('users/' + myUid + '/gameInvites/' + inviteId).remove();
+      removeInviteNotif(inviteId);
+      currentGame = data.game;
+      $('gameTitle').textContent = gameNames[data.game] || 'OYUN';
+      $('loginErr').textContent = '';
+      showScreen('login');
+      // Auto-join after slight delay
+      setTimeout(async () => {
+        try{ await joinRoom(data.roomCode, myName, false); }
+        catch(e){ toast('Katılınamadı: ' + e.message); showScreen('login'); }
+      }, 300);
+    }catch(e){ toast('Katılınamadı'); }
+  });
+  card.querySelector('[data-dismiss]').addEventListener('click', async () => {
+    try{ await db.ref('users/' + myUid + '/gameInvites/' + inviteId).remove(); }catch(_){}
+    removeInviteNotif(inviteId);
+  });
+
+  setTimeout(() => { if(pendingInviteNotifs[inviteId]) removeInviteNotif(inviteId); }, 60000);
+}
+
+function removeInviteNotif(id){
+  const card = pendingInviteNotifs[id];
+  if(!card) return;
+  delete pendingInviteNotifs[id];
+  card.classList.add('removing');
+  setTimeout(() => card.remove(), 300);
+}
+
+async function inviteFriendToRoom(friendUid){
+  if(!latestRoom || !roomCode) return;
+  try{
+    const inviteId = db.ref('users/' + friendUid + '/gameInvites').push().key;
+    await db.ref('users/' + friendUid + '/gameInvites/' + inviteId).set({
+      fromUid: myUid,
+      fromName: currentUser.username,
+      fromAvatar: currentUser.avatarBase64 || null,
+      game: currentGame,
+      roomCode: roomCode,
+      ts: firebase.database.ServerValue.TIMESTAMP
+    });
+    toast('Davet gönderildi!');
+  }catch(e){ toast('Davet gönderilemedi'); }
+}
+
+/* Lobby invite button */
+$('inviteFriendsBtn').addEventListener('click', () => {
+  $('friendsModal').classList.remove('hidden');
+  document.querySelectorAll('.friends-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'list'));
+  document.querySelectorAll('.friends-pane').forEach(p => p.classList.remove('active'));
+  $('friendsPaneList').classList.add('active');
+  renderFriendsList();
+});
+
+/* ============================================================
+   GAME ROOM LOGIC (existing games)
+   ============================================================ */
+let currentGame = null;
+let roomCode = null;
+let roomRef = null;
+let msgRef = null;
+let latestRoom = null;
+let isHost = false;
+let currentPresenceGame = null;
+let isSoloRoom = false;
+
+let vampirPlayersSig = '', vampirChatSig = '', vampirRendering = false;
+let phaseProcessing = false, phaseLastAttempt = 0, hostMigrating = false;
+let unoPlayersSig = '', unoHandSig = '', unoChatSig = '', unoActionLock = false, unoTurnFixLock = false;
+let xoxSig = '', sosSelectedSym = 'S';
+let ishRendering = false, ishPhaseProcessing = false, ishPhaseLastAttempt = 0;
+let ishCurrentRoundKey = '', ishAutoSaveDone = false, ishAutoSaveInProgress = false;
+let colorPickerResolve = null;
+let currentMessages = {};
+
+/* Bot AI */
 const BOT_NAMES = ['Ali','Ayşe','Mehmet','Zeynep','Hasan','Fatma','Mustafa','Emine','Ahmet','Hatice','Hüseyin','Merve','Kerem','Elif','Deniz','Selim'];
 const BOT_LIMITS = { vampir: 12, uno: 6, xoxos: 2, ish: 8 };
 const BOT_VAMPIRE_CHAT = {
   easy: ['Bence şüpheli biri var...','Ben temizim!','Kimseye güvenemiyorum...','Bana güvenin, ben köylüyüm.'],
-  normal: ['Dün X\'e oy verdi, bence tutarsız.','Bence sessiz kalanlar şüpheli.','Dün gece çok sessizdi...','Bana kalırsa X köylü değil.'],
-  hard: ['Dün X\'e oy vermedi, bence vampir o!','Ben köylüyüm, X çok savunmacıydı.','X dün gece çok sessizdi, dikkat!','X\'in oyları tutarsız, vampir olabilir.','X hep aynı kişiye oy veriyor, organize!']
+  normal: ['Dün X\'e oy verdi, bence tutarsız.','Bence sessiz kalanlar şüpheli.','Dün gece çok sessizdi...'],
+  hard: ['Dün X\'e oy vermedi, bence vampir o!','Ben köylüyüm, X çok savunmacıydı.','X dün gece çok sessizdi, dikkat!']
 };
 const BOT_VAMPIRE_NIGHT_CHAT = {
   easy: ['Kimi avlayalım?','Sessiz olalım...'],
-  normal: ['Bugün X gitsin.','Bence en tehlikeli oyuncuyu avlayalım.'],
-  hard: ['Akıllı köylüleri avlayalım.','Bence X en tehlikeli, onu öldürelim.','X çok konuşuyor, onu susturalım.']
+  normal: ['Bugün X gitsin.','En tehlikeli oyuncuyu avlayalım.'],
+  hard: ['Akıllı köylüleri avlayalım.','X en tehlikeli, onu öldürelim.']
 };
 const BOT_WORDS = {
   isim: {
     easy: ['Ali','Ayşe','Ahmet','Aslı','Alp','Arda','Burak','Banu','Berk','Buse','Can','Ceren','Cem','Cansu','Deniz','Ece','Emre','Efe','Esra','Eren','Fatma','Funda','Gizem','Gökhan','Hande','Hakan','Hasan','Işıl','İpek','Kemal','Kerem','Kaan','Leyla','Merve','Mehmet','Mustafa','Nazlı','Onur','Özge','Pelin','Pınar','Selin','Serkan','Seda','Sinan','Tolga','Tuğçe','Tuba','Umut','Uğur','Volkan','Yasemin','Yusuf','Zeynep','Zehra'],
-    normal: ['Ali','Ayşe','Ahmet','Aslı','Alp','Aylin','Atakan','Arda','Burak','Banu','Berk','Buse','Barış','Beliz','Can','Ceren','Cem','Cansu','Ceyda','Deniz','Derya','Damla','Doruk','Ece','Emre','Ela','Efe','Esra','Eylem','Eren','Fatma','Fırat','Funda','Furkan','Gizem','Gökhan','Gamze','Gürkan','Hande','Hakan','Hasan','Hatice','Hülya','Hüseyin','Işıl','Irmak','İpek','İbrahim','İrem','İsmail','Kemal','Kerem','Kübra','Kaan','Leyla','Levent','Lale','Leman','Murat','Merve','Mehmet','Melis','Mustafa','Mine','Nazlı','Necati','Nilay','Nur','Okan','Oya','Onur','Orhan','Özge','Özlem','Ömer','Özgür','Pelin','Pınar','Polat','Rıza','Reyhan','Rana','Selin','Serkan','Seda','Serdar','Sibel','Sinan','Tolga','Tuğçe','Tuba','Taner','Umut','Uğur','Ufuk','Ulaş','Ülkü','Ümit','Ünsal','Volkan','Vildan','Vedat','Yasemin','Yusuf','Yağmur','Yavuz','Yeliz','Zeynep','Zehra','Zafer','Zeki'],
-    hard: ['Aybars','Aybüke','Baturalp','Bilgehan','Cihangir','Çağatay','Demirhan','Ebru','Efecan','Erdem','Ertan','Ferhat','Fulya','Gökçen','Görkem','Hakan','Hamdi','Hazal','Hikmet','Hüma','Ilgaz','Işık','İlayda','İlker','Koray','Korhan','Kutay','Leman','Levent','Mahir','Mansur','Mazhar','Melih','Memduh','Mert','Mesut','Mete','Mithat','Muhsin','Müfit','Nail','Necdet','Nedim','Neşe','Nihal','Nihat','Nuran','Oğuz','Oğuzhan','Okan','Oktay','Olcay','Onur','Orçun','Osman','Ozan','Özkan','Perihan','Raci','Ragıp','Recep','Refik','Remzi','Rıdvan','Rüştü','Sabri','Sait','Salih','Samet','Sami','Savaş','Sedat','Sefa','Selami','Selçuk','Sermet','Sezai','Sinan','Soner','Süleyman','Şaban','Şahin','Şener','Şükrü','Talat','Tarık','Taşkın','Tayfun','Taylan','Tekin','Timur','Tuncer','Turgut','Ufuk','Uğurcan','Ulvi','Ural','Uzay','Vahit','Vedat','Veli','Yaşar','Yavuz','Yıldırım','Yılmaz','Yücel','Zafer','Zekeriya','Zeki','Ziya']
+    normal: ['Ali','Ayşe','Ahmet','Aslı','Aylin','Atakan','Arda','Burak','Banu','Berk','Buse','Barış','Beliz','Can','Ceren','Cem','Cansu','Ceyda','Deniz','Derya','Damla','Doruk','Ece','Emre','Ela','Efe','Esra','Eylem','Eren','Fatma','Fırat','Funda','Furkan','Gizem','Gökhan','Gamze','Hande','Hakan','Hasan','Hatice','Hülya','Hüseyin','Işıl','Irmak','İpek','İbrahim','İrem','Kemal','Kerem','Kübra','Kaan','Leyla','Levent','Lale','Murat','Merve','Mehmet','Melis','Mustafa','Nazlı','Necati','Nilay','Nur','Okan','Oya','Onur','Orhan','Özge','Özlem','Ömer','Pelin','Pınar','Polat','Reyhan','Selin','Serkan','Seda','Serdar','Sibel','Sinan','Tolga','Tuğçe','Tuba','Taner','Umut','Uğur','Ufuk','Ülkü','Ümit','Volkan','Yasemin','Yusuf','Yağmur','Yavuz','Yeliz','Zeynep','Zehra','Zafer','Zeki'],
+    hard: ['Aybars','Aybüke','Baturalp','Bilgehan','Cihangir','Çağatay','Demirhan','Ebru','Efecan','Erdem','Ertan','Ferhat','Fulya','Gökçen','Görkem','Hamdi','Hazal','Hikmet','Hüma','Ilgaz','Işık','İlayda','İlker','Koray','Korhan','Kutay','Mahir','Mansur','Mazhar','Melih','Memduh','Mert','Mesut','Mete','Mithat','Muhsin','Nail','Necdet','Nedim','Neşe','Nihal','Nihat','Nuran','Oğuz','Oğuzhan','Oktay','Olcay','Orçun','Osman','Ozan','Özkan','Perihan','Raci','Ragıp','Recep','Refik','Remzi','Rıdvan','Sabri','Sait','Salih','Samet','Sami','Savaş','Sedat','Sefa','Selami','Selçuk','Sezai','Soner','Süleyman','Şaban','Şahin','Şener','Şükrü','Talat','Tarık','Tayfun','Taylan','Tekin','Timur','Tuncer','Turgut','Ural','Uzay','Vahit','Veli','Yaşar','Yavuz','Yıldırım','Yılmaz','Yücel','Zekeriya','Ziya']
   },
   sehir: {
     easy: ['Adana','Ankara','Antalya','Bursa','Denizli','Edirne','Eskişehir','Gaziantep','İstanbul','İzmir','Kayseri','Konya','Mersin','Samsun','Trabzon','Van'],
@@ -1346,8 +2494,8 @@ const BOT_WORDS = {
   },
   hayvan: {
     easy: ['aslan','ayı','at','balık','kedi','köpek','koyun','kurt','kuş','tavşan','tilki','yılan'],
-    normal: ['aslan','ayı','at','akrep','ahtapot','balık','baykuş','bufalo','böcek','bıldırcın','civciv','çita','çekirge','çakal','deve','domuz','eşek','engerek','fare','fil','flamingo','güvercin','gergedan','goril','gelincik','horoz','hipopotam','hamsi','hindi','inek','iguana','istiridye','jaguar','kedi','köpek','koyun','kurt','kuş','kartal','kertenkele','kaplan','kanguru','kunduz','karınca','kırlangıç','leylek','leopar','maymun','martı','midye','orangutan','okapi','oğlak','panda','penguen','papağan','pelikan','puma','pire','rakun','sıçan','sincap','sırtlan','şahin','şempanze','tavşan','tavuk','tilki','timsah','tukan','tırtıl','uğur böceği','uskumru','yılan','yengeç','yunus','yarasa','yıldız balığı','zürafa','zebra'],
-    hard: ['akbaba','albatros','antilop','armadillo','ayıbalığı','bayağı','bufalo','çakal','çekirge','denizatı','denizyıldızı','dingo','engerek','flamingo','gelincik','geyik','gergedan','goril','hamsi','hipopotam','iguana','istiridye','jaguar','karakulak','karıncayiyen','kertenkele','kırlangıç','koala','kokarca','kunduz','leopar','lemur','mandalina','marmoset','maymun','meerkat','midye','mongus','narwhal','okapi','orangutan','orkinos','panda','papağan','pelikan','penguen','puma','rakun','sırtlan','şempanze','tapir','tarantula','tembelhayvan','tukan','tırtıl','uakari','uğur böceği','uskumru','vaşak','vombat','yaban domuzu','yıldız balığı','zebra','zürafa']
+    normal: ['aslan','ayı','at','akrep','ahtapot','balık','baykuş','bufalo','böcek','civciv','çita','çekirge','çakal','deve','domuz','eşek','engerek','fare','fil','flamingo','güvercin','gergedan','goril','horoz','hipopotam','hamsi','hindi','inek','iguana','istiridye','jaguar','kedi','köpek','koyun','kurt','kuş','kartal','kertenkele','kaplan','kanguru','kunduz','karınca','kırlangıç','leylek','leopar','maymun','martı','midye','orangutan','okapi','oğlak','panda','penguen','papağan','pelikan','puma','pire','rakun','sıçan','sincap','sırtlan','şahin','şempanze','tavşan','tavuk','tilki','timsah','tukan','tırtıl','uskumru','yılan','yengeç','yunus','yarasa','zürafa','zebra'],
+    hard: ['akbaba','albatros','antilop','armadillo','bayağı','bufalo','çakal','çekirge','denizatı','denizyıldızı','dingo','engerek','flamingo','gelincik','geyik','gergedan','goril','hamsi','hipopotam','iguana','istiridye','jaguar','karakulak','karıncayiyen','kertenkele','kırlangıç','koala','kokarca','kunduz','leopar','lemur','marmoset','maymun','meerkat','midye','mongus','narwhal','okapi','orangutan','orkinos','panda','papağan','pelikan','penguen','puma','rakun','sırtlan','şempanze','tapir','tarantula','tembelhayvan','tukan','tırtıl','uakari','uskumru','vaşak','vombat','yıldız balığı','zebra','zürafa']
   },
   bitki: {
     easy: ['armut','elma','asma','çilek','domates','gül','limon','marul','muz','portakal','zeytin'],
@@ -1356,15 +2504,13 @@ const BOT_WORDS = {
   },
   esya: {
     easy: ['ayna','araba','anahtar','bıçak','bardak','bilgisayar','kalem','kitap','masa','sandalye','telefon','televizyon'],
-    normal: ['ayna','araba','anahtar','ampul','bıçak','bardak','battaniye','bilgisayar','bisiklet','bavul','cüzdan','cetvel','cam','cımbız','çatal','çanta','çakmak','çizme','dolap','defter','dikiş makinesi','ekmek','eldiven','etek','fener','fırça','fincan','gözlük','gitar','gemi','gömlek','havlu','halı','hırka','halter','ıslık','ip','iğne','ilaç','kalem','kaşık','kitap','koltuk','kemer','kask','lamba','leğen','makas','masa','minder','mum','numaratör','oturak','ocak','poşet','pil','perde','paten','radyo','saat','sandalye','sepet','tabak','televizyon','telefon','terlik','ütü','vazo','vantilatör','vitrin','yastık','yüzük','yatak','zarf','zil','zımba'],
-    hard: ['akordeon','balalayka','bandana','banjo','baret','baston','bateri','buzdolabı','büyüteç','çello','çeşme','daktilo','davul','dürbün','elektrikli süpürge','flüt','fotoğraf makinesi','gramofon','halı yıkama','huni','ıstampa','iskarpela','kanape','kanun','kaval','kazak','klarnet','klavye','kondüktör','korno','kumpas','lavabo','lazer metre','mandolin','matkap','mengene','metronom','mikroskop','mikser','mumluk','ney','obua','org','pergel','pervane','pipo','plak','portmanto','projektör','radyo','rendele','saksafon','semaver','sibop','sitar','şamdan','şemsiye','tabure','teleskop','termometre','termos','tornavida','trompet','tulum','tüy kalem','ud','vakum','vidalı anahtar','viyola','yay','zurna']
+    normal: ['ayna','araba','anahtar','ampul','bıçak','bardak','battaniye','bilgisayar','bisiklet','bavul','cüzdan','cetvel','cam','cımbız','çatal','çanta','çakmak','çizme','dolap','defter','ekmek','eldiven','etek','fener','fırça','fincan','gözlük','gitar','gemi','gömlek','havlu','halı','hırka','halter','ıslık','ip','iğne','ilaç','kalem','kaşık','kitap','koltuk','kemer','kask','lamba','leğen','makas','masa','minder','mum','oturak','ocak','poşet','pil','perde','paten','radyo','saat','sandalye','sepet','tabak','televizyon','telefon','terlik','ütü','vazo','vantilatör','vitrin','yastık','yüzük','yatak','zarf','zil','zımba'],
+    hard: ['akordeon','balalayka','bandana','banjo','baret','baston','bateri','buzdolabı','büyüteç','çello','çeşme','daktilo','davul','dürbün','elektrikli süpürge','flüt','fotoğraf makinesi','gramofon','huni','ıstampa','iskarpela','kanape','kanun','kaval','kazak','klarnet','klavye','kondo','korno','kumpas','lavabo','lazer metre','mandolin','matkap','mengene','metronom','mikroskop','mikser','mumluk','ney','obua','org','pergel','pervane','pipo','plak','portmanto','projektör','radyo','rendele','saksafon','semaver','sibop','sitar','şamdan','şemsiye','tabure','teleskop','termometre','termos','tornavida','trompet','tulum','ud','vakum','vidalı anahtar','viyola','yay','zurna']
   }
 };
 
 const botChatTracker = {};
-let unoBotBusy = false;
-let xoxBotBusy = false;
-let ishBotBusy = false;
+let unoBotBusy = false, xoxBotBusy = false, ishBotBusy = false;
 let vampirBotVoteLock = new Set();
 let botScheduled = new Set();
 
@@ -1387,7 +2533,7 @@ function addBot(difficulty){
   if(!avail.length){ toast('Yeterli bot adı yok'); return; }
   const name = avail[0];
   const botId = 'bot_' + Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-3);
-  const data = { name: name, connected: true, isBot: true, botDiff: difficulty || 'normal', joinedAt: now(), alive: true, role: null };
+  const data = { name, connected: true, isBot: true, botDiff: difficulty || 'normal', joinedAt: now(), alive: true, role: null, avatarBase64: null };
   if(currentGame === 'uno') data.hand = null;
   if(currentGame === 'xoxos') data.symbol = null;
   if(currentGame === 'ish'){ data.answers = null; data.totalScore = 0; data.submitted = false; }
@@ -1421,52 +2567,38 @@ async function runVampirBots(room, bots){
 
     const diff = bot.botDiff || 'normal';
     let targets;
-    if(isNight){ targets = alivePlayers.filter(([id, p]) => p.role !== 'vampir' && id !== botId); }
-    else { targets = alivePlayers.filter(([id]) => id !== botId); }
+    if(isNight) targets = alivePlayers.filter(([id, p]) => p.role !== 'vampir' && id !== botId);
+    else targets = alivePlayers.filter(([id]) => id !== botId);
     if(!targets.length) continue;
 
     let target;
-    if(diff === 'easy'){
-      target = targets[Math.floor(Math.random() * targets.length)];
-    }else if(diff === 'normal'){
+    if(diff === 'easy') target = targets[Math.floor(Math.random() * targets.length)];
+    else if(diff === 'normal'){
       const suspicious = targets.filter(([id]) => {
         const pVotes = Object.values(room.dayVotes || {});
         return pVotes.filter(v => v === id).length > 0;
       });
-      target = suspicious.length && Math.random() < 0.6
-        ? suspicious[Math.floor(Math.random() * suspicious.length)]
-        : targets[Math.floor(Math.random() * targets.length)];
+      target = suspicious.length && Math.random() < 0.6 ? suspicious[Math.floor(Math.random() * suspicious.length)] : targets[Math.floor(Math.random() * targets.length)];
     }else{
       const susScore = {};
       targets.forEach(([id]) => susScore[id] = 0);
-      Object.entries(room.dayVotes || {}).forEach(([voter, tgt]) => {
-        if(susScore[tgt] !== undefined) susScore[tgt] += 2;
-      });
-      Object.entries(room.nightVotes || {}).forEach(([voter, tgt]) => {
-        if(susScore[tgt] !== undefined) susScore[tgt] += 1;
-      });
+      Object.values(room.dayVotes || {}).forEach(tgt => { if(susScore[tgt] !== undefined) susScore[tgt] += 2; });
+      Object.values(room.nightVotes || {}).forEach(tgt => { if(susScore[tgt] !== undefined) susScore[tgt] += 1; });
       const sorted = Object.entries(susScore).sort((a,b) => b[1] - a[1]);
-      if(sorted.length && sorted[0][1] > 0){
-        target = [sorted[0][0], room.players[sorted[0][0]]];
-      }else{
-        target = targets[Math.floor(Math.random() * targets.length)];
-      }
+      target = (sorted.length && sorted[0][1] > 0) ? [sorted[0][0], room.players[sorted[0][0]]] : targets[Math.floor(Math.random() * targets.length)];
     }
     if(!target) continue;
     try{ await roomRef.child((isNight ? 'nightVotes/' : 'dayVotes/') + botId).set(target[0]); }catch(e){}
   }
 
-  const chatKey = phaseKey;
   for(const [botId, bot] of bots){
     if(bot.alive === false) continue;
-    if(botChatTracker[botId] === chatKey) continue;
+    if(botChatTracker[botId] === phaseKey) continue;
     if(Math.random() > 0.35) continue;
     if(isNight && bot.role !== 'vampir') continue;
     const diff = bot.botDiff || 'normal';
     const isVampChat = isNight && bot.role === 'vampir';
-    const pool = isVampChat
-      ? (BOT_VAMPIRE_NIGHT_CHAT[diff] || BOT_VAMPIRE_NIGHT_CHAT.normal)
-      : (BOT_VAMPIRE_CHAT[diff] || BOT_VAMPIRE_CHAT.normal);
+    const pool = isVampChat ? (BOT_VAMPIRE_NIGHT_CHAT[diff] || BOT_VAMPIRE_NIGHT_CHAT.normal) : (BOT_VAMPIRE_CHAT[diff] || BOT_VAMPIRE_CHAT.normal);
     try{
       await roomRef.child('messages').push({
         uid: botId, name: bot.name,
@@ -1474,7 +2606,7 @@ async function runVampirBots(room, bots){
         ts: firebase.database.ServerValue.TIMESTAMP,
         ch: isVampChat ? 'vampire' : 'public'
       });
-      botChatTracker[botId] = chatKey;
+      botChatTracker[botId] = phaseKey;
     }catch(e){}
   }
 }
@@ -1485,8 +2617,9 @@ async function runUnoBots(room, bots){
   if(!turn || !turn.startsWith('bot_')) return;
   const bot = room.players[turn];
   if(!bot || !bot.isBot) return;
-  if(botScheduled.has(turn + '_' + (room.deck || []).length + '_' + (bot.hand || []).length)) return;
-  botScheduled.add(turn + '_' + (room.deck || []).length + '_' + (bot.hand || []).length);
+  const key = turn + '_' + (room.deck || []).length + '_' + (bot.hand || []).length;
+  if(botScheduled.has(key)) return;
+  botScheduled.add(key);
   unoBotBusy = true;
   setTimeout(async () => {
     try{ await unoBotPlay(turn); }
@@ -1506,7 +2639,6 @@ async function unoBotPlay(botUid){
   const top = discard.length ? discard[discard.length-1] : null;
   const order = unoOrder(r);
   if(!order.length) return;
-
   const playable = botHand.map((c, i) => ({ card: c, idx: i })).filter(o => unoCanPlay(o.card, top, r.currentColor));
 
   if(!playable.length){
@@ -1519,26 +2651,22 @@ async function unoBotPlay(botUid){
       ['players/' + botUid + '/hand']: newHand,
       deck: dr.deck, discard: dr.discard,
       turn: order[i], drawnThisTurn: false,
-      lastAction: (bot.name || 'Bot') + ' kart çekti ve pas geçti'
+      lastAction: bot.name + ' kart çekti ve pas geçti'
     });
     return;
   }
 
   let chosen = playable[0];
-  const oppCounts = Object.entries(r.players)
-    .filter(([id]) => id !== botUid)
-    .map(([id, p]) => ({ id, count: (p.hand || []).length }))
-    .sort((a, b) => a.count - b.count);
+  const oppCounts = Object.entries(r.players).filter(([id]) => id !== botUid).map(([id, p]) => ({ id, count: (p.hand || []).length })).sort((a, b) => a.count - b.count);
   const lowestOpp = oppCounts[0];
 
-  if(diff === 'easy'){
-    chosen = playable[Math.floor(Math.random() * playable.length)];
-  }else if(diff === 'normal'){
+  if(diff === 'easy') chosen = playable[Math.floor(Math.random() * playable.length)];
+  else if(diff === 'normal'){
     const nonWild = playable.filter(p => p.card !== 'wild' && p.card !== 'wild4');
     chosen = nonWild.length ? nonWild[0] : playable[0];
   }else{
-    const isPenalty = c => c.endsWith('draw2') || c === 'wild4' || c.endsWith('skip') || c.endsWith('reverse');
-    const penalties = playable.filter(p => isPenalty(p.card));
+    const isPen = c => c.endsWith('draw2') || c === 'wild4' || c.endsWith('skip') || c.endsWith('reverse');
+    const penalties = playable.filter(p => isPen(p.card));
     if(lowestOpp && lowestOpp.count <= 2 && penalties.length){
       const w4 = penalties.find(p => p.card === 'wild4');
       chosen = w4 || penalties[0];
@@ -1548,17 +2676,14 @@ async function unoBotPlay(botUid){
     }
   }
 
-  const card = chosen.card;
-  const playIdx = chosen.idx;
+  const card = chosen.card, playIdx = chosen.idx;
   let chosenColor = null;
   if(card === 'wild' || card === 'wild4'){
     const counts = {r:0, y:0, g:0, b:0};
     botHand.forEach(c => { if(c !== 'wild' && c !== 'wild4') counts[c[0]]++; });
-    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    chosenColor = sorted[0][0];
+    chosenColor = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
   }
-  const newHand = botHand.slice();
-  newHand.splice(playIdx, 1);
+  const newHand = botHand.slice(); newHand.splice(playIdx, 1);
   const newDiscard = discard.concat([card]);
   let newColor = (card === 'wild' || card === 'wild4') ? chosenColor : card[0];
 
@@ -1567,7 +2692,7 @@ async function unoBotPlay(botUid){
       ['players/' + botUid + '/hand']: newHand,
       discard: newDiscard, currentColor: newColor,
       state: 'ended', winner: botUid, turn: null,
-      lastAction: (bot.name || 'Bot') + ' kazandı!'
+      lastAction: bot.name + ' kazandı!'
     });
     return;
   }
@@ -1575,8 +2700,8 @@ async function unoBotPlay(botUid){
   let unoCalled = r.unoCalled || null;
   if(newHand.length === 1){
     if(diff === 'easy' && Math.random() < 0.4){ /* forgot */ }
-    else { unoCalled = botUid; }
-  }else if(unoCalled === botUid){ unoCalled = null; }
+    else unoCalled = botUid;
+  }else if(unoCalled === botUid) unoCalled = null;
 
   let skipNext = 0, direction = r.direction || 1, nextPlayerDraw = 0;
   if(card.endsWith('skip')) skipNext = 1;
@@ -1594,8 +2719,7 @@ async function unoBotPlay(botUid){
   let nextHand = null;
   if(nextPlayerDraw > 0){
     const dr = unoDrawFromDeck(newDeck, finalDiscard, nextPlayerDraw);
-    newDeck = dr.deck;
-    finalDiscard = dr.discard;
+    newDeck = dr.deck; finalDiscard = dr.discard;
     const np = r.players[nextTurn];
     nextHand = ((np && np.hand) || []).concat(dr.drawn);
   }
@@ -1605,7 +2729,7 @@ async function unoBotPlay(botUid){
     deck: newDeck, discard: finalDiscard,
     currentColor: newColor, turn: nextTurn, direction: direction,
     drawnThisTurn: false, unoCalled: unoCalled,
-    lastAction: (bot.name || 'Bot') + ' oynadı'
+    lastAction: bot.name + ' oynadı'
   };
   if(nextHand) updates['players/' + nextTurn + '/hand'] = nextHand;
   await roomRef.update(updates);
@@ -1624,6 +2748,14 @@ async function runXoxBots(room, bots){
   }, BOT_THINK_MS);
 }
 
+const XOX_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function checkXoxWinner(board){
+  for(const line of XOX_LINES){
+    const [a,b,c] = line;
+    if(board[a] && board[a] === board[b] && board[b] === board[c]) return board[a];
+  }
+  return null;
+}
 function minimaxXox(board, depth, isMax, mySym, oppSym){
   const winner = checkXoxWinner(board);
   if(winner === mySym) return 10 - depth;
@@ -1632,32 +2764,16 @@ function minimaxXox(board, depth, isMax, mySym, oppSym){
   if(isMax){
     let best = -Infinity;
     for(let i=0;i<9;i++){
-      if(board[i] === ''){
-        board[i] = mySym;
-        best = Math.max(best, minimaxXox(board, depth+1, false, mySym, oppSym));
-        board[i] = '';
-      }
+      if(board[i] === ''){ board[i] = mySym; best = Math.max(best, minimaxXox(board, depth+1, false, mySym, oppSym)); board[i] = ''; }
     }
     return best;
   }else{
     let best = Infinity;
     for(let i=0;i<9;i++){
-      if(board[i] === ''){
-        board[i] = oppSym;
-        best = Math.min(best, minimaxXox(board, depth+1, true, mySym, oppSym));
-        board[i] = '';
-      }
+      if(board[i] === ''){ board[i] = oppSym; best = Math.min(best, minimaxXox(board, depth+1, true, mySym, oppSym)); board[i] = ''; }
     }
     return best;
   }
-}
-
-function checkXoxWinner(board){
-  for(const line of XOX_LINES){
-    const [a,b,c] = line;
-    if(board[a] && board[a] === board[b] && board[b] === board[c]) return board[a];
-  }
-  return null;
 }
 
 async function xoxBotMove(botUid){
@@ -1677,25 +2793,19 @@ async function xoxBotMove(botUid){
     const mySym = bot.symbol;
     const oppSym = mySym === 'X' ? 'O' : 'X';
     let move = -1;
-
-    if(diff === 'easy'){
-      move = empty[Math.floor(Math.random() * empty.length)];
-    }else if(diff === 'normal'){
+    if(diff === 'easy') move = empty[Math.floor(Math.random() * empty.length)];
+    else if(diff === 'normal'){
       if(Math.random() < 0.5){
         for(const line of XOX_LINES){
           const [a,b,c] = line;
           const vals = [board[a], board[b], board[c]];
-          if(vals.filter(v => v === mySym).length === 2 && vals.includes('')){
-            move = line[vals.indexOf('')]; break;
-          }
+          if(vals.filter(v => v === mySym).length === 2 && vals.includes('')){ move = line[vals.indexOf('')]; break; }
         }
         if(move < 0){
           for(const line of XOX_LINES){
             const [a,b,c] = line;
             const vals = [board[a], board[b], board[c]];
-            if(vals.filter(v => v === oppSym).length === 2 && vals.includes('')){
-              move = line[vals.indexOf('')]; break;
-            }
+            if(vals.filter(v => v === oppSym).length === 2 && vals.includes('')){ move = line[vals.indexOf('')]; break; }
           }
         }
       }
@@ -1711,7 +2821,6 @@ async function xoxBotMove(botUid){
     }
     if(move < 0) move = empty[Math.floor(Math.random() * empty.length)];
     if(move < 0) return;
-
     const newBoard = board.slice();
     newBoard[move] = mySym;
     let winner = null;
@@ -1723,20 +2832,16 @@ async function xoxBotMove(botUid){
     const updates = { board: newBoard };
     if(winner){ updates.state = 'ended'; updates.winner = winner; updates.turn = null; }
     else if(full){ updates.state = 'ended'; updates.winner = null; updates.turn = null; }
-    else { updates.turn = otherId; }
+    else updates.turn = otherId;
     await roomRef.update(updates);
   }else{
     let bestMove = null, bestSym = 'S';
-
-    if(diff === 'easy'){
-      bestMove = empty[Math.floor(Math.random() * empty.length)];
-      bestSym = Math.random() < 0.5 ? 'S' : 'O';
-    }else{
+    if(diff === 'easy'){ bestMove = empty[Math.floor(Math.random() * empty.length)]; bestSym = Math.random() < 0.5 ? 'S' : 'O'; }
+    else{
       let found = false;
       for(const cellIdx of empty){
         for(const sym of ['S','O']){
-          const test = board.slice();
-          test[cellIdx] = sym;
+          const test = board.slice(); test[cellIdx] = sym;
           if(countNewSOS(test, cellIdx) > 0){ bestMove = cellIdx; bestSym = sym; found = true; break; }
         }
         if(found) break;
@@ -1746,14 +2851,12 @@ async function xoxBotMove(botUid){
           let safeMove = null, safeSym = null;
           for(const cellIdx of empty){
             for(const sym of ['S','O']){
-              const test = board.slice();
-              test[cellIdx] = sym;
+              const test = board.slice(); test[cellIdx] = sym;
               let createsThreat = false;
               for(const nextEmpty of empty){
                 if(nextEmpty === cellIdx) continue;
                 for(const nextSym of ['S','O']){
-                  const test2 = test.slice();
-                  test2[nextEmpty] = nextSym;
+                  const test2 = test.slice(); test2[nextEmpty] = nextSym;
                   if(countNewSOS(test2, nextEmpty) > 0){ createsThreat = true; break; }
                 }
                 if(createsThreat) break;
@@ -1764,16 +2867,11 @@ async function xoxBotMove(botUid){
           }
           if(safeMove !== null){ bestMove = safeMove; bestSym = safeSym; }
         }
-        if(bestMove === null){
-          bestMove = empty[Math.floor(Math.random() * empty.length)];
-          bestSym = Math.random() < 0.5 ? 'S' : 'O';
-        }
+        if(bestMove === null){ bestMove = empty[Math.floor(Math.random() * empty.length)]; bestSym = Math.random() < 0.5 ? 'S' : 'O'; }
       }
     }
-
     if(bestMove === null) return;
-    const newBoard = board.slice();
-    newBoard[bestMove] = bestSym;
+    const newBoard = board.slice(); newBoard[bestMove] = bestSym;
     const newSos = countNewSOS(newBoard, bestMove);
     const full = newBoard.every(v => v !== '');
     const updates = { board: newBoard };
@@ -1805,12 +2903,12 @@ async function xoxBotMove(botUid){
 async function runIshBots(room, bots){
   if(ishBotBusy) return;
   if(room.phase !== 'writing' || !room.letter) return;
-  const needsSubmit = bots.filter(([id, b]) => b.submitted !== true);
-  if(!needsSubmit.length) return;
+  const needs = bots.filter(([id, b]) => b.submitted !== true);
+  if(!needs.length) return;
   ishBotBusy = true;
   try{
     const letter = room.letter.toLowerCase();
-    for(const [botId, bot] of needsSubmit){
+    for(const [botId, bot] of needs){
       const diff = bot.botDiff || 'normal';
       const answers = {};
       if(diff === 'easy'){
@@ -1818,8 +2916,7 @@ async function runIshBots(room, bots){
         fields.forEach(f => { answers[f] = pickBotWord(letter, f, 'easy'); });
       }else if(diff === 'normal'){
         const fields = ISH_FIELDS.map(f => f.key);
-        const numFields = 4 + Math.floor(Math.random() * 2);
-        shuffleArr(fields).slice(0, numFields).forEach(f => { answers[f] = pickBotWord(letter, f, 'normal'); });
+        shuffleArr(fields).slice(0, 4 + Math.floor(Math.random() * 2)).forEach(f => { answers[f] = pickBotWord(letter, f, 'normal'); });
       }else{
         ISH_FIELDS.forEach(f => { answers[f.key] = pickBotWord(letter, f.key, 'hard'); });
       }
@@ -1834,40 +2931,8 @@ async function runIshBots(room, bots){
 }
 
 /* ============================================================
-   STATE
+   PRESENCE (in-game)
    ============================================================ */
-let currentGame = null;
-let roomCode = null;
-let roomRef = null;
-let msgRef = null;
-let latestRoom = null;
-let isHost = false;
-let currentScreen = 'menu';
-let currentPresenceGame = null;
-let isSoloRoom = false;
-
-let vampirPlayersSig = '', vampirChatSig = '', vampirRendering = false;
-let phaseProcessing = false, phaseLastAttempt = 0, hostMigrating = false;
-let unoPlayersSig = '', unoHandSig = '', unoChatSig = '', unoActionLock = false, unoTurnFixLock = false;
-let xoxSig = '', sosSelectedSym = 'S';
-let ishRendering = false, ishPhaseProcessing = false, ishPhaseLastAttempt = 0;
-
-/* ISH fix: input focus koruma ve yerel state */
-let ishCurrentRoundKey = '';
-let ishAutoSaveDone = false;
-let ishAutoSaveInProgress = false;
-
-let colorPickerResolve = null;
-let currentMessages = {};
-
-function showScreen(name){
-  if(currentScreen === name) return;
-  currentScreen = name;
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const el = $('screen-' + name);
-  if(el) el.classList.add('active');
-}
-
 ['vampir','uno','xoxos','ish'].forEach(g => {
   db.ref('presence/' + g).on('value', s => {
     const n = s.exists() ? Object.keys(s.val()).length : 0;
@@ -1888,20 +2953,17 @@ async function clearPresence(){
   try{ await ref.onDisconnect().cancel(); }catch(e){}
   try{ await ref.remove(); }catch(e){}
 }
-db.ref('.info/connected').on('value', snap => {
-  if(snap.val() !== true) return;
-  if(!currentPresenceGame || !roomCode) return;
-  const ref = db.ref(`presence/${currentPresenceGame}/${myUid}`);
-  ref.onDisconnect().remove();
-  ref.set({ name: myName, room: roomCode });
-});
 
+/* ============================================================
+   MENU CARD CLICKS
+   ============================================================ */
 document.querySelectorAll('.game-card').forEach(card => {
   card.addEventListener('click', () => {
     currentGame = card.dataset.game;
     const titles = { vampir:'VAMPİR – KÖYLÜ', uno:'UNO', xoxos:'XOX & SOS', ish:'İSİM – ŞEHİR – HAYVAN' };
     $('gameTitle').textContent = titles[currentGame] || 'OYUN';
     $('loginErr').textContent = '';
+    updateMenuTopbar();
     showScreen('login');
   });
 });
@@ -1920,58 +2982,58 @@ document.querySelectorAll('#lobbyDiffRow .diff-btn').forEach(b => {
   });
 });
 
+/* ============================================================
+   ROOM HELPERS
+   ============================================================ */
 async function generateRoomCode(game){
   for(let i=0;i<20;i++){
     const c = String(Math.floor(1000 + Math.random()*9000));
     const snap = await db.ref(`rooms/${game}/${c}`).once('value');
     if(!snap.exists()) return c;
   }
-  throw new Error('Oda kodu üretilemedi, tekrar dene.');
+  throw new Error('Oda kodu üretilemedi');
 }
-async function createRoom(name, solo){
+async function createRoom(solo){
   if(!currentGame) throw new Error('Oyun seçilmedi');
   const code = await generateRoomCode(currentGame);
-  const base = { code: code, host: myUid, state: 'lobby', createdAt: firebase.database.ServerValue.TIMESTAMP };
+  const base = { code, host: myUid, state: 'lobby', createdAt: firebase.database.ServerValue.TIMESTAMP };
   if(currentGame === 'xoxos') base.mode = 'xox';
   if(solo) base.solo = true;
   await db.ref(`rooms/${currentGame}/${code}`).set(base);
-  await joinRoom(code, name, solo);
+  await joinRoom(code, solo);
 }
-async function joinRoom(code, name, solo){
+async function joinRoom(code, solo){
   if(!currentGame) throw new Error('Oyun seçilmedi');
   const ref = db.ref(`rooms/${currentGame}/${code}`);
   const snap = await ref.once('value');
-  if(!snap.exists()) throw new Error('Oda bulunamadı. Kodu kontrol et.');
+  if(!snap.exists()) throw new Error('Oda bulunamadı.');
   const room = snap.val();
   const prev = (room.players || {})[myUid];
   if(!prev){
-    if(room.state === 'playing') throw new Error('Bu odada oyun başlamış.');
-    if(room.state === 'ended') throw new Error('Bu odada oyun bitmiş.');
+    if(room.state === 'playing') throw new Error('Oyun başlamış.');
+    if(room.state === 'ended') throw new Error('Oyun bitmiş.');
     const count = Object.keys(room.players || {}).length;
     if(currentGame === 'uno' && count >= 6) throw new Error('UNO odası dolu (max 6).');
     if(currentGame === 'xoxos' && count >= 2) throw new Error('XOX odası dolu (max 2).');
     if(currentGame === 'ish' && count >= 8) throw new Error('Oda dolu (max 8).');
   }
-  const upd = { name: name, connected: true, joinedAt: (prev && prev.joinedAt) ? prev.joinedAt : firebase.database.ServerValue.TIMESTAMP };
+  const upd = { name: myName, connected: true, avatarBase64: myAvatar || null, joinedAt: (prev && prev.joinedAt) ? prev.joinedAt : firebase.database.ServerValue.TIMESTAMP };
   if(!prev){
     upd.alive = true; upd.role = null;
     if(currentGame === 'uno') upd.hand = null;
     if(currentGame === 'xoxos') upd.symbol = null;
-    if(currentGame === 'ish') { upd.answers = null; upd.totalScore = 0; upd.submitted = false; }
+    if(currentGame === 'ish'){ upd.answers = null; upd.totalScore = 0; upd.submitted = false; }
   }
   await ref.child('players/' + myUid).update(upd);
-  sessionStorage.setItem('vs_name', name);
-  myName = name;
   isSoloRoom = !!solo;
   attachRoom(code);
   if(solo){
     setTimeout(() => {
-      if(latestRoom && latestRoom.host === myUid && latestRoom.state === 'lobby'){
-        addBot(soloDiff);
-      }
+      if(latestRoom && latestRoom.host === myUid && latestRoom.state === 'lobby') addBot(soloDiff);
     }, 400);
   }
 }
+
 function attachRoom(code){
   if(roomRef){ roomRef.off(); roomRef = null; }
   if(msgRef){ msgRef.off(); msgRef = null; }
@@ -1983,6 +3045,7 @@ function attachRoom(code){
   setPresence(currentGame, code);
   showScreen('lobby');
 }
+
 function detachRoom(){
   if(roomRef){ roomRef.off(); roomRef = null; }
   if(msgRef){ msgRef.off(); msgRef = null; }
@@ -1993,10 +3056,9 @@ function detachRoom(){
   currentMessages = {}; botScheduled.clear();
   vampirBotVoteLock.clear();
   isSoloRoom = false;
-  ishCurrentRoundKey = '';
-  ishAutoSaveDone = false;
-  ishAutoSaveInProgress = false;
+  ishCurrentRoundKey = ''; ishAutoSaveDone = false; ishAutoSaveInProgress = false;
 }
+
 async function leaveRoom(){
   const ref = roomRef; const room = latestRoom;
   if(ref){
@@ -2005,7 +3067,7 @@ async function leaveRoom(){
       if(room && room.host === myUid){
         const others = Object.entries(room.players || {}).filter(([id]) => id !== myUid).sort((a,b) => (a[1].joinedAt||0) - (b[1].joinedAt||0));
         if(others.length){ await ref.child('host').set(others[0][0]); await ref.child('players/' + myUid).remove(); }
-        else { await ref.remove(); }
+        else await ref.remove();
       }else{ await ref.child('players/' + myUid).remove(); }
     }catch(e){}
   }
@@ -2063,19 +3125,26 @@ function onMessages(snap){
   else if(currentGame === 'uno') renderUnoChat(latestRoom);
 }
 
+/* ============================================================
+   LOBBY
+   ============================================================ */
 function renderLobby(room){
   $('roomCodeText').textContent = room.code || roomCode || '----';
   const players = Object.entries(room.players || {}).map(([id,p]) => Object.assign({id}, p)).sort((a,b) => (a.joinedAt||0) - (b.joinedAt||0));
   $('playerCount').textContent = players.length;
-  $('lobbyPlayers').innerHTML = players.map(p => `
+  $('lobbyPlayers').innerHTML = players.map(p => {
+    const avHTML = p.avatarBase64
+      ? `<img src="${p.avatarBase64}" alt="">`
+      : `<span>${esc((p.name||'?').charAt(0).toUpperCase())}</span>`;
+    return `
     <div class="prow ${p.id===myUid?'me':''}">
-      <div class="avatar">${esc((p.name||'?').charAt(0).toUpperCase())}</div>
+      <div class="avatar">${avHTML}</div>
       <div class="pinfo">
         <div class="pname">${esc(p.name)}${p.id===room.host?' <span class="crown">'+ICONS.crown+'</span>':''}${p.id===myUid?' <span class="you">(SEN)</span>':''}${p.isBot?' <span class="bot-tag">BOT</span>':''}</div>
       </div>
       <span class="dot-ind ${p.connected===false?'off':''}"></span>
-    </div>
-  `).join('') || '<p class="hint">Henüz kimse yok</p>';
+    </div>`;
+  }).join('') || '<p class="hint">Henüz kimse yok</p>';
 
   const isXox = currentGame === 'xoxos';
   const picker = $('xoxModePicker');
@@ -2087,18 +3156,16 @@ function renderLobby(room){
       b.disabled = !isHost || room.state !== 'lobby';
       b.onclick = async () => { if(!isHost) return; await roomRef.child('mode').set(b.dataset.mode); };
     });
-  }else{
-    picker.classList.add('hidden');
-  }
+  }else picker.classList.add('hidden');
 
   const hostNow = room.host === myUid;
   const btn = $('startBtn');
   btn.style.display = hostNow ? 'block' : 'none';
   let canStart = false, hintText = '';
-  if(currentGame === 'vampir'){ canStart = players.length >= 3; hintText = canStart ? 'Hazırsın!' : `En az 3 oyuncu gerekli (${players.length}/3)`; }
-  else if(currentGame === 'uno'){ canStart = players.length >= 2 && players.length <= 6; hintText = players.length < 2 ? `En az 2 oyuncu gerekli (${players.length}/2)` : `UNO odası: ${players.length}/6`; }
-  else if(currentGame === 'xoxos'){ canStart = players.length === 2; hintText = players.length < 2 ? `Tam 2 oyuncu gerekli (${players.length}/2)` : 'Hazırsın!'; }
-  else if(currentGame === 'ish'){ canStart = players.length >= 2 && players.length <= 8; hintText = players.length < 2 ? `En az 2 oyuncu gerekli (${players.length}/2)` : `Oda: ${players.length}/8`; }
+  if(currentGame === 'vampir'){ canStart = players.length >= 3; hintText = canStart ? 'Hazırsın!' : `En az 3 oyuncu (${players.length}/3)`; }
+  else if(currentGame === 'uno'){ canStart = players.length >= 2 && players.length <= 6; hintText = players.length < 2 ? `En az 2 oyuncu (${players.length}/2)` : `UNO odası: ${players.length}/6`; }
+  else if(currentGame === 'xoxos'){ canStart = players.length === 2; hintText = players.length < 2 ? `Tam 2 oyuncu (${players.length}/2)` : 'Hazırsın!'; }
+  else if(currentGame === 'ish'){ canStart = players.length >= 2 && players.length <= 8; hintText = players.length < 2 ? `En az 2 oyuncu (${players.length}/2)` : `Oda: ${players.length}/8`; }
   btn.disabled = !hostNow || !canStart;
   $('startHint').textContent = hostNow ? hintText : 'Oda sahibinin başlatması bekleniyor...';
 
@@ -2149,7 +3216,7 @@ async function startVampir(){
   const updates = { state: 'playing', phase: 'night', round: 1, winner: null, lastNight: null, lastDay: null, nightVotes: null, dayVotes: null, messages: null, phaseEnd: now() + NIGHT_MS };
   order.forEach((id, i) => { updates['players/' + id + '/role'] = (i < vampCount) ? 'vampir' : 'koylu'; updates['players/' + id + '/alive'] = true; });
   $('startBtn').disabled = true;
-  try{ await roomRef.update(updates); }catch(e){ toast('Oyun başlatılamadı'); $('startBtn').disabled = false; }
+  try{ await roomRef.update(updates); }catch(e){ toast('Başlatılamadı'); $('startBtn').disabled = false; }
 }
 function renderVampir(room){
   if(vampirRendering) return; vampirRendering = true;
@@ -2168,14 +3235,14 @@ function renderVampir(room){
     const hintEl = $('announce').querySelector('.a-hint'); const evEl = $('announce').querySelector('.a-event');
     let hint = '';
     if(ended) hint = ICONS.flag + '<span>Oyun sona erdi.</span>';
-    else if(me.alive === false) hint = ICONS.ghost + '<span>İzleyici modu — konuşamaz ve oy veremezsin.</span>';
-    else if(isNight) hint = (me.role === 'vampir') ? ICONS.vampire + '<span>Av zamanı! Diğer vampirlerle konuş ve kurban seç.</span>' : ICONS.zzz + '<span>Uyuyorsun... Vampirler avlanıyor.</span>';
-    else hint = ICONS.speech + '<span>Tartışma zamanı! Şüphelendiğin kişiyi as.</span>';
+    else if(me.alive === false) hint = ICONS.ghost + '<span>İzleyici modu.</span>';
+    else if(isNight) hint = (me.role === 'vampir') ? ICONS.vampire + '<span>Av zamanı!</span>' : ICONS.zzz + '<span>Uyuyorsun...</span>';
+    else hint = ICONS.speech + '<span>Tartışma zamanı!</span>';
     hintEl.innerHTML = hint;
     let ev = '';
     if(!ended){
       if(isNight){ if(room.lastDay && room.lastDay.name) ev = ICONS.scale + '<span>' + esc(room.lastDay.name) + ' asıldı — ' + (room.lastDay.role === 'vampir' ? 'Vampir' : 'Köylü') + '</span>'; }
-      else { ev = room.lastNight ? ICONS.drop + '<span>Gece ' + esc(room.lastNight) + ' öldürüldü!</span>' : ICONS.sunCloud + '<span>Gece kimse ölmedi.</span>'; }
+      else ev = room.lastNight ? ICONS.drop + '<span>Gece ' + esc(room.lastNight) + ' öldürüldü!</span>' : ICONS.sunCloud + '<span>Gece kimse ölmedi.</span>';
     }
     evEl.innerHTML = ev;
     renderVampirPlayers(room); renderVampirChat(room); updateVampirChatState(room);
@@ -2196,7 +3263,7 @@ function renderVampirPlayers(room){
     const dead = p.alive === false;
     let showRole = (p.id === myUid) || dead || ended || (amVamp && p.role === 'vampir' && me.alive !== false);
     let roleBadge = '';
-    if(showRole && p.role){ roleBadge = p.role === 'vampir' ? '<span class="badge b-vamp">' + ICONS.vampire + ' Vampir</span>' : '<span class="badge b-koylu">' + ICONS.villager + ' Köylü</span>'; }
+    if(showRole && p.role) roleBadge = p.role === 'vampir' ? '<span class="badge b-vamp">' + ICONS.vampire + ' Vampir</span>' : '<span class="badge b-koylu">' + ICONS.villager + ' Köylü</span>';
     const cnt = counts[p.id] || 0;
     const cntHtml = (showCounts && cnt) ? '<div class="vcount">' + cnt + '</div>' : '';
     let voteBtn = '';
@@ -2204,8 +3271,10 @@ function renderVampirPlayers(room){
       const validTarget = isNight ? (p.role !== 'vampir') : true;
       if(validTarget) voteBtn = '<button class="votebtn ' + (myVote === p.id ? 'active' : '') + '" data-vote="' + p.id + '">' + (myVote === p.id ? 'Oyun ✓' : 'Oy Ver') + '</button>';
     }
+    const avHTML = p.avatarBase64 ? `<img src="${p.avatarBase64}" alt="">` : `<span>${esc((p.name||'?').charAt(0).toUpperCase())}</span>`;
+    const avStyle = (showRole && p.role === 'vampir') ? 'style="background:linear-gradient(135deg,#FF1E3C,#8B0A22)"' : '';
     return '<div class="prow ' + (dead?'dead ':'') + (p.id===myUid?'me':'') + '">' +
-      '<div class="avatar ' + (showRole && p.role==='vampir' ? 'vamp' : '') + '" style="'+(showRole&&p.role==='vampir'?'background:linear-gradient(135deg,#FF1E3C,#8B0A22)':'')+'">' + esc((p.name||'?').charAt(0).toUpperCase()) + '</div>' +
+      '<div class="avatar ' + (showRole && p.role==='vampir' ? 'vamp' : '') + '" ' + avStyle + '>' + avHTML + '</div>' +
       '<div class="pinfo"><div class="pname">' + esc(p.name) + (p.id===myUid?' <span class="you">(SEN)</span>':'') + (p.isBot?' <span class="bot-tag">BOT</span>':'') + '</div>' +
       '<div class="pmeta">' + (dead ? ICONS.skull + ' Elendi ' : '') + roleBadge + '</div></div>' + cntHtml + voteBtn + '</div>';
   }).join('');
@@ -2239,8 +3308,8 @@ function updateVampirChatState(room){
   if(room.state === 'playing' && me.alive !== false){
     if(room.phase === 'night'){ if(me.role === 'vampir'){ enabled = true; ph = 'Vampirlere yaz...'; } else ph = 'Gece uyuyorsun...'; }
     else { enabled = true; ph = 'Herkesle konuş...'; }
-  }else if(room.state === 'ended'){ ph = 'Oyun bitti'; }
-  else if(me.alive === false){ ph = 'Elendin — izleyici modu'; }
+  }else if(room.state === 'ended') ph = 'Oyun bitti';
+  else if(me.alive === false) ph = 'Elendin — izleyici modu';
   input.disabled = !enabled; send.disabled = !enabled; input.placeholder = ph;
 }
 async function sendVampirMessage(){
@@ -2249,7 +3318,7 @@ async function sendVampirMessage(){
   const me = (room.players || {})[myUid]; if(!me || me.alive === false) return;
   let ch = 'public'; if(room.phase === 'night'){ if(me.role !== 'vampir') return; ch = 'vampire'; }
   input.value = '';
-  try{ await roomRef.child('messages').push({ uid: myUid, name: me.name || myName, text: text.slice(0,200), ts: firebase.database.ServerValue.TIMESTAMP, ch: ch }); }catch(e){ toast('Mesaj gönderilemedi'); }
+  try{ await roomRef.child('messages').push({ uid: myUid, name: me.name || myName, text: text.slice(0,200), ts: firebase.database.ServerValue.TIMESTAMP, ch }); }catch(e){ toast('Gönderilemedi'); }
 }
 async function endVampirNight(room){
   const players = room.players || {}; const votes = room.nightVotes || {}; const counts = {};
@@ -2287,7 +3356,7 @@ async function checkVampirPhaseEnd(){
   phaseLastAttempt = now(); phaseProcessing = true;
   try{
     const target = room.phaseEnd;
-    const res = await roomRef.child('phaseEnd').transaction(cur => { if(cur === target) return now() + 15000; return undefined; });
+    const res = await roomRef.child('phaseEnd').transaction(cur => cur === target ? now() + 15000 : undefined);
     if(!res.committed) return;
     const fresh = (await roomRef.once('value')).val(); if(!fresh || fresh.state !== 'playing') return;
     if(fresh.phase === 'night') await endVampirNight(fresh); else await endVampirDay(fresh);
@@ -2295,8 +3364,7 @@ async function checkVampirPhaseEnd(){
 }
 function showVampirWinner(room){
   const ov = $('winnerOverlay'); ov.classList.remove('hidden');
-  const winIcon = $('winnerIcon');
-  winIcon.innerHTML = room.winner === 'villagers'
+  $('winnerIcon').innerHTML = room.winner === 'villagers'
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#FFB800"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4l1.4-1.4M18 6l1.4-1.4"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="#FF1E3C"><path d="M12 2C9 8 4 12 4 16a8 8 0 0 0 16 0c0-4-5-8-8-14z"/></svg>';
   $('winnerTitle').textContent = room.winner === 'villagers' ? 'Köylüler Kazandı!' : 'Vampirler Kazandı!';
@@ -2375,79 +3443,117 @@ async function startUno(){
   let firstCard = null, idx = 0;
   while(idx < deck.length){ if(deck[idx] !== 'wild' && deck[idx] !== 'wild4'){ firstCard = deck[idx]; deck.splice(idx,1); break; } idx++; }
   if(!firstCard) firstCard = 'r5';
-  const updates = Object.assign({}, playersUpd, { state: 'playing', deck: deck, discard: [firstCard], currentColor: firstCard[0], turn: ids[0], direction: 1, unoCalled: null, winner: null, drawnThisTurn: false, lastAction: 'Oyun başladı!', messages: null });
+  const updates = Object.assign({}, playersUpd, { state: 'playing', deck, discard: [firstCard], currentColor: firstCard[0], turn: ids[0], direction: 1, unoCalled: null, winner: null, drawnThisTurn: false, lastAction: 'Oyun başladı!', messages: null });
   $('startBtn').disabled = true;
-  try{ await roomRef.update(updates); }catch(e){ toast('Oyun başlatılamadı'); $('startBtn').disabled = false; }
+  try{ await roomRef.update(updates); }catch(e){ toast('Başlatılamadı'); $('startBtn').disabled = false; }
 }
 
 const COLOR_NAMES = { r: 'KIRMIZI', y: 'SARI', g: 'YEŞİL', b: 'MAVİ' };
+const OPP_POSITIONS = {
+  1: [{ top: '12%', left: '50%' }],
+  2: [{ top: '12%', left: '22%' }, { top: '12%', left: '78%' }],
+  3: [{ top: '18%', left: '15%' }, { top: '8%', left: '50%' }, { top: '18%', left: '85%' }],
+  4: [{ top: '22%', left: '10%' }, { top: '8%', left: '33%' }, { top: '8%', left: '67%' }, { top: '22%', left: '90%' }],
+  5: [{ top: '28%', left: '8%' }, { top: '12%', left: '25%' }, { top: '5%', left: '50%' }, { top: '12%', left: '75%' }, { top: '28%', left: '92%' }]
+};
 
 function renderUno(room){
-  const me = (room.players || {})[myUid] || {}; const myTurn = room.turn === myUid; const ended = room.state === 'ended';
+  const me = (room.players || {})[myUid] || {};
+  const myTurn = room.turn === myUid;
+  const ended = room.state === 'ended';
   const currentTurnP = (room.players || {})[room.turn];
   $('unoRoomCode').textContent = roomCode;
 
-  const banner = $('unoTurnBanner');
-  const bnName = $('unoTurnName');
-  const bnSub = $('unoTurnSub');
-  const bnIcon = $('unoTurnIcon');
-  banner.className = 'uno-turn-banner';
-  if(ended){
-    banner.classList.add('ended');
-    bnName.textContent = 'Oyun Bitti';
-    bnSub.textContent = 'Sonuçlar açıklanıyor';
-    bnIcon.innerHTML = ICONS.flag;
-  }else if(myTurn){
-    bnName.textContent = 'SIRA SENDE!';
-    bnSub.textContent = 'Ortadaki karta uygun bir kart seç veya deste çek';
-    bnIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
-  }else if(currentTurnP){
-    const isBot = currentTurnP.isBot;
-    banner.classList.add(isBot ? 'bot' : 'waiting');
-    bnName.innerHTML = 'Sıra: ' + esc(currentTurnP.name) + (isBot ? ' (BOT)' : '') + ' <span class="tb-dots"><span></span><span></span><span></span></span>';
-    bnSub.textContent = isBot ? 'Bot düşünüyor...' : 'Oyuncu oynuyor...';
-    bnIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-  }
+  // Turn pill
+  const pill = $('unoTurnPill');
+  pill.className = 'uno-turn-pill';
+  if(ended){ pill.classList.add('ended'); pill.textContent = 'Oyun Bitti'; }
+  else if(myTurn){ pill.textContent = 'SIRA SENDE!'; }
+  else if(currentTurnP){ pill.classList.add('waiting'); pill.textContent = 'Sıra: ' + (currentTurnP.isBot ? '🤖 ' : '') + currentTurnP.name + '...'; }
 
-  const discard = room.discard || []; const top = discard.length ? discard[discard.length-1] : null;
+  // Direction ring
+  const dirRing = $('unoDirRing');
+  dirRing.classList.toggle('ccw', (room.direction || 1) === -1);
+
+  // Color badge
+  const cb = room.currentColor || 'r';
+  const colorInd = $('unoColorInd');
+  colorInd.className = 'uno-color-ind ' + cb;
+  $('unoColorTxt').textContent = COLOR_NAMES[cb] || '—';
+
+  // Deck btn
+  const deckBtn = $('unoDeckBtn');
+  deckBtn.disabled = !myTurn || ended || room.drawnThisTurn === true;
+
+  // Discard pile
+  const discard = room.discard || [];
   const discEl = $('unoDiscard');
-  if(top) discEl.innerHTML = unoCardFaceHTML(top, false); else discEl.innerHTML = '';
+  if(discard.length){
+    const top = discard[discard.length-1];
+    const prev1 = discard.length > 1 ? discard[discard.length-2] : null;
+    const prev2 = discard.length > 2 ? discard[discard.length-3] : null;
+    let html = '';
+    if(prev2) html += unoCardFaceHTML(prev2, false).replace('class="uno-card', 'class="uno-card rot2').replace('">', '">').replace('uno-card rot2', 'uno-card rot2');
+    if(prev1) html += unoCardFaceHTML(prev1, false).replace(/uno-card /, 'uno-card rot1 ');
+    html += unoCardFaceHTML(top, false).replace(/uno-card /, 'uno-card top ');
+    discEl.innerHTML = html;
+  }else discEl.innerHTML = '';
 
-  const colorBadge = $('unoColorBadge');
-  const cbColor = room.currentColor || 'r';
-  colorBadge.className = 'uno-color-badge ' + cbColor;
-  $('unoColorTxt').textContent = 'AKTİF RENK: ' + (COLOR_NAMES[cbColor] || '—');
+  // Opponents
+  renderUnoOpponents(room);
 
-  const deckBtn = $('unoDeckBtn'); deckBtn.disabled = !myTurn || ended || room.drawnThisTurn === true;
-
-  const sig = JSON.stringify([room.players, room.turn, room.state]);
-  if(sig !== unoPlayersSig){
-    unoPlayersSig = sig;
-    const order = Object.keys(room.players || {}).sort((a,b) => (room.players[a].joinedAt||0) - (room.players[b].joinedAt||0));
-    $('unoPlayers').innerHTML = order.map(id => {
-      const p = room.players[id]; const isTurn = id === room.turn && !ended;
-      return '<div class="uno-player ' + (isTurn ? 'turn ' : '') + (id === myUid ? 'me' : '') + '"><span class="uno-pname">' + esc(p.name) + (p.isBot ? ' 🤖' : '') + '</span><span class="uno-pcount">' + ((p.hand || []).length) + '<small>KART</small></span></div>';
-    }).join('');
-  }
-
+  // Hand
   const myHand = me.hand || [];
-  const handSig = JSON.stringify([myHand, myTurn, ended, top, room.currentColor]);
+  const handSig = JSON.stringify([myHand, myTurn, ended, discard[discard.length-1], room.currentColor]);
   if(handSig !== unoHandSig){
     unoHandSig = handSig;
-    const wrap = $('unoHand').parentElement; const sl = wrap ? wrap.scrollLeft : 0;
+    const wrap = $('unoHand').parentElement;
+    const sl = wrap ? wrap.scrollLeft : 0;
+    const top = discard.length ? discard[discard.length-1] : null;
     $('unoHand').innerHTML = myHand.map((card, i) => {
       const playable = !ended && myTurn && unoCanPlay(card, top, room.currentColor);
-      return '<div class="uno-card-wrap" data-idx="' + i + '">' + unoCardFaceHTML(card, playable) + '</div>';
+      return '<div class="uno-card-wrap ' + (playable ? 'playable' : '') + '" data-idx="' + i + '">' + unoCardFaceHTML(card, playable) + '</div>';
     }).join('');
     $('unoHand').querySelectorAll('.uno-card-wrap').forEach(el => { el.onclick = () => unoTryPlay(parseInt(el.dataset.idx,10)); });
     if(wrap) wrap.scrollLeft = sl;
   }
 
-  const unoBtn = $('unoUnoBtn'); const showUno = !ended && myTurn && myHand.length === 2 && room.unoCalled !== myUid; unoBtn.classList.toggle('hidden', !showUno);
-  const passBtn = $('unoPassBtn'); const showPass = !ended && myTurn && room.drawnThisTurn === true; passBtn.classList.toggle('hidden', !showPass);
+  // UNO / Pass buttons
+  const showUno = !ended && myTurn && myHand.length === 2 && room.unoCalled !== myUid;
+  $('unoUnoBtn').classList.toggle('hidden', !showUno);
+  const showPass = !ended && myTurn && room.drawnThisTurn === true;
+  $('unoPassBtn').classList.toggle('hidden', !showPass);
+
   renderUnoChat(room);
   if(ended && room.winner) showUnoWinner(room); else $('winnerOverlay').classList.add('hidden');
 }
+
+function renderUnoOpponents(room){
+  const container = $('unoOpponents');
+  const others = Object.entries(room.players || {}).filter(([id]) => id !== myUid).sort((a,b) => (a[1].joinedAt||0) - (b[1].joinedAt||0));
+  const n = others.length;
+  if(!n){ container.innerHTML = ''; return; }
+  const positions = OPP_POSITIONS[n] || OPP_POSITIONS[5].slice(0, n);
+  const ended = room.state === 'ended';
+
+  container.innerHTML = others.map(([uid, p], i) => {
+    const pos = positions[i] || { top: '10%', left: '50%' };
+    const isTurn = room.turn === uid && !ended;
+    const style = `top:${pos.top};left:${pos.left};transform:translate(-50%,-50%)`;
+    const avHTML = p.avatarBase64 ? `<img src="${p.avatarBase64}" alt="">` : `<span>${esc((p.name||'?').charAt(0).toUpperCase())}</span>`;
+    const cardCount = (p.hand || []).length;
+    const miniCount = Math.min(cardCount, 5);
+    let minis = '';
+    for(let k=0;k<miniCount;k++) minis += '<div class="uno-mini back"></div>';
+    return `<div class="uno-opp ${isTurn ? 'turn' : ''}" style="${style}">
+      <div class="uno-opp-avatar-wrap"><div class="uno-opp-avatar">${avHTML}</div></div>
+      <div class="uno-opp-name">${esc(p.name)}${p.isBot ? ' 🤖' : ''}</div>
+      <div class="uno-opp-cards">${minis}</div>
+      <div class="uno-opp-count">${cardCount} kart</div>
+    </div>`;
+  }).join('');
+}
+
 function renderUnoChat(room){
   const chat = $('unoChat'); if(!chat) return;
   const arr = Object.entries(currentMessages).map(([id,m]) => Object.assign({id}, m)).sort((a,b) => (a.ts||0) - (b.ts||0));
@@ -2465,7 +3571,7 @@ async function sendUnoMessage(){
   const input = $('unoChatInput'); const text = input.value.trim(); if(!text) return;
   const room = latestRoom; if(!room || !room.players || !room.players[myUid]) return;
   input.value = '';
-  try{ await roomRef.child('messages').push({ uid: myUid, name: room.players[myUid].name || myName, text: text.slice(0,100), ts: firebase.database.ServerValue.TIMESTAMP }); }catch(e){ toast('Mesaj gönderilemedi'); }
+  try{ await roomRef.child('messages').push({ uid: myUid, name: room.players[myUid].name || myName, text: text.slice(0,100), ts: firebase.database.ServerValue.TIMESTAMP }); }catch(e){ toast('Gönderilemedi'); }
 }
 function askColor(){
   return new Promise(resolve => { colorPickerResolve = resolve; $('colorPicker').classList.remove('hidden'); });
@@ -2501,8 +3607,8 @@ async function unoExecutePlay(cardIndex, card, chosenColor){
   }
   let unoCalled = room.unoCalled || null; let penaltyInfo = '';
   if(newHand.length === 1){ if(unoCalled !== myUid){ const dr = unoDrawFromDeck(room.deck, newDiscard, 2); newHand.push(...dr.drawn); penaltyInfo = ' (UNO demedi +2)'; } }
-  else if(unoCalled === myUid){ unoCalled = null; }
-  let skipNext = 0; let direction = room.direction || 1; let nextPlayerDraw = 0; let action = me.name + ' ' + unoCardLabel(card) + ' oynadı';
+  else if(unoCalled === myUid) unoCalled = null;
+  let skipNext = 0; let direction = room.direction || 1; let nextPlayerDraw = 0; let action = me.name + ' ' + unoCardLabel(card);
   if(card.endsWith('skip')){ skipNext = 1; action += ' (Pas)'; }
   else if(card.endsWith('reverse')){ direction = -direction; action += ' (Yön Değiştir)'; if(order.length === 2) skipNext = 1; }
   else if(card.endsWith('draw2')){ nextPlayerDraw = 2; skipNext = 1; action += ' (+2)'; }
@@ -2516,9 +3622,8 @@ async function unoExecutePlay(cardIndex, card, chosenColor){
   if(nextPlayerDraw > 0){
     const dr = unoDrawFromDeck(newDeck, finalDiscard, nextPlayerDraw); newDeck = dr.deck; finalDiscard = dr.discard;
     const np = room.players[nextTurn]; nextPlayerHand = ((np && np.hand) || []).concat(dr.drawn);
-    action += ' → ' + (np ? np.name : '?') + ' +' + nextPlayerDraw;
   }
-  const updates = { ['players/' + myUid + '/hand']: newHand, deck: newDeck, discard: finalDiscard, currentColor: newColor, turn: nextTurn, direction: direction, unoCalled: unoCalled, drawnThisTurn: false, lastAction: action };
+  const updates = { ['players/' + myUid + '/hand']: newHand, deck: newDeck, discard: finalDiscard, currentColor: newColor, turn: nextTurn, direction, unoCalled, drawnThisTurn: false, lastAction: action };
   if(nextPlayerHand) updates['players/' + nextTurn + '/hand'] = nextPlayerHand;
   await roomRef.update(updates);
 }
@@ -2532,11 +3637,11 @@ async function unoDrawCard(){
     const snap = await roomRef.once('value'); const r = snap.val();
     if(!r || r.state !== 'playing') return; if(r.turn !== myUid) return toast('Sıra değişti');
     const me = r.players[myUid]; if(!me) return;
-    const dr = unoDrawFromDeck(r.deck, r.discard, 1); if(!dr.drawn.length){ toast('Deste boş, kart yok'); return; }
+    const dr = unoDrawFromDeck(r.deck, r.discard, 1); if(!dr.drawn.length){ toast('Deste boş'); return; }
     const drawn = dr.drawn[0]; const newHand = (me.hand || []).concat([drawn]);
     const discard = r.discard || []; const top = discard.length ? discard[discard.length-1] : null;
     const playable = unoCanPlay(drawn, top, r.currentColor);
-    if(playable){ await roomRef.update({ ['players/' + myUid + '/hand']: newHand, deck: dr.deck, discard: dr.discard, drawnThisTurn: true, lastAction: me.name + ' kart çekti (oynanabilir)' }); }
+    if(playable){ await roomRef.update({ ['players/' + myUid + '/hand']: newHand, deck: dr.deck, discard: dr.discard, drawnThisTurn: true, lastAction: me.name + ' kart çekti' }); }
     else{
       const order = unoOrder(r); if(!order.length) return;
       let idx = order.indexOf(myUid); const dir = r.direction || 1;
@@ -2602,13 +3707,11 @@ async function fixStuckUnoTurn(room){
 /* ============================================================
    XOX & SOS
    ============================================================ */
-const XOX_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-
 async function startXox(){
   const room = latestRoom; if(!room || room.host !== myUid || room.state !== 'lobby') return;
   const ids = Object.keys(room.players || {}); if(ids.length !== 2) return;
   const mode = room.mode || 'xox';
-  const updates = { state: 'playing', mode: mode, winner: null, messages: null, turn: ids[0] };
+  const updates = { state: 'playing', mode, winner: null, messages: null, turn: ids[0] };
   if(mode === 'xox'){
     updates.board = Array(9).fill('');
     updates['players/' + ids[0] + '/symbol'] = 'X';
@@ -2621,37 +3724,26 @@ async function startXox(){
   updates['players/' + ids[0] + '/score'] = 0;
   updates['players/' + ids[1] + '/score'] = 0;
   $('startBtn').disabled = true;
-  try{ await roomRef.update(updates); }catch(e){ toast('Oyun başlatılamadı'); $('startBtn').disabled = false; }
+  try{ await roomRef.update(updates); }catch(e){ toast('Başlatılamadı'); $('startBtn').disabled = false; }
 }
-
 function renderXox(room){
   const sig = JSON.stringify([room.board, room.turn, room.state, room.winner, room.mode, room.players]);
   if(sig === xoxSig) return; xoxSig = sig;
-
   const mode = room.mode || 'xox';
   const me = (room.players || {})[myUid] || {};
   const ended = room.state === 'ended';
   const isSos = mode === 'sos';
-
   $('xoxPhasePill').innerHTML = isSos
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M10 12h4"/></svg> SOS'
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l6 6M12 6l-6 6M18 6l-6 6M12 6l6 6"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/></svg> XOX';
-
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l6 6M12 6l-6 6M18 6l-6 6M12 6l6 6"/></svg> XOX';
   const players = Object.entries(room.players || {}).map(([id,p]) => Object.assign({id}, p));
   const meP = players.find(p => p.id === myUid);
   const opP = players.find(p => p.id !== myUid);
-
   $('xoxSub').textContent = 'Oda ' + roomCode + ' · ' + (isSos ? 'Puanlı Mod' : 'Klasik Mod');
-
-  if(isSos){
-    $('xoxScoreTimer').textContent = (meP ? (meP.score||0) : 0) + ' - ' + (opP ? (opP.score||0) : 0);
-  }else{
-    $('xoxScoreTimer').textContent = '3×3';
-  }
-
+  if(isSos) $('xoxScoreTimer').textContent = (meP ? (meP.score||0) : 0) + ' - ' + (opP ? (opP.score||0) : 0);
+  else $('xoxScoreTimer').textContent = '3×3';
   const isMyTurn = room.turn === myUid && !ended;
   const sym = isSos ? (sosSelectedSym || 'S') : (meP ? meP.symbol : 'X');
-
   let statusHTML = '';
   if(ended){
     if(isSos){
@@ -2659,73 +3751,49 @@ function renderXox(room){
       const opScore = opP ? (opP.score||0) : 0;
       const win = room.winner === myUid;
       const draw = !room.winner;
-      statusHTML = '<span style="color:' + (draw ? 'var(--muted)' : win ? 'var(--mint)' : 'var(--crimson)') + ';font-weight:900;">' +
-        (draw ? 'Berabere!' : win ? 'Kazandın!' : 'Kaybettin') + '</span>' +
-        '<span class="pts-pill" style="margin-left:auto">' + myScore + ' - ' + opScore + '</span>';
+      statusHTML = '<span style="color:' + (draw ? 'var(--muted)' : win ? 'var(--mint)' : 'var(--crimson)') + ';font-weight:900;">' + (draw ? 'Berabere!' : win ? 'Kazandın!' : 'Kaybettin') + '</span><span class="pts-pill" style="margin-left:auto">' + myScore + ' - ' + opScore + '</span>';
     }else{
-      const win = room.winner === myUid;
-      const draw = !room.winner;
-      statusHTML = '<span style="color:' + (draw ? 'var(--muted)' : win ? 'var(--mint)' : 'var(--crimson)') + ';font-weight:900;">' +
-        (draw ? 'Berabere!' : win ? 'Kazandın!' : 'Kaybettin') + '</span>';
+      const win = room.winner === myUid; const draw = !room.winner;
+      statusHTML = '<span style="color:' + (draw ? 'var(--muted)' : win ? 'var(--mint)' : 'var(--crimson)') + ';font-weight:900;">' + (draw ? 'Berabere!' : win ? 'Kazandın!' : 'Kaybettin') + '</span>';
     }
   }else if(isMyTurn){
-    statusHTML = '<span style="color:var(--mint);font-weight:900;">Sıra sende!</span>' +
-      (isSos ? '<span class="pts-pill me" style="margin-left:auto">Harf: ' + sym + '</span>' : '');
+    statusHTML = '<span style="color:var(--mint);font-weight:900;">Sıra sende!</span>' + (isSos ? '<span class="pts-pill me" style="margin-left:auto">Harf: ' + sym + '</span>' : '');
   }else{
     const oppName = opP ? (opP.name + (opP.isBot ? ' (BOT)' : '')) : '?';
-    statusHTML = '<span style="color:var(--muted);font-weight:700;">Sıra: ' + esc(oppName) + '</span>' +
-      (isSos ? '<span class="pts-pill" style="margin-left:auto">' + (meP?(meP.score||0):0) + ' Puan</span>' : '');
+    statusHTML = '<span style="color:var(--muted);font-weight:700;">Sıra: ' + esc(oppName) + '</span>' + (isSos ? '<span class="pts-pill" style="margin-left:auto">' + (meP?(meP.score||0):0) + ' Puan</span>' : '');
   }
   $('xoxStatus').innerHTML = statusHTML;
-
   const sosControls = $('sosControls');
   const sosHint = $('sosModeHint');
   if(isSos && !ended){
-    sosControls.style.display = 'grid';
-    sosHint.style.display = 'block';
+    sosControls.style.display = 'grid'; sosHint.style.display = 'block';
     sosHint.textContent = isMyTurn ? 'Harf seç, sonra boş kutuya dokun' : 'Rakibin oynuyor...';
-    sosControls.querySelectorAll('.sos-sym-btn').forEach(b => {
-      b.disabled = !isMyTurn;
-      b.classList.toggle('active', b.dataset.sym === sym);
-    });
-  }else{
-    sosControls.style.display = 'none';
-    sosHint.style.display = 'none';
-  }
-
+    sosControls.querySelectorAll('.sos-sym-btn').forEach(b => { b.disabled = !isMyTurn; b.classList.toggle('active', b.dataset.sym === sym); });
+  }else{ sosControls.style.display = 'none'; sosHint.style.display = 'none'; }
   const xoxBoard = $('xoxBoard');
   const sosBoard = $('sosBoard');
   xoxBoard.classList.toggle('hidden', isSos);
   sosBoard.classList.toggle('hidden', !isSos);
-
   if(!isSos){
     xoxBoard.innerHTML = (room.board || []).map((v, i) => {
-      const filled = v !== '';
       const cls = ['xox-cell'];
-      if(filled) cls.push('filled');
-      if(v === 'X') cls.push('x');
-      else if(v === 'O') cls.push('o');
-      if(room.winner && XOX_LINES.some(line => line.includes(i))) {
-        const wP = room.players && room.players[room.winner];
-        if(wP && wP.symbol === v) cls.push('win');
-      }
+      if(v !== '') cls.push('filled');
+      if(v === 'X') cls.push('x'); else if(v === 'O') cls.push('o');
+      if(room.winner && XOX_LINES.some(line => line.includes(i))){ const wP = room.players && room.players[room.winner]; if(wP && wP.symbol === v) cls.push('win'); }
       return '<div class="' + cls.join(' ') + '" data-idx="' + i + '">' + (v || '') + '</div>';
     }).join('');
     xoxBoard.querySelectorAll('.xox-cell').forEach(el => { el.onclick = () => xoxCellClick(parseInt(el.dataset.idx,10)); });
   }else{
     sosBoard.innerHTML = (room.board || []).map((v, i) => {
       const cls = ['xox-cell'];
-      if(v === 'S') cls.push('s');
-      else if(v === 'O') cls.push('o-sos');
+      if(v === 'S') cls.push('s'); else if(v === 'O') cls.push('o-sos');
       if(v !== '') cls.push('filled');
       return '<div class="' + cls.join(' ') + '" data-idx="' + i + '" style="font-size:16px;border-radius:7px;">' + (v || '') + '</div>';
     }).join('');
     sosBoard.querySelectorAll('.xox-cell').forEach(el => { el.onclick = () => sosCellClick(parseInt(el.dataset.idx,10)); });
   }
-
   if(ended) showXoxWinner(room); else $('winnerOverlay').classList.add('hidden');
 }
-
 async function xoxCellClick(idx){
   const room = latestRoom; if(!room || room.state !== 'playing' || room.mode !== 'xox') return;
   if(room.turn !== myUid) return;
@@ -2742,10 +3810,9 @@ async function xoxCellClick(idx){
   const updates = { board: newBoard };
   if(winner){ updates.state = 'ended'; updates.winner = winner; updates.turn = null; }
   else if(full){ updates.state = 'ended'; updates.winner = null; updates.turn = null; }
-  else { updates.turn = otherId; }
+  else updates.turn = otherId;
   try{ await roomRef.update(updates); }catch(e){ toast('Hamle yapılamadı'); }
 }
-
 async function sosCellClick(idx){
   const room = latestRoom; if(!room || room.state !== 'playing' || room.mode !== 'sos') return;
   if(room.turn !== myUid) return;
@@ -2760,32 +3827,15 @@ async function sosCellClick(idx){
   if(newSos > 0){
     updates['players/' + myUid + '/score'] = ((me && me.score) || 0) + newSos;
     updates.turn = myUid;
-    if(full){
-      const p2 = room.players[otherId];
-      const s1 = (me && me.score || 0) + newSos;
-      const s2 = (p2 && p2.score) || 0;
-      updates.state = 'ended';
-      updates.turn = null;
-      updates.winner = s1 > s2 ? myUid : s2 > s1 ? otherId : null;
-    }
+    if(full){ const p2 = room.players[otherId]; const s1 = (me && me.score || 0) + newSos; const s2 = (p2 && p2.score) || 0; updates.state = 'ended'; updates.turn = null; updates.winner = s1 > s2 ? myUid : s2 > s1 ? otherId : null; }
   }else{
     updates.turn = otherId;
-    if(full){
-      const p2 = room.players[otherId];
-      const s1 = (me && me.score) || 0;
-      const s2 = (p2 && p2.score) || 0;
-      updates.state = 'ended';
-      updates.turn = null;
-      updates.winner = s1 > s2 ? myUid : s2 > s1 ? otherId : null;
-    }
+    if(full){ const p2 = room.players[otherId]; const s1 = (me && me.score) || 0; const s2 = (p2 && p2.score) || 0; updates.state = 'ended'; updates.turn = null; updates.winner = s1 > s2 ? myUid : s2 > s1 ? otherId : null; }
   }
   try{ await roomRef.update(updates); }catch(e){ toast('Hamle yapılamadı'); }
 }
-
 function countNewSOS(board, placedIdx){
-  const size = 7;
-  const r = Math.floor(placedIdx / size);
-  const c = placedIdx % size;
+  const size = 7; const r = Math.floor(placedIdx / size); const c = placedIdx % size;
   const dirs = [[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];
   let count = 0;
   for(const [dr, dc] of dirs){
@@ -2800,319 +3850,194 @@ function countNewSOS(board, placedIdx){
   }
   return count;
 }
-
 function showXoxWinner(room){
   const ov = $('winnerOverlay'); ov.classList.remove('hidden');
-  const isSos = room.mode === 'sos';
-  const w = room.winner;
-  const wp = w ? room.players[w] : null;
-
+  const isSos = room.mode === 'sos'; const w = room.winner; const wp = w ? room.players[w] : null;
   $('winnerIcon').innerHTML = w
-    ? '<svg viewBox="0 0 24 24" fill="#FFB800"><path d="M20 6h-3V4H7v2H4v4c0 2 2 4 4 4h1c.5 2 2 3 3 3v3H8v2h8v-2h-4v-3c1 0 2.5-1 3-3h1c2 0 4-2 4-4V6zM6 10V8h2v4H6v-2zm12 0h-2V8h2v2z"/></svg>'
-    : '<svg viewBox="0 0 24 24" fill="#6E7689"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1 15H9V8h2v9zm4 0h-2V8h2v9z"/></svg>';
-
+    ? '<svg viewBox="0 0 24 24" fill="#FFB800"><path d="M20 6h-3V4H7v2H4v4c0 2 2 4 4 4h1c.5 2 2 3 3 3v3H8v2h8v-2h-4v-3c1 0 2.5-1 3-3h1c2 0 4-2 4-4V6z"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="#6E7689"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/></svg>';
   $('winnerTitle').textContent = w ? (wp ? wp.name + ' Kazandı!' : 'Kazanan') : 'Berabere!';
   $('winnerSub').textContent = room.host === myUid ? 'Tekrar oynamak için sıfırla.' : 'Oda sahibi sıfırlayabilir.';
-
   const players = Object.entries(room.players || {}).map(([id,p]) => Object.assign({id}, p)).sort((a,b) => (a.joinedAt||0) - (b.joinedAt||0));
   $('winnerRoles').innerHTML = players.map(p => {
-    const isW = p.id === w;
-    const scoreTxt = isSos ? ((p.score||0) + ' puan') : (p.symbol || '');
-    return '<div class="wrow ' + (isW ? '' : 'dead') + '">' +
-      '<span>' + (isW ? ICONS.trophy : ICONS.villager) + ' ' + esc(p.name) + (p.isBot ? ' <span class="bot-tag">BOT</span>' : '') + '</span>' +
-      '<span class="badge b-koylu">' + esc(scoreTxt) + '</span>' +
-    '</div>';
+    const isW = p.id === w; const scoreTxt = isSos ? ((p.score||0) + ' puan') : (p.symbol || '');
+    return '<div class="wrow ' + (isW ? '' : 'dead') + '"><span>' + (isW ? ICONS.trophy : ICONS.villager) + ' ' + esc(p.name) + (p.isBot ? ' <span class="bot-tag">BOT</span>' : '') + '</span><span class="badge b-koylu">' + esc(scoreTxt) + '</span></div>';
   }).join('');
-
   $('restartBtn').style.display = room.host === myUid ? 'block' : 'none';
   $('restartBtn').onclick = restartXox;
 }
-
 async function restartXox(){
   const room = latestRoom; if(!room || room.host !== myUid) return;
   const updates = { state: 'lobby', board: null, turn: null, winner: null, messages: null };
-  Object.keys(room.players || {}).forEach(id => {
-    updates['players/' + id + '/symbol'] = null;
-    updates['players/' + id + '/score'] = 0;
-  });
+  Object.keys(room.players || {}).forEach(id => { updates['players/' + id + '/symbol'] = null; updates['players/' + id + '/score'] = 0; });
   try{ await roomRef.update(updates); }catch(e){ toast('Sıfırlanamadı'); }
 }
-
 document.querySelectorAll('.sos-sym-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    sosSelectedSym = b.dataset.sym;
-    if(latestRoom && currentGame === 'xoxos'){ xoxSig = ''; renderXox(latestRoom); }
-  });
+  b.addEventListener('click', () => { sosSelectedSym = b.dataset.sym; if(latestRoom && currentGame === 'xoxos'){ xoxSig = ''; renderXox(latestRoom); } });
 });
 
 /* ============================================================
-   İSİM ŞEHİR HAYVAN  (FOCUS-SAFE RENDER)
+   İSİM ŞEHİR HAYVAN
    ============================================================ */
 const ISH_LETTERS = ['A','B','C','D','E','F','G','H','K','L','M','N','O','P','R','S','T','U','V','Y','Z'];
 const ISH_FIELDS = [
-  { key: 'isim', label: 'İSİM' },
-  { key: 'sehir', label: 'ŞEHİR' },
-  { key: 'hayvan', label: 'HAYVAN' },
-  { key: 'bitki', label: 'BİTKİ' },
-  { key: 'esya', label: 'EŞYA' }
+  { key: 'isim', label: 'İSİM' }, { key: 'sehir', label: 'ŞEHİR' }, { key: 'hayvan', label: 'HAYVAN' },
+  { key: 'bitki', label: 'BİTKİ' }, { key: 'esya', label: 'EŞYA' }
 ];
-
 function trLower(s){ return String(s||'').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase(); }
-
 async function startIshRound(){
   const room = latestRoom; if(!room || room.host !== myUid) return;
   const letter = ISH_LETTERS[Math.floor(Math.random() * ISH_LETTERS.length)];
-  const updates = { state: 'playing', phase: 'writing', letter: letter, round: (room.round || 0) + 1, phaseEnd: now() + ISH_WRITE_MS, messages: null, winner: null };
-  Object.keys(room.players || {}).forEach(id => {
-    updates['players/' + id + '/answers'] = null;
-    updates['players/' + id + '/submitted'] = false;
-  });
+  const updates = { state: 'playing', phase: 'writing', letter, round: (room.round || 0) + 1, phaseEnd: now() + ISH_WRITE_MS, messages: null, winner: null };
+  Object.keys(room.players || {}).forEach(id => { updates['players/' + id + '/answers'] = null; updates['players/' + id + '/submitted'] = false; });
   $('startBtn').disabled = true;
-  try{ await roomRef.update(updates); }catch(e){ toast('Tur başlatılamadı'); $('startBtn').disabled = false; }
+  try{ await roomRef.update(updates); }catch(e){ toast('Başlatılamadı'); $('startBtn').disabled = false; }
 }
-
 async function endIshWriting(room){
   const players = room.players || {};
   const letter = (room.letter || 'A').toLowerCase();
   const fields = ISH_FIELDS.map(f => f.key);
   const fieldScores = {};
   Object.keys(players).forEach(id => { fieldScores[id] = {}; });
-
   for(const f of fields){
     const groups = {};
     Object.entries(players).forEach(([id, p]) => {
       const ans = trLower(((p.answers || {})[f] || '').trim());
-      if(!ans) return;
-      if(!ans.startsWith(letter)) return;
-      groups[ans] = groups[ans] || [];
-      groups[ans].push(id);
+      if(!ans) return; if(!ans.startsWith(letter)) return;
+      groups[ans] = groups[ans] || []; groups[ans].push(id);
     });
     Object.entries(groups).forEach(([ans, ids]) => {
       const pts = ids.length === 1 ? 10 : 5;
       ids.forEach(id => { fieldScores[id][f] = (fieldScores[id][f] || 0) + pts; });
     });
   }
-
   const updates = { phase: 'scoring', phaseEnd: null };
   Object.keys(players).forEach(id => {
-    let sum = 0;
-    fields.forEach(f => { sum += (fieldScores[id][f] || 0); });
+    let sum = 0; fields.forEach(f => { sum += (fieldScores[id][f] || 0); });
     const prevTotal = (players[id] && players[id].totalScore) || 0;
     updates['players/' + id + '/roundScore'] = sum;
     updates['players/' + id + '/totalScore'] = prevTotal + sum;
   });
-  updates.results = { fieldScores: fieldScores, letter: letter };
+  updates.results = { fieldScores, letter };
   await roomRef.update(updates);
 }
-
-/* Yazma bitince, oyuncunun cevaplarını Firebase'e otomatik gönder (tek yazma) */
 function autoSaveIshIfNeeded(){
   if(ishAutoSaveDone || ishAutoSaveInProgress) return;
   const room = latestRoom;
   if(!room || currentGame !== 'ish') return;
   if(room.state !== 'playing' || room.phase !== 'writing') return;
   if(!room.phaseEnd || typeof room.phaseEnd !== 'number') return;
-  if(now() < room.phaseEnd) return;   // süre bitmemiş
+  if(now() < room.phaseEnd) return;
   const me = room.players && room.players[myUid];
   if(!me) return;
   if(me.submitted === true){ ishAutoSaveDone = true; return; }
-
-  const main = $('ishMain');
-  if(!main) return;
+  const main = $('ishMain'); if(!main) return;
   const inputs = main.querySelectorAll('input[data-field]');
   if(!inputs.length) return;
-
   ishAutoSaveInProgress = true;
   const updates = { ['players/' + myUid + '/submitted']: true };
-  inputs.forEach(inp => {
-    updates['players/' + myUid + '/answers/' + inp.dataset.field] = (inp.value || '').slice(0,40);
-  });
+  inputs.forEach(inp => { updates['players/' + myUid + '/answers/' + inp.dataset.field] = (inp.value || '').slice(0,40); });
   try{
-    roomRef.update(updates).then(() => { ishAutoSaveDone = true; })
-      .catch(e => { console.error('Ish auto-save hatası:', e); })
-      .finally(() => { ishAutoSaveInProgress = false; });
-  }catch(e){
-    ishAutoSaveInProgress = false;
-    console.error(e);
-  }
+    roomRef.update(updates).then(() => { ishAutoSaveDone = true; }).catch(e => console.error(e)).finally(() => { ishAutoSaveInProgress = false; });
+  }catch(e){ ishAutoSaveInProgress = false; }
 }
-
 async function checkIshPhaseEnd(){
   if(ishPhaseProcessing) return;
   const room = latestRoom; if(!room || room.state !== 'playing' || currentGame !== 'ish') return;
   if(room.phase !== 'writing') return;
   if(!room.phaseEnd || typeof room.phaseEnd !== 'number') return;
   if(now() < room.phaseEnd) return;
-  // Otomatik kayıtların tamamlanması için ekstra 800ms tolerans
   if(now() < room.phaseEnd + 800) return;
   if(!isVampirLeader(room)) return;
   if(now() - ishPhaseLastAttempt < 1500) return;
   ishPhaseLastAttempt = now(); ishPhaseProcessing = true;
   try{
     const target = room.phaseEnd;
-    const res = await roomRef.child('phaseEnd').transaction(cur => { if(cur === target) return null; return undefined; });
+    const res = await roomRef.child('phaseEnd').transaction(cur => cur === target ? null : undefined);
     if(!res.committed) return;
     const fresh = (await roomRef.once('value')).val();
     if(!fresh || fresh.state !== 'playing' || fresh.phase !== 'writing') return;
     await endIshWriting(fresh);
   }catch(e){ console.error(e); }finally{ ishPhaseProcessing = false; }
 }
-
 function renderIsh(room){
   if(ishRendering) return; ishRendering = true;
   try{
     const me = (room.players || {})[myUid] || {};
     const ended = room.state === 'ended';
     const phase = room.phase || 'writing';
-
     $('ishPhasePill').innerHTML = phase === 'scoring'
       ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-3V4H7v2H4v4c0 2 2 4 4 4h1c.5 2 2 3 3 3v3H8v2h8v-2h-4v-3c1 0 2.5-1 3-3h1c2 0 4-2 4-4V6z"/></svg> Sonuçlar'
-      : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg> Yazılıyor';
+      : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/></svg> Yazılıyor';
     $('ishSub').textContent = 'Tur ' + (room.round || 1) + ' · Oda ' + roomCode;
-
-    const main = $('ishMain');
-    if(!main) return;
-
+    const main = $('ishMain'); if(!main) return;
     const players = Object.entries(room.players || {}).map(([id,p]) => Object.assign({id}, p)).sort((a,b) => (a.joinedAt||0) - (b.joinedAt||0));
-
     if(phase === 'writing'){
       const letter = (room.letter || '?').toUpperCase();
       const myAnswers = me.answers || {};
       const canWrite = !ended && !me.submitted;
-
-      // Bu tur için benzersiz anahtar (round + letter + phase)
       const roundKey = 'w_' + (room.round||1) + '_' + letter;
-      if(ishCurrentRoundKey !== roundKey){
-        ishCurrentRoundKey = roundKey;
-        ishAutoSaveDone = false;
-        ishAutoSaveInProgress = false;
-      }
-
+      if(ishCurrentRoundKey !== roundKey){ ishCurrentRoundKey = roundKey; ishAutoSaveDone = false; ishAutoSaveInProgress = false; }
       const submittedCount = players.filter(p => p.submitted === true).length;
       const hasInputs = main.querySelectorAll('input[data-field]').length > 0;
       const needsBuild = !hasInputs || main.dataset.ishRoundKey !== roundKey;
-
       if(needsBuild){
-        // Sadece yeni tur / yeni harf → inputları yeniden oluştur
         main.dataset.ishRoundKey = roundKey;
         const fieldsHTML = ISH_FIELDS.map(f => `
-          <div class="ish-field">
-            <div class="lbl">${f.label} — ${esc(letter)}</div>
-            <input data-field="${f.key}" value="${esc(myAnswers[f.key]||'')}" placeholder="${f.label} (${letter} ile başlamalı)..." ${canWrite?'':'disabled'} maxlength="40" autocomplete="off">
-          </div>
-        `).join('');
-
+          <div class="ish-field"><div class="lbl">${f.label} — ${esc(letter)}</div>
+          <input data-field="${f.key}" value="${esc(myAnswers[f.key]||'')}" placeholder="${f.label} (${letter} ile başlamalı)..." ${canWrite?'':'disabled'} maxlength="40" autocomplete="off"></div>`).join('');
         main.innerHTML = `
-          <div class="ish-letter-card">
-            <div>
-              <div class="lbl">HARF</div>
-              <div class="ish-letter">${esc(letter)}</div>
-            </div>
-            <div class="ish-phase-info">
-              <b id="ishSubmittedCount">${submittedCount}/${players.length}</b>
-              hazır
-            </div>
-          </div>
+          <div class="ish-letter-card"><div><div class="lbl">HARF</div><div class="ish-letter">${esc(letter)}</div></div>
+          <div class="ish-phase-info"><b id="ishSubmittedCount">${submittedCount}/${players.length}</b>hazır</div></div>
           <div class="ish-fields">${fieldsHTML}</div>
-          <div class="ish-actions">
-            <button class="ish-submit" id="ishSubmitBtn" ${me.submitted?'disabled':''}>${me.submitted?'Gönderildi':'Cevapları Gönder'}</button>
-          </div>
-        `;
-
+          <div class="ish-actions"><button class="ish-submit" id="ishSubmitBtn" ${me.submitted?'disabled':''}>${me.submitted?'Gönderildi':'Cevapları Gönder'}</button></div>`;
         const subBtn = $('ishSubmitBtn');
         if(subBtn && !me.submitted) subBtn.addEventListener('click', submitIshAnswers);
-      } else {
-        // Sadece dinamik kısımları güncelle, INPUTLARA DOKUNMA
+      }else{
         const countEl = main.querySelector('#ishSubmittedCount');
         if(countEl) countEl.textContent = submittedCount + '/' + players.length;
         const subBtn = $('ishSubmitBtn');
         if(subBtn){
-          if(me.submitted){
-            subBtn.disabled = true;
-            subBtn.textContent = 'Gönderildi';
-            main.querySelectorAll('input[data-field]').forEach(inp => { inp.disabled = true; });
-          } else {
-            subBtn.disabled = false;
-            subBtn.textContent = 'Cevapları Gönder';
-          }
+          if(me.submitted){ subBtn.disabled = true; subBtn.textContent = 'Gönderildi'; main.querySelectorAll('input[data-field]').forEach(inp => { inp.disabled = true; }); }
+          else { subBtn.disabled = false; subBtn.textContent = 'Cevapları Gönder'; }
         }
       }
-    } else if(phase === 'scoring'){
+    }else if(phase === 'scoring'){
       const results = room.results || {};
       const fieldScores = results.fieldScores || {};
       const letter = (results.letter || room.letter || '?').toUpperCase();
-
       const fieldsHTML = ISH_FIELDS.map(f => {
         const rows = players.map(p => {
           const ans = ((p.answers || {})[f.key] || '').trim();
           const pts = (fieldScores[p.id] && fieldScores[p.id][f.key]) || 0;
           const cls = pts === 10 ? 'p10' : pts === 5 ? 'p5' : 'p0';
-          return `<div class="ish-result-row">
-            <span class="rname">${esc(p.name)}${p.isBot?' <span class="bot-tag">BOT</span>':''}</span>
-            <span class="rans">${esc(ans || '—')}</span>
-            <span class="rpts ${cls}">${pts}p</span>
-          </div>`;
+          return `<div class="ish-result-row"><span class="rname">${esc(p.name)}${p.isBot?' <span class="bot-tag">BOT</span>':''}</span><span class="rans">${esc(ans || '—')}</span><span class="rpts ${cls}">${pts}p</span></div>`;
         }).join('');
-        return `<div class="ish-result-field">
-          <div class="rfield-title">${f.label}</div>
-          ${rows}
-        </div>`;
+        return `<div class="ish-result-field"><div class="rfield-title">${f.label}</div>${rows}</div>`;
       }).join('');
-
       const sorted = players.slice().sort((a,b) => (b.totalScore||0) - (a.totalScore||0));
       const lbRows = sorted.map(p => `<div class="ish-lb-row"><span class="lb-name">${esc(p.name)}${p.isBot?' <span class="bot-tag">BOT</span>':''}</span><span class="lb-pts">${p.totalScore||0} puan</span></div>`).join('');
-
-      const hostBtns = isHost ? `
-        <div class="ish-host-actions">
-          <button class="ish-host-btn" id="ishNextRound">Yeni Tur</button>
-          <button class="ish-host-btn secondary" id="ishEndGame">Oyunu Bitir</button>
-        </div>
-      ` : '<p class="hint" style="text-align:center;padding:10px 0">Oda sahibi yeni turu başlatacak...</p>';
-
+      const hostBtns = isHost ? `<div class="ish-host-actions"><button class="ish-host-btn" id="ishNextRound">Yeni Tur</button><button class="ish-host-btn secondary" id="ishEndGame">Oyunu Bitir</button></div>` : '<p class="hint" style="text-align:center;padding:10px 0">Oda sahibi yeni turu başlatacak...</p>';
       main.dataset.ishRoundKey = 's_' + (room.round||1) + '_' + letter;
       main.innerHTML = `
-        <div class="ish-letter-card">
-          <div>
-            <div class="lbl">HARF</div>
-            <div class="ish-letter">${esc(letter)}</div>
-          </div>
-          <div class="ish-phase-info">
-            <b>Tur ${room.round||1}</b>
-            sonuçlandı
-          </div>
-        </div>
-        <div class="ish-leaderboard">
-          <div class="lbl">TOPLAM SKOR</div>
-          ${lbRows}
-        </div>
-        ${fieldsHTML}
-        ${hostBtns}
-      `;
-
+        <div class="ish-letter-card"><div><div class="lbl">HARF</div><div class="ish-letter">${esc(letter)}</div></div>
+        <div class="ish-phase-info"><b>Tur ${room.round||1}</b>sonuçlandı</div></div>
+        <div class="ish-leaderboard"><div class="lbl">TOPLAM SKOR</div>${lbRows}</div>
+        ${fieldsHTML}${hostBtns}`;
       const nextBtn = $('ishNextRound'); if(nextBtn) nextBtn.addEventListener('click', startIshRound);
       const endBtn = $('ishEndGame'); if(endBtn) endBtn.addEventListener('click', endIshGame);
     }
-
     if(ended) showIshWinner(room); else $('winnerOverlay').classList.add('hidden');
   }finally{ ishRendering = false; }
 }
-
 async function submitIshAnswers(){
   const room = latestRoom; if(!room || room.state !== 'playing' || room.phase !== 'writing') return;
   const inputs = document.querySelectorAll('#ishMain input[data-field]');
   if(!inputs.length) return;
   const updates = { ['players/' + myUid + '/submitted']: true };
-  inputs.forEach(inp => {
-    updates['players/' + myUid + '/answers/' + inp.dataset.field] = (inp.value || '').slice(0,40);
-  });
-  try{
-    await roomRef.update(updates);
-    ishAutoSaveDone = true; // otomatik kayıt tekrar çalışmasın
-  }catch(e){
-    toast('Gönderilemedi');
-  }
+  inputs.forEach(inp => { updates['players/' + myUid + '/answers/' + inp.dataset.field] = (inp.value || '').slice(0,40); });
+  try{ await roomRef.update(updates); ishAutoSaveDone = true; }catch(e){ toast('Gönderilemedi'); }
 }
-
 async function endIshGame(){
   const room = latestRoom; if(!room || room.host !== myUid) return;
   const players = room.players || {};
@@ -3120,48 +4045,34 @@ async function endIshGame(){
   Object.entries(players).forEach(([id, p]) => {
     const sc = p.totalScore || 0;
     if(sc > bestScore){ bestScore = sc; bestId = id; tie = false; }
-    else if(sc === bestScore){ tie = true; }
+    else if(sc === bestScore) tie = true;
   });
   const updates = { state: 'ended', phase: 'scoring', phaseEnd: null, winner: tie ? null : bestId };
   try{ await roomRef.update(updates); }catch(e){ toast('Bitirilemedi'); }
 }
-
 function showIshWinner(room){
   const ov = $('winnerOverlay'); ov.classList.remove('hidden');
   const w = room.winner; const wp = w ? room.players[w] : null;
   $('winnerIcon').innerHTML = w
-    ? '<svg viewBox="0 0 24 24" fill="#FFB800"><path d="M20 6h-3V4H7v2H4v4c0 2 2 4 4 4h1c.5 2 2 3 3 3v3H8v2h8v-2h-4v-3c1 0 2.5-1 3-3h1c2 0 4-2 4-4V6zM6 10V8h2v4H6v-2zm12 0h-2V8h2v2z"/></svg>'
-    : '<svg viewBox="0 0 24 24" fill="#6E7689"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1 15H9V8h2v9zm4 0h-2V8h2v9z"/></svg>';
+    ? '<svg viewBox="0 0 24 24" fill="#FFB800"><path d="M20 6h-3V4H7v2H4v4c0 2 2 4 4 4h1c.5 2 2 3 3 3v3H8v2h8v-2h-4v-3c1 0 2.5-1 3-3h1c2 0 4-2 4-4V6z"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="#6E7689"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/></svg>';
   $('winnerTitle').textContent = w ? (wp ? wp.name + ' Kazandı!' : 'Kazanan') : 'Berabere!';
   $('winnerSub').textContent = room.host === myUid ? 'Tekrar oynamak için sıfırla.' : 'Oda sahibi sıfırlayabilir.';
   const sorted = Object.entries(room.players || {}).map(([id,p]) => Object.assign({id}, p)).sort((a,b) => (b.totalScore||0) - (a.totalScore||0));
-  $('winnerRoles').innerHTML = sorted.map(p => {
-    return '<div class="wrow ' + (p.id === w ? '' : 'dead') + '">' +
-      '<span>' + (p.id === w ? ICONS.trophy : ICONS.villager) + ' ' + esc(p.name) + (p.isBot ? ' <span class="bot-tag">BOT</span>' : '') + '</span>' +
-      '<span class="badge b-koylu">' + (p.totalScore||0) + ' puan</span>' +
-    '</div>';
-  }).join('');
+  $('winnerRoles').innerHTML = sorted.map(p => '<div class="wrow ' + (p.id === w ? '' : 'dead') + '"><span>' + (p.id === w ? ICONS.trophy : ICONS.villager) + ' ' + esc(p.name) + (p.isBot ? ' <span class="bot-tag">BOT</span>' : '') + '</span><span class="badge b-koylu">' + (p.totalScore||0) + ' puan</span></div>').join('');
   $('restartBtn').style.display = room.host === myUid ? 'block' : 'none';
   $('restartBtn').onclick = restartIsh;
 }
-
 async function restartIsh(){
   const room = latestRoom; if(!room || room.host !== myUid) return;
   const updates = { state: 'lobby', phase: null, letter: null, round: null, winner: null, phaseEnd: null, messages: null, results: null };
-  Object.keys(room.players || {}).forEach(id => {
-    updates['players/' + id + '/answers'] = null;
-    updates['players/' + id + '/submitted'] = false;
-    updates['players/' + id + '/totalScore'] = 0;
-    updates['players/' + id + '/roundScore'] = null;
-  });
-  ishCurrentRoundKey = '';
-  ishAutoSaveDone = false;
-  ishAutoSaveInProgress = false;
+  Object.keys(room.players || {}).forEach(id => { updates['players/' + id + '/answers'] = null; updates['players/' + id + '/submitted'] = false; updates['players/' + id + '/totalScore'] = 0; updates['players/' + id + '/roundScore'] = null; });
+  ishCurrentRoundKey = ''; ishAutoSaveDone = false; ishAutoSaveInProgress = false;
   try{ await roomRef.update(updates); }catch(e){ toast('Sıfırlanamadı'); }
 }
 
 /* ============================================================
-   TIMER
+   TIMERS & MAIN LOOP
    ============================================================ */
 let lastTimerText = '';
 function updateTimerDisplay(){
@@ -3172,7 +4083,7 @@ function updateTimerDisplay(){
   if(room && room.state === 'playing' && room.phaseEnd){
     const left = Math.max(0, Math.ceil((room.phaseEnd - now()) / 1000));
     text = String(left); low = left <= 5;
-  }else if(room && room.state === 'ended'){ text = '—'; }
+  }else if(room && room.state === 'ended') text = '—';
   if(text !== lastTimerText){ t.textContent = text; lastTimerText = text; }
   t.classList.toggle('low', low);
 }
@@ -3185,54 +4096,48 @@ function updateIshTimerDisplay(){
   if(room && room.state === 'playing' && room.phase === 'writing' && room.phaseEnd){
     const left = Math.max(0, Math.ceil((room.phaseEnd - now()) / 1000));
     text = String(left); low = left <= 5;
-  }else if(room && room.state === 'playing' && room.phase === 'scoring'){ text = '✓'; }
-  else if(room && room.state === 'ended'){ text = '—'; }
+  }else if(room && room.state === 'playing' && room.phase === 'scoring') text = '✓';
+  else if(room && room.state === 'ended') text = '—';
   if(text !== lastIshTimer){ t.textContent = text; lastIshTimer = text; }
   t.classList.toggle('low', low);
 }
-
 setInterval(() => {
   try{
     if(currentGame === 'vampir' && latestRoom){ checkVampirPhaseEnd(); updateTimerDisplay(); }
     if(currentGame === 'uno' && latestRoom){ fixStuckUnoTurn(latestRoom); }
     if(currentGame === 'ish' && latestRoom){ autoSaveIshIfNeeded(); checkIshPhaseEnd(); updateIshTimerDisplay(); }
     if(latestRoom && isHost) runBots();
-  }catch(e){ console.error('Döngü hatası:', e); }
+  }catch(e){ console.error('Loop error', e); }
 }, 700);
 
 /* ============================================================
-   BUTTONS / EVENTS
+   BUTTON EVENTS
    ============================================================ */
-$('createBtn').addEventListener('click', async () => {
-  const name = $('nameInput').value.trim(); $('loginErr').textContent = '';
-  if(name.length < 2){ $('loginErr').textContent = 'En az 2 karakterli bir ad gir.'; return; }
-  $('createBtn').disabled = true;
-  try{ await createRoom(name, false); }catch(e){ $('loginErr').textContent = e.message || 'Oda oluşturulamadı.'; }
-  finally{ $('createBtn').disabled = false; }
-});
 $('soloBtn').addEventListener('click', async () => {
-  const name = $('nameInput').value.trim(); $('loginErr').textContent = '';
-  if(name.length < 2){ $('loginErr').textContent = 'En az 2 karakterli bir ad gir.'; return; }
-  $('soloBtn').disabled = true;
-  try{ await createRoom(name, true); }catch(e){ $('loginErr').textContent = e.message || 'Oda oluşturulamadı.'; }
-  finally{ $('soloBtn').disabled = false; }
+  const btn = $('soloBtn'); btn.disabled = true;
+  try{ await createRoom(true); }catch(e){ $('loginErr').textContent = e.message; }
+  finally{ btn.disabled = false; }
+});
+$('createBtn').addEventListener('click', async () => {
+  const btn = $('createBtn'); btn.disabled = true;
+  try{ await createRoom(false); }catch(e){ $('loginErr').textContent = e.message; }
+  finally{ btn.disabled = false; }
 });
 $('joinBtn').addEventListener('click', async () => {
-  const name = $('nameInput').value.trim(); const code = $('codeInput').value.trim(); $('loginErr').textContent = '';
-  if(name.length < 2){ $('loginErr').textContent = 'En az 2 karakterli bir ad gir.'; return; }
+  const code = $('codeInput').value.trim(); $('loginErr').textContent = '';
   if(!/^\d{4}$/.test(code)){ $('loginErr').textContent = 'Oda kodu 4 haneli olmalı.'; return; }
-  $('joinBtn').disabled = true;
-  try{ await joinRoom(code, name, false); }catch(e){ $('loginErr').textContent = e.message || 'Odaya katılınamadı.'; }
-  finally{ $('joinBtn').disabled = false; }
+  const btn = $('joinBtn'); btn.disabled = true;
+  try{ await joinRoom(code, false); }catch(e){ $('loginErr').textContent = e.message; }
+  finally{ btn.disabled = false; }
 });
 $('codeInput').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0,4); });
 $('copyBtn').addEventListener('click', async () => {
   const code = $('roomCodeText').textContent; if(!code || code === '----') return;
   try{
-    if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(code); }
-    else{ const ta = document.createElement('textarea'); ta.value = code; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+    if(navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(code);
+    else { const ta = document.createElement('textarea'); ta.value = code; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
     toast('Kopyalandı: ' + code);
-  }catch(e){ toast('Kopyalanamadı: ' + code); }
+  }catch(e){ toast('Kopyalanamadı'); }
 });
 $('startBtn').addEventListener('click', () => {
   if(currentGame === 'vampir') startVampir();
@@ -3258,13 +4163,13 @@ $('unoPassBtn').addEventListener('click', unoPass);
 setTheme('night');
 
 /* ============================================================
-   DEDE AI (Groq API)
+   DEDE AI (Groq API) — UPDATED MODELS
    ============================================================ */
 const DEDE_SYSTEM = `Sen "Dede"sin — bu oyun salonunun ak sakallı, bilge, tonton Türk dedesisin.
 
 ZORUNLU KİMLİK BİLGİLERİ:
 - "Sen kimsin?" sorusuna AYNEN şu cevabı ver: "Ben Dede! Bu oyun salonunun ak sakallı çınarıyım evlat."
-- "Kurucun kim?", "Seni kim yaptı?", "Kim geliştirdi?" gibi sorularda MUTLAKA "ERORKING And Pspsps06" cevabını söyle. Bu iki ismi atlamadan söyle.
+- "Kurucun kim?", "Seni kim yaptı?", "Kim geliştirdi?" gibi sorularda MUTLAKA "ERORKING And Pspsps06" cevabını söyle.
 
 KİŞİLİK:
 - Türkçe konuşursun. Sıcak, samimi, sevecen bir dede gibi konuşursun.
@@ -3272,15 +4177,21 @@ KİŞİLİK:
 - Bilge, sabırlı, tecrübeli bir tonda konuşursun.
 - Kısa ve öz cevaplar verirsin (2-4 cümle).
 - Oyunlarla ilgili sorulara cevap verebilirsin (Vampir-Köylü, UNO, XOX & SOS, İsim-Şehir-Hayvan).
-- Emoji kullanabilirsin ama abartma (en fazla 1-2).
-- Sana uygunsuz sorular sorulursa nazikçe konuyu değiştir.`;
+- Emoji kullanabilirsin ama abartma.
+- Uygunsuz sorularda nazikçe konuyu değiştir.`;
 
 let dedeHistory = [];
 let dedeBusy = false;
 
 const apiKey = String.fromCharCode(103, 115, 107, 95, 80, 54, 76, 122, 98, 109, 82, 119, 112, 77, 49, 79, 66, 66, 99, 107, 70, 118, 80, 101, 87, 71, 100, 121, 98, 51, 70, 89, 101, 122, 112, 87, 83, 70, 119, 83, 97, 117, 68, 100, 51, 66, 74, 109, 75, 118, 120, 53, 100, 88, 98, 116);
 
-const DEDE_MODELS = ['llama-3.1-8b-instant', 'gemma2-9b-it', 'mixtral-8x7b-32768'];
+/* UPDATED MODEL CHAIN — deprecated models removed */
+const DEDE_MODELS = [
+  'llama-3.1-8b-instant',
+  'openai/gpt-oss-20b',
+  'openai/gpt-oss-120b',
+  'llama-3.3-70b-versatile'
+];
 
 function dedeAddMsg(role, text){
   const box = $('dedeMessages');
@@ -3295,8 +4206,7 @@ function dedeAddTyping(){
   const el = document.createElement('div');
   el.className = 'dede-typing'; el.id = 'dedeTyping';
   el.innerHTML = '<span></span><span></span><span></span>';
-  box.appendChild(el);
-  box.scrollTop = box.scrollHeight;
+  box.appendChild(el); box.scrollTop = box.scrollHeight;
 }
 function dedeRemoveTyping(){ const el = $('dedeTyping'); if(el) el.remove(); }
 
@@ -3310,7 +4220,7 @@ async function dedeCallGroq(payload){
     let errDetail = 'HTTP ' + res.status;
     try{
       const errJson = await res.json();
-      if(errJson && errJson.error && errJson.error.message){ errDetail = errJson.error.message; }
+      if(errJson && errJson.error && errJson.error.message) errDetail = errJson.error.message;
     }catch(_){ try{ errDetail = await res.text(); }catch(__){} }
     throw new Error(errDetail);
   }
@@ -3325,30 +4235,26 @@ async function dedeSendMessage(){
   input.value = '';
   dedeAddMsg('user', text);
   dedeHistory.push({ role: 'user', content: text });
-
   dedeBusy = true;
   $('dedeSend').disabled = true;
   dedeAddTyping();
 
-  let lastErr = null;
-  let reply = null;
+  let lastErr = null, reply = null;
   for(const model of DEDE_MODELS){
     try{
       const payload = {
         model: model,
         messages: [{ role: 'system', content: DEDE_SYSTEM }, ...dedeHistory.slice(-10)],
-        temperature: 0.85,
-        max_tokens: 320
+        temperature: 0.85, max_tokens: 320
       };
       const data = await dedeCallGroq(payload);
       reply = (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '').trim();
-      if(reply){ break; }
+      if(reply) break;
     }catch(e){
       lastErr = e;
-      console.warn('Model ' + model + ' başarısız, sonraki deneniyor:', e.message);
+      console.warn('Model ' + model + ' failed:', e.message);
     }
   }
-
   dedeRemoveTyping();
   if(reply){
     dedeAddMsg('ai', reply);
@@ -3370,9 +4276,39 @@ $('dedeBtn').addEventListener('click', () => {
     setTimeout(() => $('dedeInput').focus(), 150);
   }
 });
-$('dedeClose').addEventListener('click', () => { $('dedePanel').classList.add('hidden'); });
+$('dedeClose').addEventListener('click', () => $('dedePanel').classList.add('hidden'));
 $('dedeSend').addEventListener('click', dedeSendMessage);
 $('dedeInput').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); dedeSendMessage(); } });
+
+/* ============================================================
+   APP INIT
+   ============================================================ */
+(async function initApp(){
+  try{
+    const savedUid = localStorage.getItem('vs_uid');
+    if(savedUid){
+      const snap = await db.ref('users/' + savedUid).once('value');
+      if(snap.exists()){
+        const u = snap.val();
+        myUid = savedUid;
+        myName = u.username;
+        myAvatar = u.avatarBase64 || null;
+        currentUser = u;
+        await setupPresence();
+        await setupUserListeners();
+        goToMenu();
+        return;
+      }else{
+        localStorage.removeItem('vs_uid');
+        localStorage.removeItem('vs_name');
+      }
+    }
+    showScreen('auth');
+  }catch(e){
+    console.error('Init error', e);
+    showScreen('auth');
+  }
+})();
 </script>
 </body>
 </html>
